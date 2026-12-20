@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau de bord Loto & EuroMillions</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --hot: #ef4444;
+      --cold: #3b82f6;
+      --gold: #eab308;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 1.5rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .balls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ball-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .ball {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      background: #2563eb;
+      color: #fff;
+    }
+    .ball.hot { background: var(--hot); }
+    .ball.cold { background: #0284c7; }
+    .ball.gap { background: #7c3aed; }
+    .ball.anti { background: var(--green); color: #052e16; }
+    .ball.bonus { background: var(--gold); color: #1e293b; }
+    .sub { font-size: 0.75rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .badge.ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .badge.warn { background: rgba(234, 179, 8, 0.2); color: #fde047; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ctrl-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .ctrl-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+    .chart-box { position: relative; height: 320px; width: 100%; }
+    #status { text-align: center; padding: 40px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Stats Loto & EuroMillions</h1>
+      <div class="meta" id="updated-at">Chargement...</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-game="loto">Loto</button>
+    <button class="tab-btn" data-game="euromillions">EuroMillions</button>
+  </div>
+
+  <div id="status">Chargement des données...</div>
+
+  <main id="dashboard" style="display:none;">
+    <div class="grid">
+      <div class="card">
+        <h2 id="last-draw-title">Dernier tirage</h2>
+        <div class="balls" id="last-draw-balls"></div>
+      </div>
+      <div class="card">
+        <h2>Audit du hasard (Test du Khi-deux)</h2>
+        <div id="audit-info"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 id="hot-title">Numéros chauds</h2>
+        <div class="balls" id="hot-balls"></div>
+      </div>
+      <div class="card">
+        <h2 id="cold-title">Numéros froids</h2>
+        <div class="balls" id="cold-balls"></div>
+      </div>
+      <div class="card">
+        <h2>Plus gros retards (écart actuel)</h2>
+        <div class="balls" id="gap-balls"></div>
+      </div>
+      <div class="card">
+        <h2>Top anti-partage (rapport moyen)</h2>
+        <div class="balls" id="anti-balls"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h2>Analyse complète par boule</h2>
+      <div class="controls">
+        <button class="ctrl-btn active" data-metric="sorties_recentes">50 derniers tirages</button>
+        <button class="ctrl-btn" data-metric="sorties_total">Total historique</button>
+        <button class="ctrl-btn" data-metric="ecart_actuel">Écart actuel</button>
+        <button class="ctrl-btn" data-metric="rapport_moyen">Rapport moyen (€)</button>
+      </div>
+      <div class="chart-box">
+        <canvas id="mainChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="bonus-title">Numéros Bonus</h2>
+      <div class="balls" id="bonus-balls"></div>
+    </div>
+  </main>
+
+  <script>
+    let allData = null;
+    let currentGame = "loto";
+    let currentMetric = "sorties_recentes";
+    let chartInstance = null;
+
+    function ballEl(num, cls, subText = "") {
+      return `
+        <div class="ball-wrap">
+          <div class="ball ${cls}">${num}</div>
+          ${subText ? `<span class="sub">${subText}</span>` : ""}
+        </div>`;
+    }
+
+    function renderChart(gameData) {
+      const ctx = document.getElementById("mainChart").getContext("2d");
+      const labels = gameData.boules.map(b => b.numero);
+      const values = gameData.boules.map(b => b[currentMetric] ?? 0);
+      const titles = {
+        sorties_recentes: `Sorties sur les ${gameData.hot_window} derniers tirages`,
+        sorties_total: `Total des sorties (depuis ${gameData.date_debut})`,
+        ecart_actuel: "Nombre de tirages depuis la dernière sortie",
+        rapport_moyen: "Rapport moyen du rang de référence (€)",
+      };
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: titles[currentMetric],
+            data: values,
+            backgroundColor: currentMetric === "sorties_recentes" ? "#ef4444" :
+                             currentMetric === "rapport_moyen" ? "#22c55e" : "#38bdf8",
+            borderRadius: 4,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#f8fafc" } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8" }, grid: { display: false } },
+            y: { ticks: { color: "#94a3b8" }, grid: { color: "#334155" } }
+          }
+        }
+      });
+    }
+
+    function renderGame(gameKey) {
+      if (!allData || !allData.games[gameKey]) {
+        document.getElementById("dashboard").style.display = "none";
+        document.getElementById("status").style.display = "block";
+        document.getElementById("status").textContent = "Aucune donnée disponible pour ce jeu pour le moment.";
+        return;
+      }
+      document.getElementById("status").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+
+      const g = allData.games[gameKey];
+      document.getElementById("last-draw-title").textContent = `Dernier tirage (${g.dernier_tirage.date})`;
+      document.getElementById("last-draw-balls").innerHTML =
+        g.dernier_tirage.boules.map(n => ballEl(n, "")).join("") +
+        g.dernier_tirage.bonus.map(n => ballEl(n, "bonus")).join("");
+
+      const badgeCls = g.audit_hasard.uniforme ? "ok" : "warn";
+      const badgeTxt = g.audit_hasard.uniforme
+        ? "Distribution cohérente avec le hasard pur"
+        : "Écart statistique notable à surveiller";
+      document.getElementById("audit-info").innerHTML = `
+        <div class="meta">${g.nb_tirages} tirages homogènes depuis le ${g.date_debut}</div>
+        <div style="margin-top:6px;">Chi² = <strong>${g.audit_hasard.chi2}</strong> · p-value = <strong>${g.audit_hasard.p_value}</strong></div>
+        <div class="badge ${badgeCls}">${badgeTxt}</div>
+      `;
+
+      document.getElementById("hot-title").textContent = `Numéros chauds (${g.hot_window} derniers)`;
+      document.getElementById("cold-title").textContent = `Numéros froids (${g.hot_window} derniers)`;
+
+      document.getElementById("hot-balls").innerHTML = g.chauds.map(b => ballEl(b.numero, "hot", `${b.sorties_recentes}×`)).join("");
+      document.getElementById("cold-balls").innerHTML = g.froids.map(b => ballEl(b.numero, "cold", `${b.sorties_recentes}×`)).join("");
+      document.getElementById("gap-balls").innerHTML = g.ecarts.map(b => ballEl(b.numero, "gap", `${b.ecart_actuel} tir.`)).join("");
+      document.getElementById("anti-balls").innerHTML = g.anti_partage.length
+        ? g.anti_partage.map(b => ballEl(b.numero, "anti", `${Math.round(b.rapport_moyen)} €`)).join("")
+        : `<span class="meta">Rapports indisponibles</span>`;
+
+      document.getElementById("bonus-title").textContent = `${g.bonus_label} (sorties sur les ${g.hot_window} derniers / total)`;
+      document.getElementById("bonus-balls").innerHTML = g.bonus
+        .map(b => ballEl(b.numero, "bonus", `${b.sorties_recentes}× / ${b.sorties_total}`))
+        .join("");
+
+      renderChart(g);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentGame = btn.dataset.game;
+        renderGame(currentGame);
+      });
+    });
+
+    document.querySelectorAll(".ctrl-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ctrl-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMetric = btn.dataset.metric;
+        if (allData && allData.games[currentGame]) renderChart(allData.games[currentGame]);
+      });
+    });
+
+    fetch("./stats.json?t=" + Date.now())
+      .then(r => { if (!r.ok) throw new Error("stats.json absent"); return r.json(); })
+      .then(data => {
+        allData = data;
+        document.getElementById("updated-at").textContent = `Dernière mise à jour : ${data.updated_at}`;
+        renderGame(currentGame);
+      })
+      .catch(() => {
+        document.getElementById("status").textContent =
+          "En attente du premier lancement du robot GitHub Actions (docs/stats.json pas encore généré).";
+      });
+  </script>
+</body>
+</html>
