@@ -1,1 +1,37 @@
+name: Mise à jour Loto & EuroMillions
+
+on:
+  schedule:
+    - cron: "0 6 * * 0,2,3,4,6" # Lendemains de tirages à 6h UTC
+  workflow_dispatch:             # Permet de lancer le robot manuellement
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install pandas requests scipy
+
+      - name: Synchroniser les tirages FDJ
+        run: python sync_fdj.py
+
+      - name: Calculer les statistiques
+        run: python build_stats.py
+
+      - name: Sauvegarder les mises à jour
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ docs/stats.json
+          git diff --staged --quiet || git commit -m "Update tirages & stats $(date +'%Y-%m-%d')"
+          git push
 
