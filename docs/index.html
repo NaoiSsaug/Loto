@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tableau de bord Loto & EuroMillions</title>
+  <title>Stats Loto, EuroMillions & Lotto Belge</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -14,7 +14,8 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --hot: #ef4444;
-      --cold: #3b82f6;
+      --cold: #0284c7;
+      --gap: #7c3aed;
       --gold: #eab308;
       --green: #22c55e;
     }
@@ -33,25 +34,25 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    h1 { font-size: 1.5rem; }
+    h1 { font-size: 1.45rem; }
     .meta { color: var(--muted); font-size: 0.85rem; }
     .tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .tab-btn {
       flex: 1;
-      padding: 12px;
+      padding: 11px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       font-weight: 600;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
     .tab-btn.active {
       background: var(--accent);
@@ -62,7 +63,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .card {
       background: var(--card);
@@ -71,7 +72,7 @@
       padding: 16px;
     }
     .card h2 {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -102,11 +103,11 @@
       color: #fff;
     }
     .ball.hot { background: var(--hot); }
-    .ball.cold { background: #0284c7; }
-    .ball.gap { background: #7c3aed; }
+    .ball.cold { background: var(--cold); }
+    .ball.gap { background: var(--gap); }
     .ball.anti { background: var(--green); color: #052e16; }
     .ball.bonus { background: var(--gold); color: #1e293b; }
-    .sub { font-size: 0.75rem; color: var(--muted); }
+    .sub { font-size: 0.74rem; color: var(--muted); }
     .badge {
       display: inline-block;
       padding: 4px 10px;
@@ -122,9 +123,10 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
+      align-items: center;
     }
     .ctrl-btn {
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: transparent;
@@ -132,7 +134,28 @@
       cursor: pointer;
       font-size: 0.85rem;
     }
-    .ctrl-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .gen-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--green);
+      color: #052e16;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .gen-result {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .chart-box { position: relative; height: 320px; width: 100%; }
     #status { text-align: center; padding: 40px; color: var(--muted); }
   </style>
@@ -140,14 +163,15 @@
 <body>
   <header>
     <div>
-      <h1>Stats Loto & EuroMillions</h1>
+      <h1>Stats Loto, EuroMillions & Lotto Belge</h1>
       <div class="meta" id="updated-at">Chargement...</div>
     </div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-game="loto">Loto</button>
+    <button class="tab-btn active" data-game="loto">Loto FR</button>
     <button class="tab-btn" data-game="euromillions">EuroMillions</button>
+    <button class="tab-btn" data-game="lotto_be">Lotto Belge</button>
   </div>
 
   <div id="status">Chargement des données...</div>
@@ -161,6 +185,20 @@
       <div class="card">
         <h2>Audit du hasard (Test du Khi-deux)</h2>
         <div id="audit-info"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>Générateur de grille</h2>
+      <div class="controls">
+        <button class="ctrl-btn active" data-mode="anti">Optimisé Anti-partage</button>
+        <button class="ctrl-btn" data-mode="mix">Mix Stats (Chauds + Retards)</button>
+        <button class="ctrl-btn" data-mode="flash">Pur Flash</button>
+        <button class="gen-btn" id="generate-btn">Générer une grille</button>
+      </div>
+      <div class="gen-result">
+        <div class="balls" id="gen-balls"></div>
+        <div class="meta" id="gen-score"></div>
       </div>
     </div>
 
@@ -183,7 +221,7 @@
       </div>
     </div>
 
-    <div class="card" style="margin-bottom:18px;">
+    <div class="card" style="margin-bottom:16px;">
       <h2>Analyse complète par boule</h2>
       <div class="controls">
         <button class="ctrl-btn active" data-metric="sorties_recentes">50 derniers tirages</button>
@@ -206,6 +244,7 @@
     let allData = null;
     let currentGame = "loto";
     let currentMetric = "sorties_recentes";
+    let currentMode = "anti";
     let chartInstance = null;
 
     function ballEl(num, cls, subText = "") {
@@ -214,6 +253,97 @@
           <div class="ball ${cls}">${num}</div>
           ${subText ? `<span class="sub">${subText}</span>` : ""}
         </div>`;
+    }
+
+    function weightedSample(items, weights, k) {
+      const pool = items.map((item, i) => ({ item, weight: Math.max(0.05, weights[i]) }));
+      const picked = [];
+      for (let step = 0; step < k && pool.length > 0; step++) {
+        const total = pool.reduce((acc, x) => acc + x.weight, 0);
+        let r = Math.random() * total;
+        let idx = 0;
+        for (let i = 0; i < pool.length; i++) {
+          r -= pool[i].weight;
+          if (r <= 0) { idx = i; break; }
+        }
+        picked.push(pool.splice(idx, 1)[0].item);
+      }
+      return picked.sort((a, b) => a - b);
+    }
+
+    function scoreAntiPartage(balls, g) {
+      let score = 40;
+      const above31 = balls.filter(n => n > 31).length;
+      score += Math.round((above31 / balls.length) * 35);
+
+      const lastSet = new Set(g.dernier_tirage.boules);
+      const hotSet = new Set(g.chauds.map(b => b.numero));
+      const overlapLast = balls.filter(n => lastSet.has(n)).length;
+      const overlapHot = balls.filter(n => hotSet.has(n)).length;
+      score += overlapLast === 0 ? 15 : Math.max(0, 10 - overlapLast * 5);
+      score += overlapHot === 0 ? 10 : Math.max(0, 8 - overlapHot * 4);
+
+      const hasConsec = balls.some((n, i) => i > 0 && n === balls[i - 1] + 1);
+      if (hasConsec) score += 5;
+
+      return {
+        score: Math.min(100, Math.max(5, score)),
+        above31,
+        overlapLast,
+      };
+    }
+
+    function generateGrid(g) {
+      const nbBalls = g.nb_balls || g.dernier_tirage.boules.length;
+      const nbBonus = g.nb_bonus || g.dernier_tirage.bonus.length;
+      const sameDrum = Boolean(g.same_drum_bonus);
+      const nums = g.boules.map(b => b.numero);
+      const lastSet = new Set(g.dernier_tirage.boules);
+      const hotSet = new Set(g.chauds.map(b => b.numero));
+      const payouts = g.boules.map(b => b.rapport_moyen).filter(v => v !== null);
+      const avgPay = payouts.length ? payouts.reduce((a, b) => a + b, 0) / payouts.length : 0;
+
+      let pickedBalls = [];
+      if (currentMode === "flash") {
+        pickedBalls = weightedSample(nums, nums.map(() => 1), nbBalls);
+      } else if (currentMode === "mix") {
+        const hotPool = g.chauds.map(b => b.numero);
+        const gapPool = g.ecarts.map(b => b.numero).filter(n => !hotPool.includes(n));
+        const pHot = weightedSample(hotPool, hotPool.map(() => 1), Math.min(2, nbBalls));
+        const pGap = weightedSample(gapPool, gapPool.map(() => 1), Math.min(2, nbBalls - pHot.length));
+        const chosen = new Set([...pHot, ...pGap]);
+        const rest = nums.filter(n => !chosen.has(n));
+        const pRest = weightedSample(rest, rest.map(() => 1), nbBalls - chosen.size);
+        pickedBalls = [...chosen, ...pRest].sort((a, b) => a - b);
+      } else {
+        const weights = g.boules.map(b => {
+          let w = b.numero > 31 ? 3.5 : 1.0;
+          if (b.numero === 7 || b.numero === 13) w *= 0.4;
+          if (lastSet.has(b.numero)) w *= 0.3;
+          if (hotSet.has(b.numero)) w *= 0.6;
+          if (b.rapport_moyen !== null && avgPay > 0) {
+            w *= Math.max(0.5, b.rapport_moyen / avgPay);
+          }
+          return w;
+        });
+        pickedBalls = weightedSample(nums, weights, nbBalls);
+      }
+
+      const bonusPool = g.bonus
+        .map(b => b.numero)
+        .filter(n => !sameDrum || !pickedBalls.includes(n));
+      const pickedBonus = weightedSample(bonusPool, bonusPool.map(() => 1), nbBonus);
+
+      document.getElementById("gen-balls").innerHTML =
+        pickedBalls.map(n => ballEl(n, currentMode === "anti" ? "anti" : "")).join("") +
+        pickedBonus.map(n => ballEl(n, "bonus")).join("");
+
+      const evalRes = scoreAntiPartage(pickedBalls, g);
+      document.getElementById("gen-score").innerHTML =
+        `Indice anti-partage : <strong>${evalRes.score}/100</strong> · ` +
+        `${evalRes.above31}/${nbBalls} numéros > 31 · ` +
+        `${evalRes.overlapLast} commun(s) avec le dernier tirage ` +
+        `<em>(rappel : chaque grille garde la même probabilité de sortir)</em>`;
     }
 
     function renderChart(gameData) {
@@ -256,7 +386,8 @@
       if (!allData || !allData.games[gameKey]) {
         document.getElementById("dashboard").style.display = "none";
         document.getElementById("status").style.display = "block";
-        document.getElementById("status").textContent = "Aucune donnée disponible pour ce jeu pour le moment.";
+        document.getElementById("status").textContent =
+          "Aucune donnée disponible pour ce jeu pour le moment (lance le workflow dans Actions).";
         return;
       }
       document.getElementById("status").style.display = "none";
@@ -286,13 +417,19 @@
       document.getElementById("gap-balls").innerHTML = g.ecarts.map(b => ballEl(b.numero, "gap", `${b.ecart_actuel} tir.`)).join("");
       document.getElementById("anti-balls").innerHTML = g.anti_partage.length
         ? g.anti_partage.map(b => ballEl(b.numero, "anti", `${Math.round(b.rapport_moyen)} €`)).join("")
-        : `<span class="meta">Rapports indisponibles</span>`;
+        : `<span class="meta">Rapports détaillés non publiés pour ce jeu (privilégier les numéros > 31)</span>`;
 
-      document.getElementById("bonus-title").textContent = `${g.bonus_label} (sorties sur les ${g.hot_window} derniers / total)`;
-      document.getElementById("bonus-balls").innerHTML = g.bonus
+      const bonusList = g.bonus.length > 12
+        ? [...g.bonus].sort((a, b) => b.sorties_total - a.sorties_total).slice(0, 10)
+        : g.bonus;
+      document.getElementById("bonus-title").textContent = g.bonus.length > 12
+        ? `${g.bonus_label} (Top 10 historique sur ${g.bonus.length})`
+        : `${g.bonus_label} (sorties sur les ${g.hot_window} derniers / total)`;
+      document.getElementById("bonus-balls").innerHTML = bonusList
         .map(b => ballEl(b.numero, "bonus", `${b.sorties_recentes}× / ${b.sorties_total}`))
         .join("");
 
+      generateGrid(g);
       renderChart(g);
     }
 
@@ -305,13 +442,26 @@
       });
     });
 
-    document.querySelectorAll(".ctrl-btn").forEach(btn => {
+    document.querySelectorAll(".ctrl-btn[data-metric]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".ctrl-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".ctrl-btn[data-metric]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentMetric = btn.dataset.metric;
         if (allData && allData.games[currentGame]) renderChart(allData.games[currentGame]);
       });
+    });
+
+    document.querySelectorAll(".ctrl-btn[data-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ctrl-btn[data-mode]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        if (allData && allData.games[currentGame]) generateGrid(allData.games[currentGame]);
+      });
+    });
+
+    document.getElementById("generate-btn").addEventListener("click", () => {
+      if (allData && allData.games[currentGame]) generateGrid(allData.games[currentGame]);
     });
 
     fetch("./stats.json?t=" + Date.now())
