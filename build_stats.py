@@ -26,6 +26,15 @@ GAMES_CFG = {
         "bonus_cols": ["etoile_1", "etoile_2"],
         "bonus_label": "Étoiles",
     },
+    "lotto_be": {
+        "label": "Lotto Belge",
+        "max_ball": 45,
+        "max_bonus": 45,
+        "ball_cols": ["boule_1", "boule_2", "boule_3", "boule_4", "boule_5", "boule_6"],
+        "bonus_cols": ["numero_bonus"],
+        "bonus_label": "Numéro Bonus",
+    },
+
 }
 
 
