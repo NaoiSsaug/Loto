@@ -17,6 +17,7 @@ GAMES_CFG = {
         "ball_cols": ["boule_1", "boule_2", "boule_3", "boule_4", "boule_5"],
         "bonus_cols": ["numero_chance"],
         "bonus_label": "Numéro Chance",
+        "same_drum_bonus": False,
     },
     "euromillions": {
         "label": "EuroMillions",
@@ -25,6 +26,7 @@ GAMES_CFG = {
         "ball_cols": ["boule_1", "boule_2", "boule_3", "boule_4", "boule_5"],
         "bonus_cols": ["etoile_1", "etoile_2"],
         "bonus_label": "Étoiles",
+        "same_drum_bonus": False,
     },
     "lotto_be": {
         "label": "Lotto Belge",
@@ -33,8 +35,8 @@ GAMES_CFG = {
         "ball_cols": ["boule_1", "boule_2", "boule_3", "boule_4", "boule_5", "boule_6"],
         "bonus_cols": ["numero_bonus"],
         "bonus_label": "Numéro Bonus",
+        "same_drum_bonus": True,
     },
-
 }
 
 
@@ -95,6 +97,11 @@ def compute_game_stats(df: pd.DataFrame, cfg: dict) -> dict:
     return {
         "label": cfg["label"],
         "bonus_label": cfg["bonus_label"],
+        "max_ball": cfg["max_ball"],
+        "nb_balls": len(cfg["ball_cols"]),
+        "max_bonus": cfg["max_bonus"],
+        "nb_bonus": len(cfg["bonus_cols"]),
+        "same_drum_bonus": cfg["same_drum_bonus"],
         "nb_tirages": n_draws,
         "date_debut": str(df["date_iso"].iloc[0]),
         "hot_window": window,
