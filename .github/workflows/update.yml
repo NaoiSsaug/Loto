@@ -1,9 +1,9 @@
-name: Mise à jour Loto & EuroMillions
+name: Mise à jour Loto, EuroMillions & Lotto Belge
 
 on:
   schedule:
-    - cron: "0 6 * * 0,2,3,4,6" # Lendemains de tirages à 6h UTC
-  workflow_dispatch:             # Permet de lancer le robot manuellement
+    - cron: "0 6 * * 0,2,3,4,6"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,10 +19,14 @@ jobs:
           python-version: "3.11"
 
       - name: Installer les dépendances
-        run: pip install pandas requests scipy
+        run: pip install pandas requests scipy openpyxl beautifulsoup4
 
       - name: Synchroniser les tirages FDJ
         run: python sync_fdj.py
+
+      - name: Synchroniser les tirages Lotto Belge
+        continue-on-error: true
+        run: python sync_lotto_be.py
 
       - name: Calculer les statistiques
         run: python build_stats.py
@@ -34,4 +38,3 @@ jobs:
           git add data/ docs/stats.json
           git diff --staged --quiet || git commit -m "Update tirages & stats $(date +'%Y-%m-%d')"
           git push
-
