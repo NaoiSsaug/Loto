@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 13:12 UTC",
+  "updated_at": "2026-12-24 13:20 UTC",
   "games": {
     "loto": {
       "label": "Loto",
@@ -9,126 +9,126 @@
       "max_bonus": 10,
       "nb_bonus": 1,
       "same_drum_bonus": false,
-      "nb_tirages": 2923,
+      "nb_tirages": 2924,
       "date_debut": "2008-10-06",
       "hot_window": 50,
       "dernier_tirage": {
-        "date": "2026-12-21",
+        "date": "2026-12-23",
         "boules": [
-          46,
-          34,
-          30,
-          41,
-          8
+          24,
+          33,
+          45,
+          7,
+          4
         ],
         "bonus": [
-          10
+          2
         ]
       },
       "audit_hasard": {
-        "chi2": 33.09,
-        "p_value": 0.9501,
+        "chi2": 33.11,
+        "p_value": 0.9498,
         "uniforme": true
       },
       "chauds": [
         {
           "numero": 45,
-          "sorties_total": 303,
-          "frequence_pct": 10.37,
-          "sorties_recentes": 10,
-          "ecart_actuel": 5,
-          "rapport_moyen": 1965.69
+          "sorties_total": 304,
+          "frequence_pct": 10.4,
+          "sorties_recentes": 11,
+          "ecart_actuel": 0,
+          "rapport_moyen": 1961.76
+        },
+        {
+          "numero": 4,
+          "sorties_total": 300,
+          "frequence_pct": 10.26,
+          "sorties_recentes": 9,
+          "ecart_actuel": 0,
+          "rapport_moyen": 1646.47
         },
         {
           "numero": 32,
           "sorties_total": 295,
           "frequence_pct": 10.09,
-          "sorties_recentes": 9,
-          "ecart_actuel": 4,
+          "sorties_recentes": 8,
+          "ecart_actuel": 5,
           "rapport_moyen": 1923.39
         },
         {
-          "numero": 4,
-          "sorties_total": 299,
-          "frequence_pct": 10.23,
-          "sorties_recentes": 8,
-          "ecart_actuel": 3,
-          "rapport_moyen": 1649.39
+          "numero": 33,
+          "sorties_total": 288,
+          "frequence_pct": 9.85,
+          "sorties_recentes": 7,
+          "ecart_actuel": 0,
+          "rapport_moyen": 1716.96
         },
         {
           "numero": 8,
           "sorties_total": 283,
           "frequence_pct": 9.68,
           "sorties_recentes": 7,
-          "ecart_actuel": 0,
-          "rapport_moyen": 1686.3
-        },
-        {
-          "numero": 39,
-          "sorties_total": 273,
-          "frequence_pct": 9.34,
-          "sorties_recentes": 7,
           "ecart_actuel": 1,
-          "rapport_moyen": 2144.64
+          "rapport_moyen": 1686.3
         }
       ],
       "froids": [
         {
           "numero": 11,
           "sorties_total": 277,
-          "frequence_pct": 9.48,
+          "frequence_pct": 9.47,
           "sorties_recentes": 1,
-          "ecart_actuel": 41,
+          "ecart_actuel": 42,
           "rapport_moyen": 1351.73
         },
         {
           "numero": 23,
           "sorties_total": 298,
-          "frequence_pct": 10.2,
+          "frequence_pct": 10.19,
           "sorties_recentes": 2,
-          "ecart_actuel": 20,
+          "ecart_actuel": 21,
           "rapport_moyen": 1476.91
         },
         {
           "numero": 34,
           "sorties_total": 289,
-          "frequence_pct": 9.89,
+          "frequence_pct": 9.88,
           "sorties_recentes": 2,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": 1994.39
-        },
-        {
-          "numero": 24,
-          "sorties_total": 301,
-          "frequence_pct": 10.3,
-          "sorties_recentes": 3,
-          "ecart_actuel": 10,
-          "rapport_moyen": 1524.1
         },
         {
           "numero": 19,
           "sorties_total": 279,
           "frequence_pct": 9.54,
           "sorties_recentes": 3,
-          "ecart_actuel": 6,
+          "ecart_actuel": 7,
           "rapport_moyen": 1424.0
+        },
+        {
+          "numero": 37,
+          "sorties_total": 290,
+          "frequence_pct": 9.92,
+          "sorties_recentes": 3,
+          "ecart_actuel": 3,
+          "rapport_moyen": 1956.0
         }
       ],
       "ecarts": [
         {
           "numero": 11,
           "sorties_total": 277,
-          "frequence_pct": 9.48,
+          "frequence_pct": 9.47,
           "sorties_recentes": 1,
-          "ecart_actuel": 41,
+          "ecart_actuel": 42,
           "rapport_moyen": 1351.73
         },
         {
           "numero": 48,
           "sorties_total": 284,
-          "frequence_pct": 9.72,
+          "frequence_pct": 9.71,
           "sorties_recentes": 4,
-          "ecart_actuel": 37,
+          "ecart_actuel": 38,
           "rapport_moyen": 2179.29
         },
         {
@@ -136,7 +136,7 @@
           "sorties_total": 304,
           "frequence_pct": 10.4,
           "sorties_recentes": 4,
-          "ecart_actuel": 30,
+          "ecart_actuel": 31,
           "rapport_moyen": 2217.35
         },
         {
@@ -144,15 +144,15 @@
           "sorties_total": 286,
           "frequence_pct": 9.78,
           "sorties_recentes": 6,
-          "ecart_actuel": 21,
+          "ecart_actuel": 22,
           "rapport_moyen": 1640.3
         },
         {
           "numero": 21,
           "sorties_total": 289,
-          "frequence_pct": 9.89,
+          "frequence_pct": 9.88,
           "sorties_recentes": 5,
-          "ecart_actuel": 20,
+          "ecart_actuel": 21,
           "rapport_moyen": 1709.84
         }
       ],
@@ -160,9 +160,9 @@
         {
           "numero": 35,
           "sorties_total": 301,
-          "frequence_pct": 10.3,
+          "frequence_pct": 10.29,
           "sorties_recentes": 5,
-          "ecart_actuel": 2,
+          "ecart_actuel": 3,
           "rapport_moyen": 2236.22
         },
         {
@@ -170,15 +170,15 @@
           "sorties_total": 304,
           "frequence_pct": 10.4,
           "sorties_recentes": 4,
-          "ecart_actuel": 30,
+          "ecart_actuel": 31,
           "rapport_moyen": 2217.35
         },
         {
           "numero": 48,
           "sorties_total": 284,
-          "frequence_pct": 9.72,
+          "frequence_pct": 9.71,
           "sorties_recentes": 4,
-          "ecart_actuel": 37,
+          "ecart_actuel": 38,
           "rapport_moyen": 2179.29
         },
         {
@@ -186,7 +186,7 @@
           "sorties_total": 273,
           "frequence_pct": 9.34,
           "sorties_recentes": 7,
-          "ecart_actuel": 1,
+          "ecart_actuel": 2,
           "rapport_moyen": 2144.64
         },
         {
@@ -194,7 +194,7 @@
           "sorties_total": 314,
           "frequence_pct": 10.74,
           "sorties_recentes": 6,
-          "ecart_actuel": 5,
+          "ecart_actuel": 6,
           "rapport_moyen": 2122.71
         }
       ],
@@ -203,40 +203,40 @@
           "numero": 1,
           "sorties_total": 300,
           "frequence_pct": 10.26,
-          "sorties_recentes": 6,
-          "ecart_actuel": 15,
+          "sorties_recentes": 5,
+          "ecart_actuel": 16,
           "rapport_moyen": 1541.86
         },
         {
           "numero": 2,
           "sorties_total": 291,
-          "frequence_pct": 9.96,
+          "frequence_pct": 9.95,
           "sorties_recentes": 6,
-          "ecart_actuel": 12,
+          "ecart_actuel": 13,
           "rapport_moyen": 1814.38
         },
         {
           "numero": 3,
           "sorties_total": 315,
-          "frequence_pct": 10.78,
+          "frequence_pct": 10.77,
           "sorties_recentes": 7,
-          "ecart_actuel": 2,
+          "ecart_actuel": 3,
           "rapport_moyen": 1715.82
         },
         {
           "numero": 4,
-          "sorties_total": 299,
-          "frequence_pct": 10.23,
-          "sorties_recentes": 8,
-          "ecart_actuel": 3,
-          "rapport_moyen": 1649.39
+          "sorties_total": 300,
+          "frequence_pct": 10.26,
+          "sorties_recentes": 9,
+          "ecart_actuel": 0,
+          "rapport_moyen": 1646.47
         },
         {
           "numero": 5,
           "sorties_total": 300,
           "frequence_pct": 10.26,
           "sorties_recentes": 4,
-          "ecart_actuel": 7,
+          "ecart_actuel": 8,
           "rapport_moyen": 1491.52
         },
         {
@@ -244,23 +244,23 @@
           "sorties_total": 306,
           "frequence_pct": 10.47,
           "sorties_recentes": 4,
-          "ecart_actuel": 3,
+          "ecart_actuel": 4,
           "rapport_moyen": 1541.18
         },
         {
           "numero": 7,
-          "sorties_total": 304,
-          "frequence_pct": 10.4,
-          "sorties_recentes": 5,
-          "ecart_actuel": 13,
-          "rapport_moyen": 1390.62
+          "sorties_total": 305,
+          "frequence_pct": 10.43,
+          "sorties_recentes": 6,
+          "ecart_actuel": 0,
+          "rapport_moyen": 1388.59
         },
         {
           "numero": 8,
           "sorties_total": 283,
           "frequence_pct": 9.68,
           "sorties_recentes": 7,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": 1686.3
         },
         {
@@ -268,23 +268,23 @@
           "sorties_total": 307,
           "frequence_pct": 10.5,
           "sorties_recentes": 6,
-          "ecart_actuel": 4,
+          "ecart_actuel": 5,
           "rapport_moyen": 1488.36
         },
         {
           "numero": 10,
           "sorties_total": 303,
-          "frequence_pct": 10.37,
-          "sorties_recentes": 6,
-          "ecart_actuel": 1,
+          "frequence_pct": 10.36,
+          "sorties_recentes": 5,
+          "ecart_actuel": 2,
           "rapport_moyen": 1468.48
         },
         {
           "numero": 11,
           "sorties_total": 277,
-          "frequence_pct": 9.48,
+          "frequence_pct": 9.47,
           "sorties_recentes": 1,
-          "ecart_actuel": 41,
+          "ecart_actuel": 42,
           "rapport_moyen": 1351.73
         },
         {
@@ -292,7 +292,7 @@
           "sorties_total": 290,
           "frequence_pct": 9.92,
           "sorties_recentes": 4,
-          "ecart_actuel": 13,
+          "ecart_actuel": 14,
           "rapport_moyen": 1310.56
         },
         {
@@ -300,31 +300,31 @@
           "sorties_total": 333,
           "frequence_pct": 11.39,
           "sorties_recentes": 5,
-          "ecart_actuel": 17,
+          "ecart_actuel": 18,
           "rapport_moyen": 1291.63
         },
         {
           "numero": 14,
           "sorties_total": 277,
-          "frequence_pct": 9.48,
+          "frequence_pct": 9.47,
           "sorties_recentes": 6,
-          "ecart_actuel": 3,
+          "ecart_actuel": 4,
           "rapport_moyen": 1378.14
         },
         {
           "numero": 15,
           "sorties_total": 325,
-          "frequence_pct": 11.12,
-          "sorties_recentes": 6,
-          "ecart_actuel": 9,
+          "frequence_pct": 11.11,
+          "sorties_recentes": 5,
+          "ecart_actuel": 10,
           "rapport_moyen": 1548.67
         },
         {
           "numero": 16,
           "sorties_total": 310,
-          "frequence_pct": 10.61,
+          "frequence_pct": 10.6,
           "sorties_recentes": 5,
-          "ecart_actuel": 4,
+          "ecart_actuel": 5,
           "rapport_moyen": 1630.08
         },
         {
@@ -332,7 +332,7 @@
           "sorties_total": 295,
           "frequence_pct": 10.09,
           "sorties_recentes": 6,
-          "ecart_actuel": 9,
+          "ecart_actuel": 10,
           "rapport_moyen": 1525.31
         },
         {
@@ -340,7 +340,7 @@
           "sorties_total": 286,
           "frequence_pct": 9.78,
           "sorties_recentes": 6,
-          "ecart_actuel": 21,
+          "ecart_actuel": 22,
           "rapport_moyen": 1640.3
         },
         {
@@ -348,7 +348,7 @@
           "sorties_total": 279,
           "frequence_pct": 9.54,
           "sorties_recentes": 3,
-          "ecart_actuel": 6,
+          "ecart_actuel": 7,
           "rapport_moyen": 1424.0
         },
         {
@@ -356,55 +356,55 @@
           "sorties_total": 292,
           "frequence_pct": 9.99,
           "sorties_recentes": 6,
-          "ecart_actuel": 5,
+          "ecart_actuel": 6,
           "rapport_moyen": 1817.15
         },
         {
           "numero": 21,
           "sorties_total": 289,
-          "frequence_pct": 9.89,
+          "frequence_pct": 9.88,
           "sorties_recentes": 5,
-          "ecart_actuel": 20,
+          "ecart_actuel": 21,
           "rapport_moyen": 1709.84
         },
         {
           "numero": 22,
           "sorties_total": 325,
-          "frequence_pct": 11.12,
+          "frequence_pct": 11.11,
           "sorties_recentes": 5,
-          "ecart_actuel": 2,
+          "ecart_actuel": 3,
           "rapport_moyen": 1475.18
         },
         {
           "numero": 23,
           "sorties_total": 298,
-          "frequence_pct": 10.2,
+          "frequence_pct": 10.19,
           "sorties_recentes": 2,
-          "ecart_actuel": 20,
+          "ecart_actuel": 21,
           "rapport_moyen": 1476.91
         },
         {
           "numero": 24,
-          "sorties_total": 301,
-          "frequence_pct": 10.3,
-          "sorties_recentes": 3,
-          "ecart_actuel": 10,
-          "rapport_moyen": 1524.1
+          "sorties_total": 302,
+          "frequence_pct": 10.33,
+          "sorties_recentes": 4,
+          "ecart_actuel": 0,
+          "rapport_moyen": 1521.61
         },
         {
           "numero": 25,
           "sorties_total": 281,
           "frequence_pct": 9.61,
           "sorties_recentes": 4,
-          "ecart_actuel": 5,
+          "ecart_actuel": 6,
           "rapport_moyen": 1567.8
         },
         {
           "numero": 26,
           "sorties_total": 310,
-          "frequence_pct": 10.61,
+          "frequence_pct": 10.6,
           "sorties_recentes": 6,
-          "ecart_actuel": 6,
+          "ecart_actuel": 7,
           "rapport_moyen": 1776.22
         },
         {
@@ -412,7 +412,7 @@
           "sorties_total": 299,
           "frequence_pct": 10.23,
           "sorties_recentes": 3,
-          "ecart_actuel": 1,
+          "ecart_actuel": 2,
           "rapport_moyen": 1548.67
         },
         {
@@ -420,7 +420,7 @@
           "sorties_total": 299,
           "frequence_pct": 10.23,
           "sorties_recentes": 4,
-          "ecart_actuel": 3,
+          "ecart_actuel": 4,
           "rapport_moyen": 1501.66
         },
         {
@@ -428,15 +428,15 @@
           "sorties_total": 309,
           "frequence_pct": 10.57,
           "sorties_recentes": 4,
-          "ecart_actuel": 18,
+          "ecart_actuel": 19,
           "rapport_moyen": 1669.67
         },
         {
           "numero": 30,
           "sorties_total": 310,
-          "frequence_pct": 10.61,
+          "frequence_pct": 10.6,
           "sorties_recentes": 6,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": 1952.94
         },
         {
@@ -444,39 +444,39 @@
           "sorties_total": 314,
           "frequence_pct": 10.74,
           "sorties_recentes": 6,
-          "ecart_actuel": 5,
+          "ecart_actuel": 6,
           "rapport_moyen": 2122.71
         },
         {
           "numero": 32,
           "sorties_total": 295,
           "frequence_pct": 10.09,
-          "sorties_recentes": 9,
-          "ecart_actuel": 4,
+          "sorties_recentes": 8,
+          "ecart_actuel": 5,
           "rapport_moyen": 1923.39
         },
         {
           "numero": 33,
-          "sorties_total": 287,
-          "frequence_pct": 9.82,
-          "sorties_recentes": 6,
-          "ecart_actuel": 2,
-          "rapport_moyen": 1720.26
+          "sorties_total": 288,
+          "frequence_pct": 9.85,
+          "sorties_recentes": 7,
+          "ecart_actuel": 0,
+          "rapport_moyen": 1716.96
         },
         {
           "numero": 34,
           "sorties_total": 289,
-          "frequence_pct": 9.89,
+          "frequence_pct": 9.88,
           "sorties_recentes": 2,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": 1994.39
         },
         {
           "numero": 35,
           "sorties_total": 301,
-          "frequence_pct": 10.3,
+          "frequence_pct": 10.29,
           "sorties_recentes": 5,
-          "ecart_actuel": 2,
+          "ecart_actuel": 3,
           "rapport_moyen": 2236.22
         },
         {
@@ -484,7 +484,7 @@
           "sorties_total": 304,
           "frequence_pct": 10.4,
           "sorties_recentes": 4,
-          "ecart_actuel": 30,
+          "ecart_actuel": 31,
           "rapport_moyen": 2217.35
         },
         {
@@ -492,15 +492,15 @@
           "sorties_total": 290,
           "frequence_pct": 9.92,
           "sorties_recentes": 3,
-          "ecart_actuel": 2,
+          "ecart_actuel": 3,
           "rapport_moyen": 1956.0
         },
         {
           "numero": 38,
           "sorties_total": 315,
-          "frequence_pct": 10.78,
+          "frequence_pct": 10.77,
           "sorties_recentes": 7,
-          "ecart_actuel": 3,
+          "ecart_actuel": 4,
           "rapport_moyen": 1949.94
         },
         {
@@ -508,23 +508,23 @@
           "sorties_total": 273,
           "frequence_pct": 9.34,
           "sorties_recentes": 7,
-          "ecart_actuel": 1,
+          "ecart_actuel": 2,
           "rapport_moyen": 2144.64
         },
         {
           "numero": 40,
           "sorties_total": 298,
-          "frequence_pct": 10.2,
+          "frequence_pct": 10.19,
           "sorties_recentes": 5,
-          "ecart_actuel": 13,
+          "ecart_actuel": 14,
           "rapport_moyen": 2081.06
         },
         {
           "numero": 41,
           "sorties_total": 336,
-          "frequence_pct": 11.5,
+          "frequence_pct": 11.49,
           "sorties_recentes": 5,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": 1954.04
         },
         {
@@ -532,7 +532,7 @@
           "sorties_total": 279,
           "frequence_pct": 9.54,
           "sorties_recentes": 5,
-          "ecart_actuel": 11,
+          "ecart_actuel": 12,
           "rapport_moyen": 2060.39
         },
         {
@@ -540,7 +540,7 @@
           "sorties_total": 281,
           "frequence_pct": 9.61,
           "sorties_recentes": 3,
-          "ecart_actuel": 1,
+          "ecart_actuel": 2,
           "rapport_moyen": 1861.43
         },
         {
@@ -548,23 +548,23 @@
           "sorties_total": 295,
           "frequence_pct": 10.09,
           "sorties_recentes": 5,
-          "ecart_actuel": 8,
+          "ecart_actuel": 9,
           "rapport_moyen": 1870.75
         },
         {
           "numero": 45,
-          "sorties_total": 303,
-          "frequence_pct": 10.37,
-          "sorties_recentes": 10,
-          "ecart_actuel": 5,
-          "rapport_moyen": 1965.69
+          "sorties_total": 304,
+          "frequence_pct": 10.4,
+          "sorties_recentes": 11,
+          "ecart_actuel": 0,
+          "rapport_moyen": 1961.76
         },
         {
           "numero": 46,
           "sorties_total": 290,
           "frequence_pct": 9.92,
           "sorties_recentes": 5,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": 2079.81
         },
         {
@@ -572,23 +572,23 @@
           "sorties_total": 288,
           "frequence_pct": 9.85,
           "sorties_recentes": 4,
-          "ecart_actuel": 4,
+          "ecart_actuel": 5,
           "rapport_moyen": 2108.14
         },
         {
           "numero": 48,
           "sorties_total": 284,
-          "frequence_pct": 9.72,
+          "frequence_pct": 9.71,
           "sorties_recentes": 4,
-          "ecart_actuel": 37,
+          "ecart_actuel": 38,
           "rapport_moyen": 2179.29
         },
         {
           "numero": 49,
           "sorties_total": 300,
           "frequence_pct": 10.26,
-          "sorties_recentes": 6,
-          "ecart_actuel": 8,
+          "sorties_recentes": 5,
+          "ecart_actuel": 9,
           "rapport_moyen": 1589.97
         }
       ],
@@ -597,61 +597,61 @@
           "numero": 1,
           "sorties_total": 301,
           "sorties_recentes": 4,
-          "ecart_actuel": 12
+          "ecart_actuel": 13
         },
         {
           "numero": 2,
-          "sorties_total": 285,
-          "sorties_recentes": 2,
-          "ecart_actuel": 8
+          "sorties_total": 286,
+          "sorties_recentes": 3,
+          "ecart_actuel": 0
         },
         {
           "numero": 3,
           "sorties_total": 290,
           "sorties_recentes": 6,
-          "ecart_actuel": 10
+          "ecart_actuel": 11
         },
         {
           "numero": 4,
           "sorties_total": 291,
           "sorties_recentes": 4,
-          "ecart_actuel": 20
+          "ecart_actuel": 21
         },
         {
           "numero": 5,
           "sorties_total": 306,
-          "sorties_recentes": 7,
-          "ecart_actuel": 1
+          "sorties_recentes": 6,
+          "ecart_actuel": 2
         },
         {
           "numero": 6,
           "sorties_total": 262,
           "sorties_recentes": 2,
-          "ecart_actuel": 2
+          "ecart_actuel": 3
         },
         {
           "numero": 7,
           "sorties_total": 323,
           "sorties_recentes": 7,
-          "ecart_actuel": 3
+          "ecart_actuel": 4
         },
         {
           "numero": 8,
           "sorties_total": 271,
           "sorties_recentes": 6,
-          "ecart_actuel": 11
+          "ecart_actuel": 12
         },
         {
           "numero": 9,
           "sorties_total": 303,
           "sorties_recentes": 8,
-          "ecart_actuel": 4
+          "ecart_actuel": 5
         },
         {
           "numero": 10,
           "sorties_total": 291,
           "sorties_recentes": 4,
-          "ecart_actuel": 0
+          "ecart_actuel": 1
         }
       ]
     },
@@ -1297,93 +1297,77 @@
       "max_bonus": 45,
       "nb_bonus": 1,
       "same_drum_bonus": true,
-      "nb_tirages": 1608,
+      "nb_tirages": 1609,
       "date_debut": "2011-10-01",
       "hot_window": 50,
       "dernier_tirage": {
-        "date": "2026-12-19",
+        "date": "2026-12-23",
         "boules": [
-          7,
-          8,
-          9,
-          13,
-          29,
-          42
+          5,
+          16,
+          17,
+          18,
+          36,
+          38
         ],
         "bonus": [
-          2
+          26
         ]
       },
       "audit_hasard": {
-        "chi2": 50.74,
-        "p_value": 0.2251,
+        "chi2": 51.34,
+        "p_value": 0.208,
         "uniforme": true
       },
       "chauds": [
         {
           "numero": 8,
           "sorties_total": 217,
-          "frequence_pct": 13.5,
+          "frequence_pct": 13.49,
           "sorties_recentes": 13,
-          "ecart_actuel": 0,
-          "rapport_moyen": null
-        },
-        {
-          "numero": 4,
-          "sorties_total": 223,
-          "frequence_pct": 13.87,
-          "sorties_recentes": 12,
-          "ecart_actuel": 6,
+          "ecart_actuel": 1,
           "rapport_moyen": null
         },
         {
           "numero": 29,
           "sorties_total": 231,
-          "frequence_pct": 14.37,
+          "frequence_pct": 14.36,
           "sorties_recentes": 11,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
+          "rapport_moyen": null
+        },
+        {
+          "numero": 4,
+          "sorties_total": 223,
+          "frequence_pct": 13.86,
+          "sorties_recentes": 11,
+          "ecart_actuel": 7,
           "rapport_moyen": null
         },
         {
           "numero": 25,
           "sorties_total": 223,
-          "frequence_pct": 13.87,
-          "sorties_recentes": 11,
-          "ecart_actuel": 5,
+          "frequence_pct": 13.86,
+          "sorties_recentes": 10,
+          "ecart_actuel": 6,
           "rapport_moyen": null
         },
         {
-          "numero": 10,
-          "sorties_total": 219,
-          "frequence_pct": 13.62,
-          "sorties_recentes": 10,
-          "ecart_actuel": 19,
+          "numero": 5,
+          "sorties_total": 195,
+          "frequence_pct": 12.12,
+          "sorties_recentes": 9,
+          "ecart_actuel": 0,
           "rapport_moyen": null
         }
       ],
       "froids": [
         {
-          "numero": 18,
-          "sorties_total": 224,
-          "frequence_pct": 13.93,
-          "sorties_recentes": 3,
-          "ecart_actuel": 34,
-          "rapport_moyen": null
-        },
-        {
           "numero": 33,
           "sorties_total": 213,
-          "frequence_pct": 13.25,
+          "frequence_pct": 13.24,
           "sorties_recentes": 3,
-          "ecart_actuel": 21,
-          "rapport_moyen": null
-        },
-        {
-          "numero": 38,
-          "sorties_total": 235,
-          "frequence_pct": 14.61,
-          "sorties_recentes": 3,
-          "ecart_actuel": 11,
+          "ecart_actuel": 22,
           "rapport_moyen": null
         },
         {
@@ -1391,57 +1375,73 @@
           "sorties_total": 189,
           "frequence_pct": 11.75,
           "sorties_recentes": 3,
-          "ecart_actuel": 8,
+          "ecart_actuel": 9,
           "rapport_moyen": null
         },
         {
           "numero": 2,
           "sorties_total": 199,
-          "frequence_pct": 12.38,
+          "frequence_pct": 12.37,
           "sorties_recentes": 3,
-          "ecart_actuel": 6,
+          "ecart_actuel": 7,
+          "rapport_moyen": null
+        },
+        {
+          "numero": 1,
+          "sorties_total": 213,
+          "frequence_pct": 13.24,
+          "sorties_recentes": 4,
+          "ecart_actuel": 3,
+          "rapport_moyen": null
+        },
+        {
+          "numero": 22,
+          "sorties_total": 201,
+          "frequence_pct": 12.49,
+          "sorties_recentes": 4,
+          "ecart_actuel": 3,
           "rapport_moyen": null
         }
       ],
       "ecarts": [
         {
-          "numero": 18,
-          "sorties_total": 224,
-          "frequence_pct": 13.93,
-          "sorties_recentes": 3,
-          "ecart_actuel": 34,
-          "rapport_moyen": null
-        },
-        {
           "numero": 26,
           "sorties_total": 208,
-          "frequence_pct": 12.94,
-          "sorties_recentes": 7,
-          "ecart_actuel": 30,
+          "frequence_pct": 12.93,
+          "sorties_recentes": 6,
+          "ecart_actuel": 31,
           "rapport_moyen": null
         },
         {
           "numero": 24,
           "sorties_total": 218,
-          "frequence_pct": 13.56,
+          "frequence_pct": 13.55,
           "sorties_recentes": 6,
-          "ecart_actuel": 26,
+          "ecart_actuel": 27,
           "rapport_moyen": null
         },
         {
           "numero": 45,
           "sorties_total": 204,
-          "frequence_pct": 12.69,
+          "frequence_pct": 12.68,
           "sorties_recentes": 5,
-          "ecart_actuel": 22,
+          "ecart_actuel": 23,
           "rapport_moyen": null
         },
         {
           "numero": 33,
           "sorties_total": 213,
-          "frequence_pct": 13.25,
+          "frequence_pct": 13.24,
           "sorties_recentes": 3,
-          "ecart_actuel": 21,
+          "ecart_actuel": 22,
+          "rapport_moyen": null
+        },
+        {
+          "numero": 40,
+          "sorties_total": 212,
+          "frequence_pct": 13.18,
+          "sorties_recentes": 7,
+          "ecart_actuel": 22,
           "rapport_moyen": null
         }
       ],
@@ -1450,113 +1450,113 @@
         {
           "numero": 1,
           "sorties_total": 213,
-          "frequence_pct": 13.25,
+          "frequence_pct": 13.24,
           "sorties_recentes": 4,
-          "ecart_actuel": 2,
+          "ecart_actuel": 3,
           "rapport_moyen": null
         },
         {
           "numero": 2,
           "sorties_total": 199,
-          "frequence_pct": 12.38,
+          "frequence_pct": 12.37,
           "sorties_recentes": 3,
-          "ecart_actuel": 6,
+          "ecart_actuel": 7,
           "rapport_moyen": null
         },
         {
           "numero": 3,
           "sorties_total": 230,
-          "frequence_pct": 14.3,
+          "frequence_pct": 14.29,
           "sorties_recentes": 9,
-          "ecart_actuel": 4,
+          "ecart_actuel": 5,
           "rapport_moyen": null
         },
         {
           "numero": 4,
           "sorties_total": 223,
-          "frequence_pct": 13.87,
-          "sorties_recentes": 12,
-          "ecart_actuel": 6,
+          "frequence_pct": 13.86,
+          "sorties_recentes": 11,
+          "ecart_actuel": 7,
           "rapport_moyen": null
         },
         {
           "numero": 5,
-          "sorties_total": 194,
-          "frequence_pct": 12.06,
-          "sorties_recentes": 8,
-          "ecart_actuel": 12,
+          "sorties_total": 195,
+          "frequence_pct": 12.12,
+          "sorties_recentes": 9,
+          "ecart_actuel": 0,
           "rapport_moyen": null
         },
         {
           "numero": 6,
           "sorties_total": 201,
-          "frequence_pct": 12.5,
+          "frequence_pct": 12.49,
           "sorties_recentes": 8,
-          "ecart_actuel": 1,
+          "ecart_actuel": 2,
           "rapport_moyen": null
         },
         {
           "numero": 7,
           "sorties_total": 206,
-          "frequence_pct": 12.81,
+          "frequence_pct": 12.8,
           "sorties_recentes": 8,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": null
         },
         {
           "numero": 8,
           "sorties_total": 217,
-          "frequence_pct": 13.5,
+          "frequence_pct": 13.49,
           "sorties_recentes": 13,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": null
         },
         {
           "numero": 9,
           "sorties_total": 215,
-          "frequence_pct": 13.37,
+          "frequence_pct": 13.36,
           "sorties_recentes": 6,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": null
         },
         {
           "numero": 10,
           "sorties_total": 219,
-          "frequence_pct": 13.62,
-          "sorties_recentes": 10,
-          "ecart_actuel": 19,
+          "frequence_pct": 13.61,
+          "sorties_recentes": 9,
+          "ecart_actuel": 20,
           "rapport_moyen": null
         },
         {
           "numero": 11,
           "sorties_total": 209,
-          "frequence_pct": 13.0,
+          "frequence_pct": 12.99,
           "sorties_recentes": 6,
-          "ecart_actuel": 2,
+          "ecart_actuel": 3,
           "rapport_moyen": null
         },
         {
           "numero": 12,
           "sorties_total": 215,
-          "frequence_pct": 13.37,
+          "frequence_pct": 13.36,
           "sorties_recentes": 8,
-          "ecart_actuel": 3,
+          "ecart_actuel": 4,
           "rapport_moyen": null
         },
         {
           "numero": 13,
           "sorties_total": 203,
           "frequence_pct": 12.62,
-          "sorties_recentes": 5,
-          "ecart_actuel": 0,
+          "sorties_recentes": 4,
+          "ecart_actuel": 1,
           "rapport_moyen": null
         },
         {
           "numero": 14,
           "sorties_total": 217,
-          "frequence_pct": 13.5,
+          "frequence_pct": 13.49,
           "sorties_recentes": 6,
-          "ecart_actuel": 4,
+          "ecart_actuel": 5,
           "rapport_moyen": null
         },
         {
@@ -1564,63 +1564,63 @@
           "sorties_total": 212,
           "frequence_pct": 13.18,
           "sorties_recentes": 9,
-          "ecart_actuel": 5,
+          "ecart_actuel": 6,
           "rapport_moyen": null
         },
         {
           "numero": 16,
-          "sorties_total": 248,
-          "frequence_pct": 15.42,
-          "sorties_recentes": 8,
-          "ecart_actuel": 9,
+          "sorties_total": 249,
+          "frequence_pct": 15.48,
+          "sorties_recentes": 9,
+          "ecart_actuel": 0,
           "rapport_moyen": null
         },
         {
           "numero": 17,
-          "sorties_total": 221,
-          "frequence_pct": 13.74,
-          "sorties_recentes": 5,
-          "ecart_actuel": 11,
+          "sorties_total": 222,
+          "frequence_pct": 13.8,
+          "sorties_recentes": 6,
+          "ecart_actuel": 0,
           "rapport_moyen": null
         },
         {
           "numero": 18,
-          "sorties_total": 224,
-          "frequence_pct": 13.93,
-          "sorties_recentes": 3,
-          "ecart_actuel": 34,
+          "sorties_total": 225,
+          "frequence_pct": 13.98,
+          "sorties_recentes": 4,
+          "ecart_actuel": 0,
           "rapport_moyen": null
         },
         {
           "numero": 19,
           "sorties_total": 238,
-          "frequence_pct": 14.8,
+          "frequence_pct": 14.79,
           "sorties_recentes": 7,
-          "ecart_actuel": 1,
+          "ecart_actuel": 2,
           "rapport_moyen": null
         },
         {
           "numero": 20,
           "sorties_total": 227,
-          "frequence_pct": 14.12,
+          "frequence_pct": 14.11,
           "sorties_recentes": 5,
-          "ecart_actuel": 1,
+          "ecart_actuel": 2,
           "rapport_moyen": null
         },
         {
           "numero": 21,
           "sorties_total": 213,
-          "frequence_pct": 13.25,
+          "frequence_pct": 13.24,
           "sorties_recentes": 5,
-          "ecart_actuel": 10,
+          "ecart_actuel": 11,
           "rapport_moyen": null
         },
         {
           "numero": 22,
           "sorties_total": 201,
-          "frequence_pct": 12.5,
+          "frequence_pct": 12.49,
           "sorties_recentes": 4,
-          "ecart_actuel": 2,
+          "ecart_actuel": 3,
           "rapport_moyen": null
         },
         {
@@ -1628,39 +1628,39 @@
           "sorties_total": 189,
           "frequence_pct": 11.75,
           "sorties_recentes": 3,
-          "ecart_actuel": 8,
+          "ecart_actuel": 9,
           "rapport_moyen": null
         },
         {
           "numero": 24,
           "sorties_total": 218,
-          "frequence_pct": 13.56,
+          "frequence_pct": 13.55,
           "sorties_recentes": 6,
-          "ecart_actuel": 26,
+          "ecart_actuel": 27,
           "rapport_moyen": null
         },
         {
           "numero": 25,
           "sorties_total": 223,
-          "frequence_pct": 13.87,
-          "sorties_recentes": 11,
-          "ecart_actuel": 5,
+          "frequence_pct": 13.86,
+          "sorties_recentes": 10,
+          "ecart_actuel": 6,
           "rapport_moyen": null
         },
         {
           "numero": 26,
           "sorties_total": 208,
-          "frequence_pct": 12.94,
-          "sorties_recentes": 7,
-          "ecart_actuel": 30,
+          "frequence_pct": 12.93,
+          "sorties_recentes": 6,
+          "ecart_actuel": 31,
           "rapport_moyen": null
         },
         {
           "numero": 27,
           "sorties_total": 215,
-          "frequence_pct": 13.37,
+          "frequence_pct": 13.36,
           "sorties_recentes": 6,
-          "ecart_actuel": 7,
+          "ecart_actuel": 8,
           "rapport_moyen": null
         },
         {
@@ -1668,47 +1668,47 @@
           "sorties_total": 235,
           "frequence_pct": 14.61,
           "sorties_recentes": 7,
-          "ecart_actuel": 3,
+          "ecart_actuel": 4,
           "rapport_moyen": null
         },
         {
           "numero": 29,
           "sorties_total": 231,
-          "frequence_pct": 14.37,
+          "frequence_pct": 14.36,
           "sorties_recentes": 11,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": null
         },
         {
           "numero": 30,
           "sorties_total": 184,
           "frequence_pct": 11.44,
-          "sorties_recentes": 9,
-          "ecart_actuel": 9,
+          "sorties_recentes": 8,
+          "ecart_actuel": 10,
           "rapport_moyen": null
         },
         {
           "numero": 31,
           "sorties_total": 183,
-          "frequence_pct": 11.38,
+          "frequence_pct": 11.37,
           "sorties_recentes": 6,
-          "ecart_actuel": 7,
+          "ecart_actuel": 8,
           "rapport_moyen": null
         },
         {
           "numero": 32,
           "sorties_total": 196,
-          "frequence_pct": 12.19,
+          "frequence_pct": 12.18,
           "sorties_recentes": 8,
-          "ecart_actuel": 18,
+          "ecart_actuel": 19,
           "rapport_moyen": null
         },
         {
           "numero": 33,
           "sorties_total": 213,
-          "frequence_pct": 13.25,
+          "frequence_pct": 13.24,
           "sorties_recentes": 3,
-          "ecart_actuel": 21,
+          "ecart_actuel": 22,
           "rapport_moyen": null
         },
         {
@@ -1716,47 +1716,47 @@
           "sorties_total": 198,
           "frequence_pct": 12.31,
           "sorties_recentes": 5,
-          "ecart_actuel": 8,
+          "ecart_actuel": 9,
           "rapport_moyen": null
         },
         {
           "numero": 35,
           "sorties_total": 230,
-          "frequence_pct": 14.3,
+          "frequence_pct": 14.29,
           "sorties_recentes": 5,
-          "ecart_actuel": 10,
+          "ecart_actuel": 11,
           "rapport_moyen": null
         },
         {
           "numero": 36,
-          "sorties_total": 230,
-          "frequence_pct": 14.3,
-          "sorties_recentes": 6,
-          "ecart_actuel": 9,
+          "sorties_total": 231,
+          "frequence_pct": 14.36,
+          "sorties_recentes": 7,
+          "ecart_actuel": 0,
           "rapport_moyen": null
         },
         {
           "numero": 37,
           "sorties_total": 178,
-          "frequence_pct": 11.07,
+          "frequence_pct": 11.06,
           "sorties_recentes": 5,
-          "ecart_actuel": 1,
+          "ecart_actuel": 2,
           "rapport_moyen": null
         },
         {
           "numero": 38,
-          "sorties_total": 235,
-          "frequence_pct": 14.61,
-          "sorties_recentes": 3,
-          "ecart_actuel": 11,
+          "sorties_total": 236,
+          "frequence_pct": 14.67,
+          "sorties_recentes": 4,
+          "ecart_actuel": 0,
           "rapport_moyen": null
         },
         {
           "numero": 39,
           "sorties_total": 209,
-          "frequence_pct": 13.0,
+          "frequence_pct": 12.99,
           "sorties_recentes": 7,
-          "ecart_actuel": 7,
+          "ecart_actuel": 8,
           "rapport_moyen": null
         },
         {
@@ -1764,15 +1764,15 @@
           "sorties_total": 212,
           "frequence_pct": 13.18,
           "sorties_recentes": 7,
-          "ecart_actuel": 21,
+          "ecart_actuel": 22,
           "rapport_moyen": null
         },
         {
           "numero": 41,
           "sorties_total": 222,
-          "frequence_pct": 13.81,
+          "frequence_pct": 13.8,
           "sorties_recentes": 8,
-          "ecart_actuel": 5,
+          "ecart_actuel": 6,
           "rapport_moyen": null
         },
         {
@@ -1780,31 +1780,31 @@
           "sorties_total": 221,
           "frequence_pct": 13.74,
           "sorties_recentes": 5,
-          "ecart_actuel": 0,
+          "ecart_actuel": 1,
           "rapport_moyen": null
         },
         {
           "numero": 43,
           "sorties_total": 237,
-          "frequence_pct": 14.74,
+          "frequence_pct": 14.73,
           "sorties_recentes": 8,
-          "ecart_actuel": 2,
+          "ecart_actuel": 3,
           "rapport_moyen": null
         },
         {
           "numero": 44,
           "sorties_total": 232,
-          "frequence_pct": 14.43,
+          "frequence_pct": 14.42,
           "sorties_recentes": 7,
-          "ecart_actuel": 4,
+          "ecart_actuel": 5,
           "rapport_moyen": null
         },
         {
           "numero": 45,
           "sorties_total": 204,
-          "frequence_pct": 12.69,
+          "frequence_pct": 12.68,
           "sorties_recentes": 5,
-          "ecart_actuel": 22,
+          "ecart_actuel": 23,
           "rapport_moyen": null
         }
       ],
@@ -1813,271 +1813,271 @@
           "numero": 1,
           "sorties_total": 50,
           "sorties_recentes": 2,
-          "ecart_actuel": 3
+          "ecart_actuel": 4
         },
         {
           "numero": 2,
           "sorties_total": 39,
           "sorties_recentes": 2,
-          "ecart_actuel": 0
+          "ecart_actuel": 1
         },
         {
           "numero": 3,
           "sorties_total": 33,
           "sorties_recentes": 0,
-          "ecart_actuel": 134
+          "ecart_actuel": 135
         },
         {
           "numero": 4,
           "sorties_total": 30,
           "sorties_recentes": 0,
-          "ecart_actuel": 88
+          "ecart_actuel": 89
         },
         {
           "numero": 5,
           "sorties_total": 33,
           "sorties_recentes": 0,
-          "ecart_actuel": 151
+          "ecart_actuel": 152
         },
         {
           "numero": 6,
           "sorties_total": 32,
           "sorties_recentes": 0,
-          "ecart_actuel": 122
+          "ecart_actuel": 123
         },
         {
           "numero": 7,
           "sorties_total": 46,
           "sorties_recentes": 0,
-          "ecart_actuel": 80
+          "ecart_actuel": 81
         },
         {
           "numero": 8,
           "sorties_total": 38,
           "sorties_recentes": 3,
-          "ecart_actuel": 4
+          "ecart_actuel": 5
         },
         {
           "numero": 9,
           "sorties_total": 29,
           "sorties_recentes": 3,
-          "ecart_actuel": 6
+          "ecart_actuel": 7
         },
         {
           "numero": 10,
           "sorties_total": 23,
           "sorties_recentes": 0,
-          "ecart_actuel": 63
+          "ecart_actuel": 64
         },
         {
           "numero": 11,
           "sorties_total": 43,
           "sorties_recentes": 3,
-          "ecart_actuel": 11
+          "ecart_actuel": 12
         },
         {
           "numero": 12,
           "sorties_total": 46,
           "sorties_recentes": 0,
-          "ecart_actuel": 58
+          "ecart_actuel": 59
         },
         {
           "numero": 13,
           "sorties_total": 36,
           "sorties_recentes": 0,
-          "ecart_actuel": 56
+          "ecart_actuel": 57
         },
         {
           "numero": 14,
           "sorties_total": 43,
           "sorties_recentes": 0,
-          "ecart_actuel": 101
+          "ecart_actuel": 102
         },
         {
           "numero": 15,
           "sorties_total": 35,
           "sorties_recentes": 0,
-          "ecart_actuel": 103
+          "ecart_actuel": 104
         },
         {
           "numero": 16,
           "sorties_total": 26,
           "sorties_recentes": 0,
-          "ecart_actuel": 64
+          "ecart_actuel": 65
         },
         {
           "numero": 17,
           "sorties_total": 34,
           "sorties_recentes": 1,
-          "ecart_actuel": 46
+          "ecart_actuel": 47
         },
         {
           "numero": 18,
           "sorties_total": 43,
           "sorties_recentes": 1,
-          "ecart_actuel": 29
+          "ecart_actuel": 30
         },
         {
           "numero": 19,
           "sorties_total": 33,
           "sorties_recentes": 2,
-          "ecart_actuel": 21
+          "ecart_actuel": 22
         },
         {
           "numero": 20,
           "sorties_total": 43,
           "sorties_recentes": 2,
-          "ecart_actuel": 12
+          "ecart_actuel": 13
         },
         {
           "numero": 21,
           "sorties_total": 41,
           "sorties_recentes": 1,
-          "ecart_actuel": 9
+          "ecart_actuel": 10
         },
         {
           "numero": 22,
           "sorties_total": 35,
           "sorties_recentes": 3,
-          "ecart_actuel": 7
+          "ecart_actuel": 8
         },
         {
           "numero": 23,
           "sorties_total": 36,
           "sorties_recentes": 4,
-          "ecart_actuel": 18
+          "ecart_actuel": 19
         },
         {
           "numero": 24,
           "sorties_total": 39,
           "sorties_recentes": 1,
-          "ecart_actuel": 43
+          "ecart_actuel": 44
         },
         {
           "numero": 25,
           "sorties_total": 43,
           "sorties_recentes": 2,
-          "ecart_actuel": 13
+          "ecart_actuel": 14
         },
         {
           "numero": 26,
-          "sorties_total": 34,
-          "sorties_recentes": 1,
-          "ecart_actuel": 28
+          "sorties_total": 35,
+          "sorties_recentes": 2,
+          "ecart_actuel": 0
         },
         {
           "numero": 27,
           "sorties_total": 38,
           "sorties_recentes": 1,
-          "ecart_actuel": 37
+          "ecart_actuel": 38
         },
         {
           "numero": 28,
           "sorties_total": 31,
           "sorties_recentes": 0,
-          "ecart_actuel": 108
+          "ecart_actuel": 109
         },
         {
           "numero": 29,
           "sorties_total": 21,
           "sorties_recentes": 3,
-          "ecart_actuel": 2
+          "ecart_actuel": 3
         },
         {
           "numero": 30,
           "sorties_total": 49,
           "sorties_recentes": 0,
-          "ecart_actuel": 81
+          "ecart_actuel": 82
         },
         {
           "numero": 31,
           "sorties_total": 32,
           "sorties_recentes": 0,
-          "ecart_actuel": 242
+          "ecart_actuel": 243
         },
         {
           "numero": 32,
           "sorties_total": 27,
           "sorties_recentes": 1,
-          "ecart_actuel": 39
+          "ecart_actuel": 40
         },
         {
           "numero": 33,
           "sorties_total": 34,
           "sorties_recentes": 3,
-          "ecart_actuel": 16
+          "ecart_actuel": 17
         },
         {
           "numero": 34,
           "sorties_total": 43,
           "sorties_recentes": 2,
-          "ecart_actuel": 5
+          "ecart_actuel": 6
         },
         {
           "numero": 35,
           "sorties_total": 36,
           "sorties_recentes": 0,
-          "ecart_actuel": 66
+          "ecart_actuel": 67
         },
         {
           "numero": 36,
           "sorties_total": 22,
           "sorties_recentes": 1,
-          "ecart_actuel": 25
+          "ecart_actuel": 26
         },
         {
           "numero": 37,
           "sorties_total": 38,
           "sorties_recentes": 0,
-          "ecart_actuel": 126
+          "ecart_actuel": 127
         },
         {
           "numero": 38,
           "sorties_total": 33,
           "sorties_recentes": 2,
-          "ecart_actuel": 8
+          "ecart_actuel": 9
         },
         {
           "numero": 39,
           "sorties_total": 34,
           "sorties_recentes": 0,
-          "ecart_actuel": 198
+          "ecart_actuel": 199
         },
         {
           "numero": 40,
           "sorties_total": 32,
           "sorties_recentes": 1,
-          "ecart_actuel": 44
+          "ecart_actuel": 45
         },
         {
           "numero": 41,
           "sorties_total": 37,
-          "sorties_recentes": 2,
-          "ecart_actuel": 35
+          "sorties_recentes": 1,
+          "ecart_actuel": 36
         },
         {
           "numero": 42,
           "sorties_total": 37,
           "sorties_recentes": 0,
-          "ecart_actuel": 76
+          "ecart_actuel": 77
         },
         {
           "numero": 43,
           "sorties_total": 31,
           "sorties_recentes": 0,
-          "ecart_actuel": 132
+          "ecart_actuel": 133
         },
         {
           "numero": 44,
           "sorties_total": 26,
           "sorties_recentes": 1,
-          "ecart_actuel": 14
+          "ecart_actuel": 15
         },
         {
           "numero": 45,
           "sorties_total": 44,
           "sorties_recentes": 2,
-          "ecart_actuel": 1
+          "ecart_actuel": 2
         }
       ]
     }
