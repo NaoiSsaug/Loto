@@ -1,5 +1,14 @@
 {
-  "loto": [],
+  "loto": [
+    {
+      "name": "Test G3 (26/12)",
+      "balls": [28, 32, 36, 39, 48],
+      "bonus": [3],
+      "second_draw": false,
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-26"
+    }
+  ],
   "euromillions": [],
   "lotto_be": [
     {
