@@ -31,6 +31,12 @@ jobs:
       - name: Calculer les statistiques
         run: python build_stats.py
 
+      - name: Alerte Telegram (uniquement si gagnant)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python notify_telegram.py
+
       - name: Sauvegarder les mises à jour
         run: |
           git config user.name "github-actions[bot]"
