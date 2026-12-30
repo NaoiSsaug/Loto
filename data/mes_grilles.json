@@ -1,27 +1,5 @@
 {
-  "loto": [
-    {
-      "name": "Test G3 (26/12)",
-      "balls": [28, 32, 36, 39, 48],
-      "bonus": [3],
-      "second_draw": false,
-      "start_date": "2026-12-26",
-      "end_date": "2026-12-26"
-    }
-  ],
+  "loto": [],
   "euromillions": [],
-  "lotto_be": [
-    {
-      "name": "Ticket 1 (LDWM58101)",
-      "balls": [3, 8, 24, 30, 33, 35],
-      "start_date": "2026-12-30",
-      "end_date": "2026-12-30"
-    },
-    {
-      "name": "Ticket 2 (LDWM57979)",
-      "balls": [4, 10, 29, 31, 33, 45],
-      "start_date": "2026-12-30",
-      "end_date": "2026-12-30"
-    }
-  ]
+  "lotto_be": []
 }
