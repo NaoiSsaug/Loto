@@ -6,8 +6,10 @@ import pandas as pd
 from scipy.stats import chisquare
 
 DATA_DIR = Path("data")
+RECENT_FILE = DATA_DIR / "recent_draws.json"
 OUTPUT_JSON = Path("docs/stats.json")
 HOT_WINDOW = 50
+RECENT_LIMIT = 15
 
 GAMES_CFG = {
     "loto": {
@@ -18,6 +20,8 @@ GAMES_CFG = {
         "bonus_cols": ["numero_chance"],
         "bonus_label": "Numéro Chance",
         "same_drum_bonus": False,
+        "ticket_price": 2.20,
+        "second_draw_price": 0.80,
     },
     "euromillions": {
         "label": "EuroMillions",
@@ -27,6 +31,8 @@ GAMES_CFG = {
         "bonus_cols": ["etoile_1", "etoile_2"],
         "bonus_label": "Étoiles",
         "same_drum_bonus": False,
+        "ticket_price": 2.50,
+        "second_draw_price": 0.0,
     },
     "lotto_be": {
         "label": "Lotto Belge",
@@ -36,11 +42,26 @@ GAMES_CFG = {
         "bonus_cols": ["numero_bonus"],
         "bonus_label": "Numéro Bonus",
         "same_drum_bonus": True,
+        "ticket_price": 1.50,
+        "second_draw_price": 0.0,
     },
 }
 
 
-def compute_game_stats(df: pd.DataFrame, cfg: dict) -> dict:
+def fallback_recent_draws(df: pd.DataFrame, cfg: dict) -> list[dict]:
+    draws = []
+    for _, row in df.tail(RECENT_LIMIT).iterrows():
+        draws.append({
+            "date": str(row["date_iso"]),
+            "boules": sorted(int(row[c]) for c in cfg["ball_cols"]),
+            "bonus": sorted(int(row[c]) for c in cfg["bonus_cols"]),
+            "rapports": {},
+            "estime": True,
+        })
+    return draws
+
+
+def compute_game_stats(df: pd.DataFrame, cfg: dict, recent_draws: list[dict] | None) -> dict:
     df = df.sort_values("date_iso").reset_index(drop=True)
     n_draws = len(df)
     window = min(HOT_WINDOW, n_draws)
@@ -94,6 +115,9 @@ def compute_game_stats(df: pd.DataFrame, cfg: dict) -> dict:
         })
 
     last_row = df.iloc[-1]
+    draws_list = recent_draws if recent_draws else fallback_recent_draws(df, cfg)
+    draws_list = sorted(draws_list, key=lambda d: d["date"], reverse=True)[:RECENT_LIMIT]
+
     return {
         "label": cfg["label"],
         "bonus_label": cfg["bonus_label"],
@@ -102,14 +126,17 @@ def compute_game_stats(df: pd.DataFrame, cfg: dict) -> dict:
         "max_bonus": cfg["max_bonus"],
         "nb_bonus": len(cfg["bonus_cols"]),
         "same_drum_bonus": cfg["same_drum_bonus"],
+        "ticket_price": cfg["ticket_price"],
+        "second_draw_price": cfg["second_draw_price"],
         "nb_tirages": n_draws,
         "date_debut": str(df["date_iso"].iloc[0]),
         "hot_window": window,
         "dernier_tirage": {
             "date": str(last_row["date_iso"]),
-            "boules": [int(last_row[c]) for c in cfg["ball_cols"]],
-            "bonus": [int(last_row[c]) for c in cfg["bonus_cols"]],
+            "boules": sorted(int(last_row[c]) for c in cfg["ball_cols"]),
+            "bonus": sorted(int(last_row[c]) for c in cfg["bonus_cols"]),
         },
+        "recent_draws": draws_list,
         "audit_hasard": {
             "chi2": round(float(chi2_stat), 2),
             "p_value": round(float(p_value), 4),
@@ -128,6 +155,13 @@ def compute_game_stats(df: pd.DataFrame, cfg: dict) -> dict:
 
 
 def main() -> None:
+    recent_store = {}
+    if RECENT_FILE.exists():
+        try:
+            recent_store = json.loads(RECENT_FILE.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            recent_store = {}
+
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "games": {},
@@ -141,7 +175,7 @@ def main() -> None:
         df = pd.read_csv(csv_path)
         if df.empty:
             continue
-        payload["games"][game] = compute_game_stats(df, cfg)
+        payload["games"][game] = compute_game_stats(df, cfg, recent_store.get(game))
         print(f"[{game}] Stats générées ({len(df)} tirages).")
 
     OUTPUT_JSON.parent.mkdir(parents=True, exist_ok=True)
