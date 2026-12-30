@@ -1,5 +1,20 @@
 {
   "loto": [],
   "euromillions": [],
-  "lotto_be": []
+  "lotto_be": [
+    {
+      "name": "LDWM58101",
+      "balls": [
+        3,
+        8,
+        24,
+        30,
+        33,
+        35
+      ],
+      "start_date": "2026-12-30",
+      "end_date": "2026-12-30",
+      "batch_id": "1798658638490"
+    }
+  ]
 }
