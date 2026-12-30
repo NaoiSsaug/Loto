@@ -17,6 +17,7 @@
       --hot: #ef4444;
       --cold: #0284c7;
       --gap: #7c3aed;
+      --hist: #0d9488;
       --gold: #eab308;
       --green: #22c55e;
     }
@@ -106,6 +107,7 @@
     .ball.hot { background: var(--hot); }
     .ball.cold { background: var(--cold); }
     .ball.gap { background: var(--gap); }
+    .ball.hist { background: var(--hist); }
     .ball.anti { background: var(--green); color: #052e16; }
     .ball.bonus { background: var(--gold); color: #1e293b; }
     .sub { font-size: 0.72rem; color: var(--muted); }
@@ -274,9 +276,8 @@
     <div class="card" style="margin-bottom:16px;">
       <h2>Générateur multi-grilles</h2>
       <div class="controls">
-        <button class="ctrl-btn active" data-mode="mix_anti">Mix Stats + Anti-partage</button>
-        <button class="ctrl-btn" data-mode="mix">Mix Stats (Chauds + Retards élargi)</button>
-        <button class="ctrl-btn" data-mode="anti">100% Anti-partage</button>
+        <button class="ctrl-btn active" data-mode="optimal">Mix Optimal (Défaut)</button>
+        <button class="ctrl-btn" data-mode="mix_pure">Chauds + Retards pur</button>
         <button class="ctrl-btn" data-mode="flash">Pur Flash</button>
       </div>
       <div class="pack-bar">
@@ -341,7 +342,7 @@
     let allData = null;
     let currentGame = "loto";
     let currentMetric = "sorties_recentes";
-    let currentMode = "mix_anti";
+    let currentMode = "optimal";
     let gridCount = 3;
     let lastGeneratedPack = [];
     let chartInstance = null;
@@ -374,37 +375,14 @@
       return picked;
     }
 
-    function scoreAntiPartage(balls, g) {
-      let score = 40;
-      const above31 = balls.filter(n => n > 31).length;
-      score += Math.round((above31 / balls.length) * 35);
-
-      const lastSet = new Set(g.dernier_tirage.boules);
-      const hotTop5 = new Set(g.chauds.map(b => b.numero));
-      const overlapLast = balls.filter(n => lastSet.has(n)).length;
-      const overlapHot = balls.filter(n => hotTop5.has(n)).length;
-      score += overlapLast === 0 ? 15 : Math.max(0, 10 - overlapLast * 5);
-      score += overlapHot === 0 ? 10 : Math.max(0, 8 - overlapHot * 4);
-
-      const hasConsec = balls.some((n, i) => i > 0 && n === balls[i - 1] + 1);
-      if (hasConsec) score += 5;
-
-      return {
-        score: Math.min(100, Math.max(5, score)),
-        above31,
-        overlapLast,
-      };
-    }
-
-    function antiWeight(b, lastSet, hotTop5, avgPay) {
-      let w = b.numero > 31 ? 3.5 : 1.0;
-      if (b.numero === 7 || b.numero === 13) w *= 0.4;
-      if (lastSet.has(b.numero)) w *= 0.3;
-      if (hotTop5.has(b.numero)) w *= 0.7;
+    function payoutBoost(b, lastSet, avgPay) {
+      let mult = b.numero > 31 ? 2.2 : 1.0;
+      if (b.numero === 7 || b.numero === 13) mult *= 0.6;
+      if (lastSet.has(b.numero)) mult *= 0.35;
       if (b.rapport_moyen !== null && avgPay > 0) {
-        w *= Math.max(0.5, b.rapport_moyen / avgPay);
+        mult *= Math.max(0.6, b.rapport_moyen / avgPay);
       }
-      return w;
+      return mult;
     }
 
     function pickOneGrid(g, usedBalls, usedBonuses, noDupes) {
@@ -412,79 +390,107 @@
       const nbBonus = g.nb_bonus || g.dernier_tirage.bonus.length;
       const sameDrum = Boolean(g.same_drum_bonus);
       const lastSet = new Set(g.dernier_tirage.boules);
-      const hotTop5 = new Set(g.chauds.map(b => b.numero));
       const payouts = g.boules.map(b => b.rapport_moyen).filter(v => v !== null);
       const avgPay = payouts.length ? payouts.reduce((a, b) => a + b, 0) / payouts.length : 0;
 
-      // Vivier disponible (on exclut les boules déjà utilisées sur les grilles précédentes si sans doublons)
+      // Vivier restant disponible (repart à zéro seulement si plus assez de boules)
       let avail = noDupes ? g.boules.filter(b => !usedBalls.has(b.numero)) : [...g.boules];
       if (avail.length < nbBalls) avail = [...g.boules];
-
-      // Viviers élargis (Top 15 chauds et Top 15 retards dans tout l'historique)
-      const hotRank = [...g.boules]
-        .sort((a, b) => b.sorties_recentes - a.sorties_recentes || a.ecart_actuel - b.ecart_actuel)
-        .slice(0, 15);
-      const hotRankSet = new Set(hotRank.map(b => b.numero));
-
-      const gapRank = [...g.boules]
-        .filter(b => !hotRankSet.has(b.numero))
-        .sort((a, b) => b.ecart_actuel - a.ecart_actuel)
-        .slice(0, 15);
-      const gapRankSet = new Set(gapRank.map(b => b.numero));
 
       const tags = {};
       let picked = [];
 
       if (currentMode === "flash") {
         picked = weightedSample(avail.map(b => b.numero), avail.map(() => 1), nbBalls);
-      } else if (currentMode === "anti") {
-        const w = avail.map(b => antiWeight(b, lastSet, hotTop5, avgPay));
-        picked = weightedSample(avail.map(b => b.numero), w, nbBalls);
-        picked.forEach(n => { if (n > 31) tags[n] = ">31"; });
       } else {
-        // Modes "mix" et "mix_anti" : viviers élargis à 15 chauds + 15 retards
-        const useAnti = currentMode === "mix_anti";
-        const availHot = avail.filter(b => hotRankSet.has(b.numero));
-        const availGap = avail.filter(b => gapRankSet.has(b.numero));
+        const useOptimal = currentMode === "optimal";
+        const chosen = new Set();
 
-        const targetHot = Math.min(2, availHot.length, nbBalls);
-        const wHot = availHot.map(b => {
-          const base = 1 + b.sorties_recentes * 0.25;
-          return useAnti ? base * antiWeight(b, lastSet, new Set(), avgPay) : base;
+        // 1. Chauds (Top 12 disponible sur les 50 derniers tirages)
+        const nHot = 2;
+        const hotPool = [...avail]
+          .sort((a, b) => b.sorties_recentes - a.sorties_recentes || a.ecart_actuel - b.ecart_actuel)
+          .slice(0, Math.min(12, avail.length));
+        const hotWeights = hotPool.map(b => {
+          const base = 1 + b.sorties_recentes * 0.3;
+          return useOptimal ? base * payoutBoost(b, lastSet, avgPay) : base;
         });
-        const pHot = weightedSample(availHot.map(b => b.numero), wHot, targetHot);
-        pHot.forEach(n => { tags[n] = "Chaud"; });
+        const pHot = weightedSample(hotPool.map(b => b.numero), hotWeights, Math.min(nHot, nbBalls));
+        pHot.forEach(n => { chosen.add(n); tags[n] = "Chaud"; });
 
-        const targetGap = Math.min(2, availGap.length, nbBalls - pHot.length);
-        const wGap = availGap.map(b => {
-          const base = 1 + b.ecart_actuel * 0.1;
-          return useAnti ? base * antiWeight(b, lastSet, hotTop5, avgPay) : base;
+        // 2. Retards (Top 12 disponible par écart actuel)
+        const nGap = useOptimal ? 2 : Math.max(2, nbBalls - chosen.size);
+        const availForGap = avail.filter(b => !chosen.has(b.numero));
+        const gapPool = [...availForGap]
+          .sort((a, b) => b.ecart_actuel - a.ecart_actuel)
+          .slice(0, Math.min(12, availForGap.length));
+        const gapWeights = gapPool.map(b => {
+          const base = 1 + b.ecart_actuel * 0.12;
+          return useOptimal ? base * payoutBoost(b, lastSet, avgPay) : base;
         });
-        const pGap = weightedSample(availGap.map(b => b.numero), wGap, targetGap);
-        pGap.forEach(n => { tags[n] = "Retard"; });
+        const pGap = weightedSample(
+          gapPool.map(b => b.numero),
+          gapWeights,
+          Math.min(nGap, nbBalls - chosen.size)
+        );
+        pGap.forEach(n => { chosen.add(n); tags[n] = "Retard"; });
 
-        const chosenSet = new Set([...pHot, ...pGap]);
-        const rest = avail.filter(b => !chosenSet.has(b.numero));
-        const wRest = rest.map(b => useAnti ? antiWeight(b, lastSet, hotTop5, avgPay) : 1);
-        const pRest = weightedSample(rest.map(b => b.numero), wRest, nbBalls - chosenSet.size);
-        pRest.forEach(n => { if (useAnti && n > 31) tags[n] = ">31"; });
+        // 3. Pilier Historique (en mode Optimal : 1 boule Loto/EM, 2 boules Lotto Belge)
+        if (chosen.size < nbBalls) {
+          const availForHist = avail.filter(b => !chosen.has(b.numero));
+          const histPool = [...availForHist]
+            .sort((a, b) => b.sorties_total - a.sorties_total)
+            .slice(0, Math.min(12, availForHist.length));
+          const histWeights = histPool.map(b => {
+            const base = 1 + b.frequence_pct * 0.1;
+            return useOptimal ? base * payoutBoost(b, lastSet, avgPay) : base;
+          });
+          const pHist = weightedSample(
+            histPool.map(b => b.numero),
+            histWeights,
+            nbBalls - chosen.size
+          );
+          pHist.forEach(n => { chosen.add(n); tags[n] = "Hist."; });
+        }
 
-        picked = [...chosenSet, ...pRest];
+        picked = [...chosen];
       }
 
       picked.sort((a, b) => a - b);
       if (noDupes) picked.forEach(n => usedBalls.add(n));
 
-      // Tirage des bonus (sans doublons entre grilles quand le réservoir le permet)
-      let bonusAvail = g.bonus.map(b => b.numero).filter(n => !sameDrum || !picked.includes(n));
+      // Tirage des Bonus : stats (chauds + retards) en modes stats, uniforme en Flash
+      let bonusPool = g.bonus.filter(b => !sameDrum || !picked.includes(b.numero));
       if (noDupes) {
-        const freshBonus = bonusAvail.filter(n => !usedBonuses.has(n));
-        if (freshBonus.length >= nbBonus) bonusAvail = freshBonus;
+        const freshBonus = bonusPool.filter(b => !usedBonuses.has(b.numero));
+        if (freshBonus.length >= nbBonus) bonusPool = freshBonus;
       }
-      const pickedBonus = weightedSample(bonusAvail, bonusAvail.map(() => 1), nbBonus).sort((a, b) => a - b);
+
+      let pickedBonus = [];
+      if (currentMode === "flash") {
+        pickedBonus = weightedSample(bonusPool.map(b => b.numero), bonusPool.map(() => 1), nbBonus);
+      } else {
+        // Priorise les bonus les plus chauds ou les plus en retard dans le réservoir dispo
+        const maxRec = Math.max(...bonusPool.map(b => b.sorties_recentes), 1);
+        const maxGap = Math.max(...bonusPool.map(b => b.ecart_actuel), 1);
+        const scoredBonus = bonusPool
+          .map(b => ({
+            numero: b.numero,
+            score: (b.sorties_recentes / maxRec) + (b.ecart_actuel / maxGap),
+          }))
+          .sort((a, b) => b.score - a.score)
+          .slice(0, Math.min(Math.max(6, nbBonus * 2), bonusPool.length));
+        pickedBonus = weightedSample(
+          scoredBonus.map(b => b.numero),
+          scoredBonus.map(b => 0.5 + b.score),
+          nbBonus
+        );
+      }
+      pickedBonus.sort((a, b) => a - b);
       if (noDupes) pickedBonus.forEach(n => usedBonuses.add(n));
 
-      return { balls: picked, bonus: pickedBonus, tags, eval: scoreAntiPartage(picked, g) };
+      const above31 = picked.filter(n => n > 31).length;
+      return { balls: picked, bonus: pickedBonus, tags, above31 };
     }
 
     function generatePack(g) {
@@ -503,7 +509,7 @@
           const tag = gr.tags[n] || "";
           const cls = tag === "Chaud" ? "hot" :
                       tag === "Retard" ? "gap" :
-                      (currentMode === "anti" || tag === ">31") ? "anti" : "";
+                      tag === "Hist." ? "hist" : "";
           return ballEl(n, cls, tag);
         }).join("");
         const bonusHtml = gr.bonus.map(n => ballEl(n, "bonus", "Bonus")).join("");
@@ -511,7 +517,7 @@
           <div class="gen-row">
             <div class="gen-row-head">
               <strong>Grille ${idx + 1}</strong>
-              <span>Anti-partage : <strong>${gr.eval.score}/100</strong> · ${gr.eval.above31}/${gr.balls.length} numéros &gt; 31</span>
+              <span>${gr.above31}/${gr.balls.length} boules &gt; 31</span>
             </div>
             <div class="balls">${ballsHtml}${bonusHtml}</div>
           </div>`;
@@ -520,17 +526,19 @@
       const uniqueBalls = new Set(lastGeneratedPack.flatMap(gr => gr.balls));
       const totalSlots = lastGeneratedPack.reduce((acc, gr) => acc + gr.balls.length, 0);
       const dupesCount = totalSlots - uniqueBalls.size;
-      const avgScore = Math.round(
-        lastGeneratedPack.reduce((acc, gr) => acc + gr.eval.score, 0) / lastGeneratedPack.length
-      );
       const maxBall = g.max_ball || g.boules.length;
 
+      const modeDesc = currentMode === "optimal"
+        ? "Mix Optimal actif : Chauds + Retards + Historique avec protection automatique des gains en arrière-plan."
+        : currentMode === "mix_pure"
+        ? "Chauds + Retards pur sur Top 12 élargi."
+        : "Tirage 100 % aléatoire uniforme.";
+
       document.getElementById("pack-summary").innerHTML =
-        `<strong>Bilan du pack (${gridCount} grille${gridCount > 1 ? "s" : ""}) :</strong> ` +
+        `<strong>Pack (${gridCount} grille${gridCount > 1 ? "s" : ""}) :</strong> ` +
         `<strong>${uniqueBalls.size}</strong> numéros distincts couverts sur ${maxBall} ` +
-        `(${dupesCount === 0 ? "0 doublon" : dupesCount + " doublon(s)"}) · ` +
-        `Score anti-partage moyen : <strong>${avgScore}/100</strong>.<br>` +
-        `<span class="meta">Rappel : chaque grille garde exactement la même probabilité brute de sortir ; l'objectif est de couvrir plus large et d'éviter le partage des gains.</span>`;
+        `(${dupesCount === 0 ? "0 doublon" : dupesCount + " doublon(s)"}).<br>` +
+        `<span class="meta">${modeDesc}</span>`;
     }
 
     function renderChart(gameData) {
@@ -604,7 +612,7 @@
       document.getElementById("gap-balls").innerHTML = g.ecarts.map(b => ballEl(b.numero, "gap", `${b.ecart_actuel} tir.`)).join("");
       document.getElementById("anti-balls").innerHTML = g.anti_partage.length
         ? g.anti_partage.map(b => ballEl(b.numero, "anti", `${Math.round(b.rapport_moyen)} €`)).join("")
-        : `<span class="meta">Rapports détaillés non publiés pour ce jeu (privilégier les numéros > 31)</span>`;
+        : `<span class="meta">Rapports détaillés non publiés pour ce jeu</span>`;
 
       const bonusList = g.bonus.length > 12
         ? [...g.bonus].sort((a, b) => b.sorties_total - a.sorties_total).slice(0, 10)
