@@ -20,6 +20,7 @@
       --hist: #0d9488;
       --gold: #eab308;
       --green: #22c55e;
+      --orange: #f97316;
       --win-bg: rgba(34, 197, 94, 0.14);
       --win-border: rgba(34, 197, 94, 0.45);
     }
@@ -38,15 +39,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    h1 { font-size: 1.45rem; }
-    .meta { color: var(--muted); font-size: 0.84rem; }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    h1 { font-size: 1.4rem; }
+    .meta { color: var(--muted); font-size: 0.83rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       flex: 1;
       padding: 11px 8px;
@@ -56,13 +53,9 @@
       color: var(--text);
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-    }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -82,18 +75,8 @@
       letter-spacing: 0.04em;
       margin-bottom: 12px;
     }
-    .balls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .ball-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
+    .balls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ball-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .ball {
       width: 40px;
       height: 40px;
@@ -113,44 +96,31 @@
     .ball.anti { background: var(--green); color: #052e16; }
     .ball.bonus { background: var(--gold); color: #1e293b; }
     .ball.muted-ball { background: #334155; color: #cbd5e1; }
-    .ball.hit {
-      background: var(--green);
-      color: #052e16;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
-    }
-    .ball.bonus-hit {
-      background: var(--gold);
-      color: #1e293b;
-      box-shadow: 0 0 0 3px var(--green);
-    }
+    .ball.hit { background: var(--green); color: #052e16; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35); }
+    .ball.bonus-hit { background: var(--gold); color: #1e293b; box-shadow: 0 0 0 3px var(--green); }
     .sub { font-size: 0.72rem; color: var(--muted); }
     .badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       margin-top: 8px;
     }
     .badge.ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
     .badge.warn { background: rgba(234, 179, 8, 0.2); color: #fde047; }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-    .ctrl-btn {
-      padding: 7px 12px;
+    .badge.err { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .ctrl-btn, .preset-btn {
+      padding: 6px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--text);
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
-    .ctrl-btn.active {
+    .ctrl-btn.active, .preset-btn.active {
       background: var(--accent);
       color: #0f172a;
       border-color: var(--accent);
@@ -161,15 +131,11 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-top: 8px;
       border-top: 1px solid var(--border);
     }
-    .count-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .count-group { display: flex; align-items: center; gap: 6px; }
     .count-btn {
       width: 34px;
       height: 34px;
@@ -180,71 +146,79 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .count-btn.active {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-    }
+    .count-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
     .toggle-label {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text);
       cursor: pointer;
       user-select: none;
     }
-    .toggle-label input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--green);
-    }
-    .gen-btn {
-      padding: 9px 15px;
+    .toggle-label input { width: 16px; height: 16px; accent-color: var(--green); }
+    .btn-green {
+      padding: 8px 14px;
       border-radius: 8px;
       border: none;
       background: var(--green);
       color: #052e16;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
-    .save-btn {
-      padding: 9px 15px;
+    .btn-accent {
+      padding: 8px 14px;
       border-radius: 8px;
       border: none;
       background: var(--accent);
       color: #0f172a;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
-    .copy-btn {
-      padding: 9px 13px;
+    .btn-orange {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      background: rgba(249, 115, 22, 0.16);
+      color: #fdba74;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.83rem;
+    }
+    .btn-soft {
+      padding: 7px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card-soft);
       color: var(--text);
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
-    .danger-btn {
-      padding: 5px 10px;
+    .btn-sm { padding: 5px 9px; font-size: 0.77rem; border-radius: 7px; }
+    .btn-danger {
+      padding: 6px 10px;
       border-radius: 7px;
       border: 1px solid rgba(239, 68, 68, 0.45);
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
       cursor: pointer;
       font-size: 0.78rem;
       font-weight: 600;
     }
-    .gen-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
+    .btn-danger-solid {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: none;
+      background: #dc2626;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
+    .gen-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
     .gen-row {
       background: var(--card-soft);
       border: 1px solid var(--border);
@@ -254,10 +228,7 @@
       flex-direction: column;
       gap: 8px;
     }
-    .gen-row.is-winner {
-      background: var(--win-bg);
-      border-color: var(--win-border);
-    }
+    .gen-row.is-winner { background: var(--win-bg); border-color: var(--win-border); }
     .gen-row-head {
       display: flex;
       flex-wrap: wrap;
@@ -273,15 +244,11 @@
       padding: 3px 10px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       background: var(--green);
       color: #052e16;
     }
-    .gain-pill.zero {
-      background: #334155;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .gain-pill.zero { background: #334155; color: var(--muted); font-weight: 600; }
     .wallet-banner {
       display: flex;
       flex-wrap: wrap;
@@ -292,16 +259,16 @@
       border-radius: 12px;
       background: var(--card-soft);
       border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .wallet-banner.has-gain { background: var(--win-bg); border-color: var(--win-border); }
+    .wallet-total { font-size: 1.25rem; font-weight: 800; color: var(--green); }
+    .wallet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 12px;
-    }
-    .wallet-banner.has-gain {
-      background: var(--win-bg);
-      border-color: var(--win-border);
-    }
-    .wallet-total {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--green);
+      align-items: center;
     }
     .field-input, .field-select {
       background: var(--bg);
@@ -309,29 +276,23 @@
       color: var(--text);
       border-radius: 8px;
       padding: 7px 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
-    .manual-box {
-      margin-top: 12px;
+    .panel-box {
+      margin-bottom: 12px;
       padding: 12px;
       border-radius: 10px;
       background: var(--card-soft);
       border: 1px dashed var(--border);
     }
-    .manual-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
+    .form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
     .pack-summary {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.25);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text);
       line-height: 1.45;
     }
@@ -341,6 +302,16 @@
       padding-top: 6px;
       border-top: 1px solid rgba(148, 163, 184, 0.15);
     }
+    .sync-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--gold);
+    }
+    .sync-dot.ok { background: var(--green); }
+    .sync-dot.err { background: var(--hot); }
     .chart-box { position: relative; height: 320px; width: 100%; }
     #status { text-align: center; padding: 40px; color: var(--muted); }
   </style>
@@ -351,7 +322,29 @@
       <h1>Stats Loto, EuroMillions & Lotto Belge</h1>
       <div class="meta" id="updated-at">Chargement...</div>
     </div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button class="btn-soft" id="gh-toggle-btn"><span class="sync-dot" id="gh-dot"></span><span id="gh-btn-label">Sync GitHub</span></button>
+      <button class="btn-soft" id="gh-refresh-btn" title="Recharger mes_grilles.json depuis GitHub">↻</button>
+    </div>
   </header>
+
+  <!-- CONFIGURATION GITHUB (TOKEN STOCKÉ UNIQUEMENT SUR CE TÉLÉPHONE) -->
+  <div id="gh-panel" class="panel-box" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <strong>Connexion directe à GitHub (Bot Telegram)</strong>
+      <span class="meta" id="gh-sync-status">Non connecté</span>
+    </div>
+    <div class="meta" style="margin-top:4px;">
+      Le token reste enregistré uniquement dans ce navigateur (jamais envoyé ailleurs que sur api.github.com).
+    </div>
+    <div class="form-row">
+      <input type="password" id="gh-token" class="field-input" placeholder="Token GitHub (github_pat_...)" style="flex:1; min-width:220px;" />
+      <input type="text" id="gh-owner" class="field-input" value="NaoiSsaug" style="width:120px;" title="Compte GitHub" />
+      <input type="text" id="gh-repo" class="field-input" value="Loto" style="width:95px;" title="Nom du dépôt" />
+      <button class="btn-green" id="gh-save-btn">Connecter</button>
+      <button class="btn-danger" id="gh-logout-btn">Oublier token</button>
+    </div>
+  </div>
 
   <div class="tabs">
     <button class="tab-btn active" data-game="loto">Loto FR</button>
@@ -374,27 +367,36 @@
       </div>
     </div>
 
-    <!-- MES GRILLES ENREGISTRÉES & CALCUL DES GAINS -->
+    <!-- MES GRILLES VALIDÉES & GAINS (SYNCHRONISÉES AVEC data/mes_grilles.json) -->
     <div class="card" style="margin-bottom:16px;">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-        <h2 style="margin-bottom:0;">Mes grilles enregistrées & Gains</h2>
+        <h2 style="margin-bottom:0;">Mes grilles validées & Gains</h2>
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <select id="draw-check-select" class="field-select"></select>
-          <button class="copy-btn" id="toggle-manual-btn">+ Saisir un ticket</button>
+          <button class="btn-soft" id="toggle-manual-btn">+ Saisir un ticket</button>
         </div>
       </div>
 
-      <div id="manual-form" class="manual-box" style="display:none;">
+      <div id="manual-form" class="panel-box" style="display:none;">
         <div class="meta" id="manual-hint">Saisis tes numéros séparés par des espaces</div>
-        <div class="manual-grid">
-          <input type="text" id="manual-balls" class="field-input" placeholder="Ex: 11 39 40 45 48" style="min-width:190px;" />
-          <input type="text" id="manual-bonus" class="field-input" placeholder="Chance / Étoiles" style="width:130px;" />
+        <div class="form-row">
+          <input type="text" id="manual-name" class="field-input" placeholder="Nom (optionnel)" style="width:140px;" />
+          <input type="text" id="manual-balls" class="field-input" placeholder="Ex: 11 39 40 45 48" style="min-width:185px;" />
+          <input type="text" id="manual-bonus" class="field-input" placeholder="Chance / Étoiles" style="width:125px;" />
           <label class="toggle-label" id="manual-second-wrap">
             <input type="checkbox" id="manual-second" checked />
             2nd tirage
           </label>
-          <input type="date" id="manual-start-date" class="field-input" title="Date du 1er tirage joué" />
-          <button class="gen-btn" id="manual-save-btn">Enregistrer</button>
+        </div>
+        <div class="form-row">
+          <span class="meta">Du</span>
+          <input type="date" id="manual-start-date" class="field-input" />
+          <span class="meta">Au</span>
+          <input type="date" id="manual-end-date" class="field-input" />
+          <button class="preset-btn" data-manual-preset="1">1 tirage</button>
+          <button class="preset-btn" data-manual-preset="3">3 tirages</button>
+          <button class="preset-btn" data-manual-preset="0">∞</button>
+          <button class="btn-green" id="manual-save-btn">Enregistrer</button>
         </div>
         <div class="meta" id="manual-error" style="color:#fca5a5; margin-top:6px;"></div>
       </div>
@@ -402,7 +404,7 @@
       <div id="saved-wallet-content"></div>
     </div>
 
-    <!-- GÉNÉRATEUR MULTI-GRILLES -->
+    <!-- GÉNÉRATEUR MULTI-GRILLES + VALIDATION DIRECTE -->
     <div class="card" style="margin-bottom:16px;">
       <h2>Générateur multi-grilles</h2>
       <div class="controls">
@@ -425,12 +427,26 @@
         </label>
         <label class="toggle-label" id="pack-second-wrap">
           <input type="checkbox" id="pack-second" checked />
-          Option 2nd tirage
+          2nd tirage
         </label>
-        <button class="gen-btn" id="generate-btn">Générer le pack</button>
-        <button class="save-btn" id="save-pack-btn">Enregistrer ce pack</button>
-        <button class="copy-btn" id="copy-btn">Copier</button>
+        <button class="btn-green" id="generate-btn">Générer</button>
+        <button class="btn-soft" id="copy-btn">Copier</button>
       </div>
+
+      <!-- VALIDATION UNE FOIS LE TICKET PAYÉ -->
+      <div class="pack-bar" style="padding-top:10px;">
+        <span class="meta">Validité du ticket :</span>
+        <input type="date" id="pack-start-date" class="field-input" title="Date du 1er tirage" />
+        <span class="meta">→</span>
+        <input type="date" id="pack-end-date" class="field-input" title="Date du dernier tirage (vide = permanent)" />
+        <button class="preset-btn active" data-pack-preset="1">1 tirage</button>
+        <button class="preset-btn" data-pack-preset="2">2 tirages</button>
+        <button class="preset-btn" data-pack-preset="3">3 tirages</button>
+        <button class="preset-btn" data-pack-preset="0">∞</button>
+        <button class="btn-accent" id="validate-add-btn">Valider & Ajouter</button>
+        <button class="btn-orange" id="validate-replace-btn">Valider & Écraser ce jeu</button>
+      </div>
+
       <div class="gen-list" id="gen-list"></div>
       <div class="pack-summary" id="pack-summary"></div>
     </div>
@@ -474,15 +490,14 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "loto_dashboard_saved_grids_v2";
-    let allData = null;
-    let currentGame = "loto";
-    let currentMetric = "sorties_recentes";
-    let currentMode = "optimal";
-    let gridCount = 3;
-    let lastGeneratedPack = [];
-    let chartInstance = null;
-
+    const STORAGE_GRIDS_KEY = "loto_dashboard_grids_v3";
+    const STORAGE_GH_KEY = "loto_dashboard_gh_cfg_v1";
+    const GRIDS_PATH = "data/mes_grilles.json";
+    const DRAW_DAYS = {
+      loto: [1, 3, 6],         // Lundi, Mercredi, Samedi
+      euromillions: [2, 5],    // Mardi, Vendredi
+      lotto_be: [3, 6],        // Mercredi, Samedi
+    };
     const FALLBACK_PAYOUTS = {
       loto: { "1": 2000000, "2": 100000, "3": 1000, "4": 400, "5": 50, "6": 20, "7": 10, "8": 4.4, "9": 2.2 },
       loto_second: { "1": 100000, "2": 1000, "3": 50, "4": 3.0 },
@@ -493,7 +508,20 @@
       lotto_be: { "1": 1000000, "2": 50000, "3": 1250, "4": 250, "5": 25, "6": 11.7, "7": 7.5, "8": 4.5, "9": 1.5 },
     };
 
+    let allData = null;
+    let gridsStore = { loto: [], euromillions: [], lotto_be: [] };
+    let currentGame = "loto";
+    let currentMetric = "sorties_recentes";
+    let currentMode = "optimal";
+    let gridCount = 3;
+    let packPresetDraws = 1;
+    let editingIndex = null;
+    let lastGeneratedPack = [];
+    let chartInstance = null;
+    let ghFileSha = null;
+
     function pad2(n) { return String(n).padStart(2, "0"); }
+    function round2(n) { return Math.round(n * 100) / 100; }
     function fmtEuro(v) {
       return Number(v || 0).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     }
@@ -501,7 +529,39 @@
       const d = new Date();
       return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
     }
-
+    function computeEndDate(gameKey, startISO, nDraws) {
+      if (!nDraws || nDraws <= 0) return "";
+      const days = DRAW_DAYS[gameKey] || [1, 3, 6];
+      const parts = (startISO || todayISO()).split("-").map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      let left = nDraws;
+      for (let i = 0; i < 60; i++) {
+        if (days.includes(d.getDay())) {
+          left--;
+          if (left === 0) {
+            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+          }
+        }
+        d.setDate(d.getDate() + 1);
+      }
+      return startISO || todayISO();
+    }
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
     function ballEl(num, cls, subText = "") {
       return `
         <div class="ball-wrap">
@@ -510,26 +570,148 @@
         </div>`;
     }
 
-    function loadSavedStore() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      } catch {
-        return {};
+    // --- NORMALISATION & STOCKAGE LOCAL + SYNC GITHUB ---
+    function normalizeGrid(g) {
+      const out = {
+        name: g.name || "Grille",
+        balls: [...new Set((g.balls || []).map(Number))].sort((a, b) => a - b),
+      };
+      if (Array.isArray(g.bonus) && g.bonus.length) {
+        out.bonus = [...new Set(g.bonus.map(Number))].sort((a, b) => a - b);
       }
+      if (g.second_draw || g.secondDraw) out.second_draw = true;
+      const sd = g.start_date || g.startDate || "";
+      const ed = g.end_date || g.endDate || "";
+      if (sd) out.start_date = sd;
+      if (ed) out.end_date = ed;
+      if (g.batch_id) out.batch_id = String(g.batch_id);
+      return out;
     }
-    function saveSavedStore(store) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    }
-    function getSavedGrids(gameKey) {
-      const store = loadSavedStore();
-      return Array.isArray(store[gameKey]) ? store[gameKey] : [];
-    }
-    function setSavedGrids(gameKey, list) {
-      const store = loadSavedStore();
-      store[gameKey] = list;
-      saveSavedStore(store);
+    function normalizeStore(raw) {
+      return {
+        loto: Array.isArray(raw && raw.loto) ? raw.loto.map(normalizeGrid) : [],
+        euromillions: Array.isArray(raw && raw.euromillions) ? raw.euromillions.map(normalizeGrid) : [],
+        lotto_be: Array.isArray(raw && raw.lotto_be) ? raw.lotto_be.map(normalizeGrid) : [],
+      };
     }
 
+    function loadGhCfg() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_GH_KEY) || "{}");
+        return {
+          token: parsed.token || "",
+          owner: parsed.owner || "NaoiSsaug",
+          repo: parsed.repo || "Loto",
+          branch: parsed.branch || "main",
+        };
+      } catch {
+        return { token: "", owner: "NaoiSsaug", repo: "Loto", branch: "main" };
+      }
+    }
+    function saveGhCfg(cfg) {
+      localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(cfg));
+    }
+    function setSyncBadge(state, text) {
+      const dot = document.getElementById("gh-dot");
+      const label = document.getElementById("gh-btn-label");
+      const st = document.getElementById("gh-sync-status");
+      dot.className = "sync-dot" + (state === "ok" ? " ok" : state === "err" ? " err" : "");
+      label.textContent = text;
+      st.textContent = text;
+    }
+
+    function loadLocalGrids() {
+      try {
+        const v3 = localStorage.getItem(STORAGE_GRIDS_KEY);
+        if (v3) return normalizeStore(JSON.parse(v3));
+        const v2 = localStorage.getItem("loto_dashboard_saved_grids_v2");
+        if (v2) return normalizeStore(JSON.parse(v2));
+      } catch {}
+      return { loto: [], euromillions: [], lotto_be: [] };
+    }
+    function saveLocalGrids() {
+      localStorage.setItem(STORAGE_GRIDS_KEY, JSON.stringify(gridsStore));
+    }
+
+    async function pullGridsFromGitHub(silent = false) {
+      const cfg = loadGhCfg();
+      const headers = { Accept: "application/vnd.github+json" };
+      if (cfg.token) headers.Authorization = `Bearer ${cfg.token}`;
+
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${GRIDS_PATH}?ref=${encodeURIComponent(cfg.branch)}`;
+      try {
+        const resp = await fetch(url, { headers, cache: "no-store" });
+        if (resp.status === 404) {
+          ghFileSha = null;
+          setSyncBadge(cfg.token ? "ok" : "warn", cfg.token ? "GitHub prêt" : "Mode local");
+          return;
+        }
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        ghFileSha = data.sha;
+        const decoded = JSON.parse(base64ToUtf8(data.content));
+        gridsStore = normalizeStore(decoded);
+        saveLocalGrids();
+        setSyncBadge(cfg.token ? "ok" : "warn", cfg.token ? "GitHub synchro ✓" : "Lecture seule (token requis)");
+        if (allData && allData.games[currentGame]) renderSavedWallet(allData.games[currentGame]);
+      } catch (err) {
+        if (!silent) setSyncBadge("err", `Erreur GitHub (${err.message})`);
+      }
+    }
+
+    async function persistGrids(commitMsg) {
+      saveLocalGrids();
+      const cfg = loadGhCfg();
+      if (!cfg.token) {
+        setSyncBadge("warn", "Enregistré en local (token requis pour Telegram)");
+        return;
+      }
+
+      setSyncBadge("warn", "Envoi vers GitHub...");
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${GRIDS_PATH}`;
+      const headers = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${cfg.token}`,
+        "Content-Type": "application/json",
+      };
+
+      const doPut = async () => {
+        const body = {
+          message: commitMsg || "Mise à jour mes_grilles.json depuis le tableau de bord",
+          content: utf8ToBase64(JSON.stringify(gridsStore, null, 2) + "\n"),
+          branch: cfg.branch,
+        };
+        if (ghFileSha) body.sha = ghFileSha;
+        return fetch(url, { method: "PUT", headers, body: JSON.stringify(body) });
+      };
+
+      try {
+        let resp = await doPut();
+        if (resp.status === 409 || resp.status === 422) {
+          // Récupère le dernier SHA (ex: si GitHub Actions vient de purger) puis réessaie 1 fois
+          const getResp = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, {
+            headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${cfg.token}` },
+            cache: "no-store",
+          });
+          if (getResp.ok) {
+            const meta = await getResp.json();
+            ghFileSha = meta.sha;
+            resp = await doPut();
+          }
+        }
+        if (!resp.ok) {
+          const errBody = await resp.json().catch(() => ({}));
+          throw new Error(errBody.message || `HTTP ${resp.status}`);
+        }
+        const res = await resp.json();
+        ghFileSha = res.content && res.content.sha ? res.content.sha : ghFileSha;
+        setSyncBadge("ok", "Synchronisé GitHub ✓");
+      } catch (err) {
+        setSyncBadge("err", `Échec synchro : ${err.message}`);
+      }
+    }
+
+    // --- CALCUL DES RANGS & GAINS ---
     function getRank(gameKey, mainHits, bonusHits, hasRank14 = false) {
       if (gameKey === "loto") {
         if (mainHits === 5 && bonusHits === 1) return { rank: 1, label: "5 + Chance (Jackpot !)" };
@@ -578,14 +760,10 @@
     function evaluateGridAgainstDraw(gameKey, grid, draw) {
       const drawBalls = new Set(draw.boules);
       const drawBonus = new Set(draw.bonus);
-
       const matchedBalls = grid.balls.filter(n => drawBalls.has(n));
-      let matchedBonus = [];
-      if (gameKey === "lotto_be") {
-        matchedBonus = grid.balls.filter(n => drawBonus.has(n));
-      } else {
-        matchedBonus = (grid.bonus || []).filter(n => drawBonus.has(n));
-      }
+      const matchedBonus = gameKey === "lotto_be"
+        ? grid.balls.filter(n => drawBonus.has(n))
+        : (grid.bonus || []).filter(n => drawBonus.has(n));
 
       const rapports = draw.rapports || {};
       const hasRank14 = Object.prototype.hasOwnProperty.call(rapports, "14");
@@ -611,7 +789,7 @@
 
       let secondGain = 0;
       let secondLabel = "";
-      if (gameKey === "loto" && grid.secondDraw && draw.second_tirage) {
+      if (gameKey === "loto" && grid.second_draw && draw.second_tirage) {
         const secSet = new Set(draw.second_tirage.boules);
         const secondHits = grid.balls.filter(n => secSet.has(n));
         if (secondHits.length >= 2) {
@@ -626,8 +804,6 @@
       return {
         matchedBalls: new Set(matchedBalls),
         matchedBonus: new Set(matchedBonus),
-        mainGain,
-        secondGain,
         totalGain: round2(mainGain + secondGain),
         mainLabel,
         secondLabel,
@@ -635,40 +811,71 @@
       };
     }
 
-    function round2(n) { return Math.round(n * 100) / 100; }
-
     function populateDrawSelect(g) {
       const sel = document.getElementById("draw-check-select");
       const draws = g.recent_draws && g.recent_draws.length
         ? g.recent_draws
         : [{ date: g.dernier_tirage.date, boules: g.dernier_tirage.boules, bonus: g.dernier_tirage.bonus, rapports: {}, estime: true }];
-
       const prevVal = sel.value;
       sel.innerHTML =
         `<option value="latest">Dernier tirage (${draws[0].date})</option>` +
-        `<option value="since_date">Cumul depuis date du ticket</option>` +
+        `<option value="since_date">Cumul sur validité du ticket</option>` +
         draws.map((d, i) => `<option value="idx_${i}">Tirage du ${d.date}</option>`).join("");
+      sel.value = [...sel.options].some(o => o.value === prevVal) ? prevVal : "latest";
+    }
 
-      if ([...sel.options].some(o => o.value === prevVal)) {
-        sel.value = prevVal;
-      } else {
-        sel.value = "latest";
-      }
+    function renderEditInlineForm(gr, idx, g) {
+      const isLoto = currentGame === "loto";
+      return `
+        <div class="gen-row" style="border-color: var(--accent);">
+          <div class="gen-row-head"><strong>Modifier la grille #${idx + 1}</strong></div>
+          <div class="form-row">
+            <input type="text" id="edit-name-${idx}" class="field-input" value="${escapeHtml(gr.name || "")}" placeholder="Nom" style="width:140px;" />
+            <input type="text" id="edit-balls-${idx}" class="field-input" value="${gr.balls.join(" ")}" style="min-width:185px;" />
+            ${g.same_drum_bonus ? "" : `<input type="text" id="edit-bonus-${idx}" class="field-input" value="${(gr.bonus || []).join(" ")}" style="width:110px;" placeholder="Bonus" />`}
+            ${isLoto ? `<label class="toggle-label"><input type="checkbox" id="edit-second-${idx}" ${gr.second_draw ? "checked" : ""} /> 2nd tirage</label>` : ""}
+          </div>
+          <div class="form-row">
+            <span class="meta">Du</span>
+            <input type="date" id="edit-start-${idx}" class="field-input" value="${gr.start_date || ""}" />
+            <span class="meta">Au</span>
+            <input type="date" id="edit-end-${idx}" class="field-input" value="${gr.end_date || ""}" />
+            <button class="btn-green btn-sm" data-save-edit="${idx}">Enregistrer</button>
+            <button class="btn-soft btn-sm" data-cancel-edit="${idx}">Annuler</button>
+          </div>
+          <div class="meta" id="edit-err-${idx}" style="color:#fca5a5;"></div>
+        </div>`;
+    }
+
+    function getLastBatchInfo(list) {
+      if (!list.length) return { count: 0, batchId: null };
+      const last = list[list.length - 1];
+      if (!last.batch_id) return { count: 1, batchId: null };
+      const count = list.filter(gr => gr.batch_id === last.batch_id).length;
+      return { count, batchId: last.batch_id };
     }
 
     function renderSavedWallet(g) {
       const container = document.getElementById("saved-wallet-content");
-      const saved = getSavedGrids(currentGame);
+      const saved = gridsStore[currentGame] || [];
+      const totalAllGames = (gridsStore.loto.length + gridsStore.euromillions.length + gridsStore.lotto_be.length);
       const draws = g.recent_draws && g.recent_draws.length
         ? g.recent_draws
         : [{ date: g.dernier_tirage.date, boules: g.dernier_tirage.boules, bonus: g.dernier_tirage.bonus, rapports: {}, estime: true }];
 
       if (!saved.length) {
         container.innerHTML = `
-          <div class="meta" style="padding:10px 0;">
-            Aucune grille enregistrée pour <strong>${g.label}</strong>.
-            Clique sur <strong>Enregistrer ce pack</strong> dans le générateur ou sur <strong>+ Saisir un ticket</strong> pour suivre tes gains automatiquement après chaque tirage.
-          </div>`;
+          <div class="meta" style="padding:8px 0;">
+            Aucune grille validée pour <strong>${g.label}</strong>.
+            Utilise <strong>Valider & Ajouter</strong> dans le générateur ou <strong>+ Saisir un ticket</strong>.
+          </div>
+          ${totalAllGames > 0 ? `
+            <div class="wallet-actions" style="margin-top:8px;">
+              <button class="btn-danger-solid" id="purge-all-btn">Purge totale (${totalAllGames} grilles sur tous les jeux)</button>
+            </div>` : ""}
+        `;
+        const pBtn = document.getElementById("purge-all-btn");
+        if (pBtn) pBtn.addEventListener("click", () => handlePurgeAll(g));
         return;
       }
 
@@ -677,18 +884,30 @@
       let anyEstimated = false;
 
       const rowsHtml = saved.map((gr, idx) => {
+        if (editingIndex === idx) return renderEditInlineForm(gr, idx, g);
+
+        const dateBadge = gr.start_date
+          ? (gr.end_date
+              ? (gr.start_date === gr.end_date ? `tirage ${gr.start_date}` : `${gr.start_date} → ${gr.end_date}`)
+              : `dès ${gr.start_date} (∞)`)
+          : "permanent";
+
         if (mode === "since_date") {
-          const matchingDraws = draws.filter(d => !gr.startDate || d.date >= gr.startDate);
+          const matchingDraws = draws.filter(d =>
+            (!gr.start_date || d.date >= gr.start_date) &&
+            (!gr.end_date || d.date <= gr.end_date)
+          );
           if (!matchingDraws.length) {
             const ballsHtml = gr.balls.map(n => ballEl(n, "muted-ball")).join("");
             const bonusHtml = (gr.bonus || []).map(n => ballEl(n, "bonus")).join("");
             return `
               <div class="gen-row">
                 <div class="gen-row-head">
-                  <span><strong>${gr.name || "Grille " + (idx + 1)}</strong> · dès le ${gr.startDate}</span>
-                  <div style="display:flex; gap:8px; align-items:center;">
-                    <span class="gain-pill zero">En attente du tirage</span>
-                    <button class="danger-btn" data-del-idx="${idx}">Suppr.</button>
+                  <span><strong>${escapeHtml(gr.name || "Grille " + (idx + 1))}</strong> · ${dateBadge}${gr.second_draw && currentGame === "loto" ? " · +2nd" : ""}</span>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <span class="gain-pill zero">En attente</span>
+                    <button class="btn-soft btn-sm" data-edit-idx="${idx}">Modifier</button>
+                    <button class="btn-danger btn-sm" data-del-idx="${idx}">Suppr.</button>
                   </div>
                 </div>
                 <div class="balls">${ballsHtml}${bonusHtml}</div>
@@ -718,10 +937,11 @@
           return `
             <div class="gen-row ${gridCumul > 0 ? "is-winner" : ""}">
               <div class="gen-row-head">
-                <span><strong>${gr.name || "Grille " + (idx + 1)}</strong> · ${matchingDraws.length} tirage(s) depuis ${gr.startDate || "début"}${gr.secondDraw && currentGame === "loto" ? " · +2nd tirage" : ""}</span>
-                <div style="display:flex; gap:8px; align-items:center;">
+                <span><strong>${escapeHtml(gr.name || "Grille " + (idx + 1))}</strong> · ${dateBadge}${gr.second_draw && currentGame === "loto" ? " · +2nd" : ""}</span>
+                <div style="display:flex; gap:6px; align-items:center;">
                   <span class="gain-pill ${gridCumul > 0 ? "" : "zero"}">${fmtEuro(gridCumul)}</span>
-                  <button class="danger-btn" data-del-idx="${idx}">Suppr.</button>
+                  <button class="btn-soft btn-sm" data-edit-idx="${idx}">Modifier</button>
+                  <button class="btn-danger btn-sm" data-del-idx="${idx}">Suppr.</button>
                 </div>
               </div>
               <div class="balls">${ballsHtml}${bonusHtml}</div>
@@ -748,53 +968,137 @@
         return `
           <div class="gen-row ${ev.totalGain > 0 ? "is-winner" : ""}">
             <div class="gen-row-head">
-              <span><strong>${gr.name || "Grille " + (idx + 1)}</strong>${gr.secondDraw && currentGame === "loto" ? " · +2nd tirage" : ""} · ${ev.mainLabel}${ev.secondLabel ? " · " + ev.secondLabel : ""}</span>
-              <div style="display:flex; gap:8px; align-items:center;">
+              <span><strong>${escapeHtml(gr.name || "Grille " + (idx + 1))}</strong> (${dateBadge})${gr.second_draw && currentGame === "loto" ? " · +2nd" : ""} · ${ev.mainLabel}${ev.secondLabel ? " · " + ev.secondLabel : ""}</span>
+              <div style="display:flex; gap:6px; align-items:center;">
                 <span class="gain-pill ${ev.totalGain > 0 ? "" : "zero"}">${ev.isEstimated && ev.totalGain > 0 ? "~" : ""}${fmtEuro(ev.totalGain)}</span>
-                <button class="danger-btn" data-del-idx="${idx}">Suppr.</button>
+                <button class="btn-soft btn-sm" data-edit-idx="${idx}">Modifier</button>
+                <button class="btn-danger btn-sm" data-del-idx="${idx}">Suppr.</button>
               </div>
             </div>
             <div class="balls">${ballsHtml}${bonusHtml}</div>
           </div>`;
       }).join("");
 
+      const lastBatch = getLastBatchInfo(saved);
       const bannerLabel = mode === "since_date"
-        ? `Cumul sur ${saved.length} grille(s) enregistrée(s)`
+        ? `Cumul sur ${saved.length} grille(s) · ${g.label}`
         : `Résultat sur ${saved.length} grille(s) · Tirage du ${(mode.startsWith("idx_") ? draws[parseInt(mode.slice(4), 10)] || draws[0] : draws[0]).date}`;
 
       container.innerHTML = `
         <div class="wallet-banner ${grandTotal > 0 ? "has-gain" : ""}">
           <div>
             <div><strong>${bannerLabel}</strong></div>
-            <div class="meta">${anyEstimated ? "Certains rangs variables sont estimés (barème officiel)." : "Calculé sur les rapports officiels du tirage."}</div>
+            <div class="meta">${anyEstimated ? "Certains rangs variables sont estimés." : "Rapports officiels du tirage."}</div>
           </div>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div class="wallet-total" style="color:${grandTotal > 0 ? "var(--green)" : "var(--muted)"};">${anyEstimated && grandTotal > 0 ? "~" : ""}${fmtEuro(grandTotal)}</div>
-            <button class="danger-btn" id="clear-all-saved-btn">Tout vider</button>
-          </div>
+          <div class="wallet-total" style="color:${grandTotal > 0 ? "var(--green)" : "var(--muted)"};">${anyEstimated && grandTotal > 0 ? "~" : ""}${fmtEuro(grandTotal)}</div>
+        </div>
+        <div class="wallet-actions">
+          <button class="btn-orange btn-sm" id="undo-batch-btn">↶ Suppr. ajout précédent (${lastBatch.count})</button>
+          <button class="btn-danger" id="clear-game-btn">Vider ${g.label}</button>
+          <button class="btn-danger-solid" id="purge-all-btn">Purge totale (${totalAllGames})</button>
         </div>
         <div class="gen-list">${rowsHtml}</div>
       `;
 
-      container.querySelectorAll("[data-del-idx]").forEach(btn => {
+      // Boutons Modifier / Enregistrer / Annuler / Supprimer par grille
+      container.querySelectorAll("[data-edit-idx]").forEach(btn => {
         btn.addEventListener("click", () => {
-          const idx = parseInt(btn.dataset.delIdx, 10);
-          const list = getSavedGrids(currentGame);
-          list.splice(idx, 1);
-          setSavedGrids(currentGame, list);
+          editingIndex = parseInt(btn.dataset.editIdx, 10);
           renderSavedWallet(g);
         });
       });
-
-      const clearBtn = document.getElementById("clear-all-saved-btn");
-      if (clearBtn) {
-        clearBtn.addEventListener("click", () => {
-          setSavedGrids(currentGame, []);
+      container.querySelectorAll("[data-cancel-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          editingIndex = null;
           renderSavedWallet(g);
         });
-      }
+      });
+      container.querySelectorAll("[data-save-edit]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = parseInt(btn.dataset.saveEdit, 10);
+          const errEl = document.getElementById(`edit-err-${idx}`);
+          errEl.textContent = "";
+
+          const rawBalls = (document.getElementById(`edit-balls-${idx}`).value.match(/\d+/g) || []).map(Number);
+          const uniqueBalls = [...new Set(rawBalls)].filter(n => n >= 1 && n <= g.max_ball).sort((a, b) => a - b);
+          if (uniqueBalls.length !== g.nb_balls) {
+            errEl.textContent = `Il faut exactement ${g.nb_balls} numéros distincts entre 1 et ${g.max_ball}.`;
+            return;
+          }
+
+          let uniqueBonus = [];
+          if (!g.same_drum_bonus) {
+            const rawBonus = (document.getElementById(`edit-bonus-${idx}`).value.match(/\d+/g) || []).map(Number);
+            uniqueBonus = [...new Set(rawBonus)].filter(n => n >= 1 && n <= g.max_bonus).sort((a, b) => a - b);
+            if (uniqueBonus.length !== g.nb_bonus) {
+              errEl.textContent = `Il faut exactement ${g.nb_bonus} ${g.bonus_label.toLowerCase()} entre 1 et ${g.max_bonus}.`;
+              return;
+            }
+          }
+
+          const oldGrid = gridsStore[currentGame][idx];
+          const updated = normalizeGrid({
+            name: document.getElementById(`edit-name-${idx}`).value.trim() || oldGrid.name,
+            balls: uniqueBalls,
+            bonus: uniqueBonus,
+            second_draw: currentGame === "loto" && Boolean(document.getElementById(`edit-second-${idx}`)?.checked),
+            start_date: document.getElementById(`edit-start-${idx}`).value || "",
+            end_date: document.getElementById(`edit-end-${idx}`).value || "",
+            batch_id: oldGrid.batch_id,
+          });
+          gridsStore[currentGame][idx] = updated;
+          editingIndex = null;
+          renderSavedWallet(g);
+          await persistGrids(`Modifier grille ${g.label}`);
+        });
+      });
+
+      container.querySelectorAll("[data-del-idx]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = parseInt(btn.dataset.delIdx, 10);
+          gridsStore[currentGame].splice(idx, 1);
+          editingIndex = null;
+          renderSavedWallet(g);
+          await persistGrids(`Supprimer une grille ${g.label}`);
+        });
+      });
+
+      document.getElementById("undo-batch-btn").addEventListener("click", async () => {
+        const list = gridsStore[currentGame];
+        const info = getLastBatchInfo(list);
+        if (!info.count) return;
+        if (info.batchId) {
+          gridsStore[currentGame] = list.filter(gr => gr.batch_id !== info.batchId);
+        } else {
+          gridsStore[currentGame].pop();
+        }
+        editingIndex = null;
+        renderSavedWallet(g);
+        await persistGrids(`Annuler dernier ajout ${g.label} (-${info.count})`);
+      });
+
+      document.getElementById("clear-game-btn").addEventListener("click", async () => {
+        if (!confirm(`Vider toutes les grilles ${g.label} (${saved.length}) ?`)) return;
+        gridsStore[currentGame] = [];
+        editingIndex = null;
+        renderSavedWallet(g);
+        await persistGrids(`Vider les grilles ${g.label}`);
+      });
+
+      document.getElementById("purge-all-btn").addEventListener("click", () => handlePurgeAll(g));
     }
 
+    async function handlePurgeAll(g) {
+      const total = gridsStore.loto.length + gridsStore.euromillions.length + gridsStore.lotto_be.length;
+      if (!total) return;
+      if (!confirm(`Purge totale : supprimer les ${total} grilles (Loto FR + EuroMillions + Lotto Belge) du fichier mes_grilles.json ?`)) return;
+      gridsStore = { loto: [], euromillions: [], lotto_be: [] };
+      editingIndex = null;
+      renderSavedWallet(g);
+      await persistGrids("Purge totale de mes_grilles.json");
+    }
+
+    // --- GÉNÉRATEUR MULTI-GRILLES ---
     function weightedSample(items, weights, k) {
       const pool = items.map((item, i) => ({ item, weight: Math.max(0.05, weights[i]) }));
       const picked = [];
@@ -815,9 +1119,7 @@
       let mult = b.numero > 31 ? 2.2 : 1.0;
       if (b.numero === 7 || b.numero === 13) mult *= 0.6;
       if (lastSet.has(b.numero)) mult *= 0.35;
-      if (b.rapport_moyen !== null && avgPay > 0) {
-        mult *= Math.max(0.6, b.rapport_moyen / avgPay);
-      }
+      if (b.rapport_moyen !== null && avgPay > 0) mult *= Math.max(0.6, b.rapport_moyen / avgPay);
       return mult;
     }
 
@@ -844,38 +1146,24 @@
         const hotPool = [...avail]
           .sort((a, b) => b.sorties_recentes - a.sorties_recentes || a.ecart_actuel - b.ecart_actuel)
           .slice(0, Math.min(12, avail.length));
-        const hotWeights = hotPool.map(b => {
-          const base = 1 + b.sorties_recentes * 0.3;
-          return useOptimal ? base * payoutBoost(b, lastSet, avgPay) : base;
-        });
+        const hotWeights = hotPool.map(b => (1 + b.sorties_recentes * 0.3) * (useOptimal ? payoutBoost(b, lastSet, avgPay) : 1));
         const pHot = weightedSample(hotPool.map(b => b.numero), hotWeights, Math.min(2, nbBalls));
         pHot.forEach(n => { chosen.add(n); tags[n] = "Chaud"; });
 
         const nGap = useOptimal ? 2 : Math.max(2, nbBalls - chosen.size);
         const availForGap = avail.filter(b => !chosen.has(b.numero));
-        const gapPool = [...availForGap]
-          .sort((a, b) => b.ecart_actuel - a.ecart_actuel)
-          .slice(0, Math.min(12, availForGap.length));
-        const gapWeights = gapPool.map(b => {
-          const base = 1 + b.ecart_actuel * 0.12;
-          return useOptimal ? base * payoutBoost(b, lastSet, avgPay) : base;
-        });
+        const gapPool = [...availForGap].sort((a, b) => b.ecart_actuel - a.ecart_actuel).slice(0, Math.min(12, availForGap.length));
+        const gapWeights = gapPool.map(b => (1 + b.ecart_actuel * 0.12) * (useOptimal ? payoutBoost(b, lastSet, avgPay) : 1));
         const pGap = weightedSample(gapPool.map(b => b.numero), gapWeights, Math.min(nGap, nbBalls - chosen.size));
         pGap.forEach(n => { chosen.add(n); tags[n] = "Retard"; });
 
         if (chosen.size < nbBalls) {
           const availForHist = avail.filter(b => !chosen.has(b.numero));
-          const histPool = [...availForHist]
-            .sort((a, b) => b.sorties_total - a.sorties_total)
-            .slice(0, Math.min(12, availForHist.length));
-          const histWeights = histPool.map(b => {
-            const base = 1 + b.frequence_pct * 0.1;
-            return useOptimal ? base * payoutBoost(b, lastSet, avgPay) : base;
-          });
+          const histPool = [...availForHist].sort((a, b) => b.sorties_total - a.sorties_total).slice(0, Math.min(12, availForHist.length));
+          const histWeights = histPool.map(b => (1 + b.frequence_pct * 0.1) * (useOptimal ? payoutBoost(b, lastSet, avgPay) : 1));
           const pHist = weightedSample(histPool.map(b => b.numero), histWeights, nbBalls - chosen.size);
           pHist.forEach(n => { chosen.add(n); tags[n] = "Hist."; });
         }
-
         picked = [...chosen];
       }
 
@@ -912,13 +1200,11 @@
       const usedBalls = new Set();
       const usedBonuses = new Set();
       lastGeneratedPack = [];
-
       for (let i = 0; i < gridCount; i++) {
         lastGeneratedPack.push(pickOneGrid(g, usedBalls, usedBonuses, noDupes));
       }
 
-      const listEl = document.getElementById("gen-list");
-      listEl.innerHTML = lastGeneratedPack.map((gr, idx) => {
+      document.getElementById("gen-list").innerHTML = lastGeneratedPack.map((gr, idx) => {
         const ballsHtml = gr.balls.map(n => {
           const tag = gr.tags[n] || "";
           const cls = tag === "Chaud" ? "hot" : tag === "Retard" ? "gap" : tag === "Hist." ? "hist" : "";
@@ -942,17 +1228,16 @@
       const unitPrice = (g.ticket_price || 0) + (currentGame === "loto" && document.getElementById("pack-second").checked ? (g.second_draw_price || 0) : 0);
       const packCost = unitPrice > 0 ? ` · Mise estimée : <strong>${fmtEuro(unitPrice * gridCount)}</strong> / tirage` : "";
 
-      const modeDesc = currentMode === "optimal"
-        ? "Mix Optimal actif : Chauds + Retards + Historique avec protection automatique des gains."
-        : currentMode === "mix_pure"
-        ? "Chauds + Retards pur sur Top 12 élargi."
-        : "Tirage 100 % aléatoire uniforme.";
-
       document.getElementById("pack-summary").innerHTML =
         `<strong>Pack (${gridCount} grille${gridCount > 1 ? "s" : ""}) :</strong> ` +
         `<strong>${uniqueBalls.size}</strong> numéros distincts couverts sur ${maxBall} ` +
-        `(${dupesCount === 0 ? "0 doublon" : dupesCount + " doublon(s)"})${packCost}.<br>` +
-        `<span class="meta">${modeDesc}</span>`;
+        `(${dupesCount === 0 ? "0 doublon" : dupesCount + " doublon(s)"})${packCost}.`;
+    }
+
+    function applyPackDates() {
+      const startEl = document.getElementById("pack-start-date");
+      if (!startEl.value) startEl.value = todayISO();
+      document.getElementById("pack-end-date").value = computeEndDate(currentGame, startEl.value, packPresetDraws);
     }
 
     function renderChart(gameData) {
@@ -965,7 +1250,6 @@
         ecart_actuel: "Nombre de tirages depuis la dernière sortie",
         rapport_moyen: "Rapport moyen du rang de référence (€)",
       };
-
       if (chartInstance) chartInstance.destroy();
       chartInstance = new Chart(ctx, {
         type: "bar",
@@ -992,11 +1276,11 @@
     }
 
     function renderGame(gameKey) {
+      editingIndex = null;
       if (!allData || !allData.games[gameKey]) {
         document.getElementById("dashboard").style.display = "none";
         document.getElementById("status").style.display = "block";
-        document.getElementById("status").textContent =
-          "Aucune donnée disponible pour ce jeu pour le moment (lance le workflow dans Actions).";
+        document.getElementById("status").textContent = "Aucune donnée disponible pour ce jeu pour le moment.";
         return;
       }
       document.getElementById("status").style.display = "none";
@@ -1009,13 +1293,9 @@
       document.getElementById("last-draw-balls").innerHTML =
         g.dernier_tirage.boules.map(n => ballEl(n, "")).join("") +
         g.dernier_tirage.bonus.map(n => ballEl(n, "bonus", g.same_drum_bonus ? "Bonus" : "")).join("");
-
-      const secEl = document.getElementById("last-draw-second");
-      if (gameKey === "loto" && latestDraw.second_tirage) {
-        secEl.innerHTML = `2nd tirage : <strong>${latestDraw.second_tirage.boules.map(pad2).join(" - ")}</strong>`;
-      } else {
-        secEl.innerHTML = "";
-      }
+      document.getElementById("last-draw-second").innerHTML = (gameKey === "loto" && latestDraw.second_tirage)
+        ? `2nd tirage : <strong>${latestDraw.second_tirage.boules.map(pad2).join(" - ")}</strong>`
+        : "";
 
       const isLoto = gameKey === "loto";
       document.getElementById("pack-second-wrap").style.display = isLoto ? "flex" : "none";
@@ -1027,20 +1307,21 @@
         ? "6 numéros (ex: 3 8 24 30 33 35)"
         : "5 numéros (ex: 11 39 40 45 48)";
       document.getElementById("manual-hint").textContent = g.same_drum_bonus
-        ? "Saisis les 6 numéros de ton ticket Lotto belge (le bonus est vérifié automatiquement sur ces 6 numéros)."
+        ? "Saisis les 6 numéros de ton ticket Lotto belge."
         : `Saisis tes ${g.nb_balls} numéros et ${g.nb_bonus} ${g.bonus_label.toLowerCase()}.`;
+
+      const today = todayISO();
       if (!document.getElementById("manual-start-date").value) {
-        document.getElementById("manual-start-date").value = todayISO();
+        document.getElementById("manual-start-date").value = today;
+        document.getElementById("manual-end-date").value = computeEndDate(gameKey, today, 1);
       }
+      applyPackDates();
 
       const badgeCls = g.audit_hasard.uniforme ? "ok" : "warn";
-      const badgeTxt = g.audit_hasard.uniforme
-        ? "Distribution cohérente avec le hasard pur"
-        : "Écart statistique notable à surveiller";
       document.getElementById("audit-info").innerHTML = `
         <div class="meta">${g.nb_tirages} tirages homogènes depuis le ${g.date_debut}</div>
         <div style="margin-top:6px;">Chi² = <strong>${g.audit_hasard.chi2}</strong> · p-value = <strong>${g.audit_hasard.p_value}</strong></div>
-        <div class="badge ${badgeCls}">${badgeTxt}</div>
+        <div class="badge ${badgeCls}">${g.audit_hasard.uniforme ? "Distribution cohérente avec le hasard pur" : "Écart statistique notable"}</div>
       `;
 
       document.getElementById("hot-title").textContent = `Numéros chauds (${g.hot_window} derniers)`;
@@ -1068,6 +1349,38 @@
       renderChart(g);
     }
 
+    // --- ÉVÉNEMENTS GITHUB ---
+    const initGhCfg = loadGhCfg();
+    document.getElementById("gh-token").value = initGhCfg.token;
+    document.getElementById("gh-owner").value = initGhCfg.owner;
+    document.getElementById("gh-repo").value = initGhCfg.repo;
+    setSyncBadge(initGhCfg.token ? "ok" : "warn", initGhCfg.token ? "GitHub configuré" : "Sync GitHub");
+
+    document.getElementById("gh-toggle-btn").addEventListener("click", () => {
+      const p = document.getElementById("gh-panel");
+      p.style.display = p.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("gh-refresh-btn").addEventListener("click", () => pullGridsFromGitHub(false));
+    document.getElementById("gh-save-btn").addEventListener("click", async () => {
+      const cfg = {
+        token: document.getElementById("gh-token").value.trim(),
+        owner: document.getElementById("gh-owner").value.trim() || "NaoiSsaug",
+        repo: document.getElementById("gh-repo").value.trim() || "Loto",
+        branch: "main",
+      };
+      saveGhCfg(cfg);
+      await pullGridsFromGitHub(false);
+      document.getElementById("gh-panel").style.display = "none";
+    });
+    document.getElementById("gh-logout-btn").addEventListener("click", () => {
+      const cfg = loadGhCfg();
+      cfg.token = "";
+      saveGhCfg(cfg);
+      document.getElementById("gh-token").value = "";
+      setSyncBadge("warn", "Mode local");
+    });
+
+    // --- ÉVÉNEMENTS UI ---
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1087,7 +1400,16 @@
       document.getElementById("manual-error").textContent = "";
     });
 
-    document.getElementById("manual-save-btn").addEventListener("click", () => {
+    document.querySelectorAll("[data-manual-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const n = parseInt(btn.dataset.manualPreset, 10);
+        const sd = document.getElementById("manual-start-date").value || todayISO();
+        document.getElementById("manual-start-date").value = sd;
+        document.getElementById("manual-end-date").value = computeEndDate(currentGame, sd, n);
+      });
+    });
+
+    document.getElementById("manual-save-btn").addEventListener("click", async () => {
       if (!allData || !allData.games[currentGame]) return;
       const g = allData.games[currentGame];
       const errEl = document.getElementById("manual-error");
@@ -1099,7 +1421,6 @@
         errEl.textContent = `Il faut exactement ${g.nb_balls} numéros distincts entre 1 et ${g.max_ball}.`;
         return;
       }
-
       let uniqueBonus = [];
       if (!g.same_drum_bonus) {
         const rawBonus = (document.getElementById("manual-bonus").value.match(/\d+/g) || []).map(Number);
@@ -1110,45 +1431,66 @@
         }
       }
 
-      const list = getSavedGrids(currentGame);
-      list.push({
-        name: `Ticket ${list.length + 1}`,
+      const list = gridsStore[currentGame];
+      const batchId = String(Date.now());
+      list.push(normalizeGrid({
+        name: document.getElementById("manual-name").value.trim() || `Ticket ${list.length + 1}`,
         balls: uniqueBalls,
         bonus: uniqueBonus,
-        secondDraw: currentGame === "loto" && document.getElementById("manual-second").checked,
-        startDate: document.getElementById("manual-start-date").value || todayISO(),
-      });
-      setSavedGrids(currentGame, list);
+        second_draw: currentGame === "loto" && document.getElementById("manual-second").checked,
+        start_date: document.getElementById("manual-start-date").value || todayISO(),
+        end_date: document.getElementById("manual-end-date").value || "",
+        batch_id: batchId,
+      }));
 
+      document.getElementById("manual-name").value = "";
       document.getElementById("manual-balls").value = "";
       document.getElementById("manual-bonus").value = "";
       document.getElementById("manual-form").style.display = "none";
       renderSavedWallet(g);
+      await persistGrids(`Ajouter un ticket ${g.label}`);
     });
 
-    document.getElementById("save-pack-btn").addEventListener("click", () => {
+    document.querySelectorAll("[data-pack-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-pack-preset]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        packPresetDraws = parseInt(btn.dataset.packPreset, 10);
+        applyPackDates();
+      });
+    });
+    document.getElementById("pack-start-date").addEventListener("change", applyPackDates);
+
+    async function validatePack(replaceMode) {
       if (!allData || !allData.games[currentGame] || !lastGeneratedPack.length) return;
       const g = allData.games[currentGame];
-      const list = getSavedGrids(currentGame);
-      const startDate = todayISO();
+      if (replaceMode && gridsStore[currentGame].length > 0) {
+        if (!confirm(`Remplacer les ${gridsStore[currentGame].length} grille(s) existante(s) de ${g.label} par ce nouveau pack ?`)) return;
+      }
+
+      const startDate = document.getElementById("pack-start-date").value || todayISO();
+      const endDate = document.getElementById("pack-end-date").value || "";
       const secondDraw = currentGame === "loto" && document.getElementById("pack-second").checked;
+      const batchId = String(Date.now());
 
-      lastGeneratedPack.forEach((gr, i) => {
-        list.push({
-          name: `Pack · G${i + 1}`,
-          balls: gr.balls,
-          bonus: gr.bonus,
-          secondDraw,
-          startDate,
-        });
-      });
-      setSavedGrids(currentGame, list);
+      const newItems = lastGeneratedPack.map((gr, i) => normalizeGrid({
+        name: `Pack · G${i + 1}`,
+        balls: gr.balls,
+        bonus: gr.bonus,
+        second_draw: secondDraw,
+        start_date: startDate,
+        end_date: endDate,
+        batch_id: batchId,
+      }));
+
+      gridsStore[currentGame] = replaceMode ? newItems : [...gridsStore[currentGame], ...newItems];
+      editingIndex = null;
       renderSavedWallet(g);
+      await persistGrids(`${replaceMode ? "Écraser" : "Ajouter"} pack ${g.label} (${newItems.length} grilles)`);
+    }
 
-      const btn = document.getElementById("save-pack-btn");
-      btn.textContent = "Enregistré ✓";
-      setTimeout(() => { btn.textContent = "Enregistrer ce pack"; }, 1600);
-    });
+    document.getElementById("validate-add-btn").addEventListener("click", () => validatePack(false));
+    document.getElementById("validate-replace-btn").addEventListener("click", () => validatePack(true));
 
     document.querySelectorAll(".ctrl-btn[data-metric]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1158,7 +1500,6 @@
         if (allData && allData.games[currentGame]) renderChart(allData.games[currentGame]);
       });
     });
-
     document.querySelectorAll(".ctrl-btn[data-mode]").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".ctrl-btn[data-mode]").forEach(b => b.classList.remove("active"));
@@ -1167,7 +1508,6 @@
         if (allData && allData.games[currentGame]) generatePack(allData.games[currentGame]);
       });
     });
-
     document.querySelectorAll(".count-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".count-btn").forEach(b => b.classList.remove("active"));
@@ -1176,7 +1516,6 @@
         if (allData && allData.games[currentGame]) generatePack(allData.games[currentGame]);
       });
     });
-
     document.getElementById("no-dupes").addEventListener("change", () => {
       if (allData && allData.games[currentGame]) generatePack(allData.games[currentGame]);
     });
@@ -1186,7 +1525,6 @@
     document.getElementById("generate-btn").addEventListener("click", () => {
       if (allData && allData.games[currentGame]) generatePack(allData.games[currentGame]);
     });
-
     document.getElementById("copy-btn").addEventListener("click", () => {
       if (!allData || !allData.games[currentGame] || !lastGeneratedPack.length) return;
       const g = allData.games[currentGame];
@@ -1200,12 +1538,15 @@
       });
     });
 
+    // --- DÉMARRAGE ---
+    gridsStore = loadLocalGrids();
     fetch("./stats.json?t=" + Date.now())
       .then(r => { if (!r.ok) throw new Error("stats.json absent"); return r.json(); })
-      .then(data => {
+      .then(async data => {
         allData = data;
         document.getElementById("updated-at").textContent = `Dernière mise à jour : ${data.updated_at}`;
         renderGame(currentGame);
+        await pullGridsFromGitHub(true);
       })
       .catch(() => {
         document.getElementById("status").textContent =
