@@ -1,6 +1,8 @@
 import hashlib
 import json
 import os
+import re
+import unicodedata
 from pathlib import Path
 
 import requests
@@ -27,9 +29,151 @@ FALLBACK_PAYOUTS = {
     },
 }
 
+JOKER_BE_PAYOUTS = {0: 0.0, 1: 2.0, 2: 5.0, 3: 20.0, 4: 200.0, 5: 2000.0, 6: 20000.0}
+JOKER_FR_EXACT = {0: 0.0, 1: 1.0, 2: 5.0, 3: 50.0, 4: 500.0, 5: 2500.0, 6: 25000.0, 7: 250000.0}
+JOKER_FR_OPT = {0: 0.0, 1: 1.0, 2: 1.5, 3: 6.0, 4: 60.0, 5: 600.0, 6: 3000.0, 7: 30000.0}
+
 
 def fmt_euro(val: float) -> str:
     return f"{val:,.2f} €".replace(",", " ").replace(".", ",")
+
+
+def norm_text(s: str) -> str:
+    s = "".join(c for c in unicodedata.normalize("NFD", str(s or "")) if unicodedata.category(c) != "Mn")
+    return s.strip().lower()
+
+
+def clean_digits(val: str, expected_len: int) -> str:
+    d = re.sub(r"\D", "", str(val or ""))
+    return d.zfill(expected_len) if len(d) <= expected_len and len(d) > 0 else d[:expected_len]
+
+
+def prefix_suffix_matches(player: str, draw: str) -> tuple[int, int]:
+    n = len(draw)
+    left = 0
+    while left < n and player[left] == draw[left]:
+        left += 1
+    right = 0
+    while right < n and player[n - 1 - right] == draw[n - 1 - right]:
+        right += 1
+    return left, right
+
+
+def evaluate_joker_be(ticket: dict, draw: dict) -> dict:
+    p_num = clean_digits(ticket.get("numero", ""), 6)
+    d_num = clean_digits(draw.get("numero", ""), 6)
+    if len(p_num) != 6 or len(d_num) != 6:
+        return {"total_gain": 0.0, "label": "", "left": 0, "right": 0, "sign_hit": False, "estimated": False}
+
+    left, right = prefix_suffix_matches(p_num, d_num)
+    p_sign = norm_text(ticket.get("signe", ""))
+    d_sign = norm_text(draw.get("signe", ""))
+    sign_hit = bool(p_sign and d_sign and (p_sign == d_sign or p_sign.rstrip("s") == d_sign.rstrip("s")))
+
+    if left == 6:
+        if sign_hit:
+            jp = float(draw.get("jackpot") or 200000.0)
+            return {
+                "total_gain": round(jp, 2),
+                "label": "6 chiffres + Signe (JACKPOT !)",
+                "left": 6,
+                "right": 0,
+                "sign_hit": True,
+                "estimated": not bool(draw.get("jackpot")),
+            }
+        return {
+            "total_gain": 20000.0,
+            "label": "6 chiffres exacts",
+            "left": 6,
+            "right": 0,
+            "sign_hit": False,
+            "estimated": False,
+        }
+
+    parts = []
+    gain = 0.0
+    if left > 0:
+        g_l = JOKER_BE_PAYOUTS[left]
+        gain += g_l
+        parts.append(f"{left} premier{'s' if left > 1 else ''} ({fmt_euro(g_l)})")
+    if right > 0:
+        g_r = JOKER_BE_PAYOUTS[right]
+        gain += g_r
+        parts.append(f"{right} dernier{'s' if right > 1 else ''} ({fmt_euro(g_r)})")
+    if sign_hit:
+        gain += 1.50
+        parts.append(f"Signe {draw.get('signe', '')} (+1,50 €)")
+
+    return {
+        "total_gain": round(gain, 2),
+        "label": " + ".join(parts) if parts else "Aucun gain",
+        "left": left,
+        "right": right,
+        "sign_hit": sign_hit,
+        "estimated": False,
+    }
+
+
+def evaluate_joker_fr(ticket: dict, draw: dict) -> dict:
+    p_num = clean_digits(ticket.get("numero", ""), 7)
+    d_num = clean_digits(draw.get("numero", ""), 7)
+    if len(p_num) != 7 or len(d_num) != 7:
+        return {"total_gain": 0.0, "label": "", "left": 0, "right": 0, "opt_pos": None, "estimated": False}
+
+    mise = 2 if int(ticket.get("mise") or 1) == 2 else 1
+    plus_minus = bool(ticket.get("plus_minus"))
+
+    def score_candidate(cand: str, opt_pos: int | None) -> dict:
+        left, right = prefix_suffix_matches(cand, d_num)
+        if left == 7:
+            used_opt = opt_pos is not None
+            base = JOKER_FR_OPT[7] if used_opt else JOKER_FR_EXACT[7]
+            lbl = "7 chiffres avec +ou-1" if used_opt else "7 chiffres exacts (JACKPOT !)"
+            return {"total_gain": round(base * mise, 2), "label": lbl, "left": 7, "right": 0, "opt_pos": opt_pos}
+
+        l_opt = opt_pos is not None and opt_pos < left
+        r_opt = opt_pos is not None and opt_pos >= 7 - right
+        g_l = (JOKER_FR_OPT[left] if l_opt else JOKER_FR_EXACT[left]) * mise
+        g_r = (JOKER_FR_OPT[right] if r_opt else JOKER_FR_EXACT[right]) * mise
+        parts = []
+        if left > 0:
+            parts.append(f"{left} premier{'s' if left > 1 else ''}{' (±1)' if l_opt else ''}")
+        if right > 0:
+            parts.append(f"{right} dernier{'s' if right > 1 else ''}{' (±1)' if r_opt else ''}")
+        return {
+            "total_gain": round(g_l + g_r, 2),
+            "label": " + ".join(parts) if parts else "Aucun gain",
+            "left": left,
+            "right": right,
+            "opt_pos": opt_pos if (l_opt or r_opt) else None,
+        }
+
+    best = score_candidate(p_num, None)
+    if plus_minus:
+        for pos in range(7):
+            orig = int(p_num[pos])
+            for delta in (-1, 1):
+                cand = p_num[:pos] + str((orig + delta) % 10) + p_num[pos + 1:]
+                res = score_candidate(cand, pos)
+                if res["total_gain"] > best["total_gain"]:
+                    best = res
+
+    best["estimated"] = False
+    return best
+
+
+def format_joker_digits_html(num_str: str, left: int, right: int, opt_pos: int | None = None) -> str:
+    n = len(num_str)
+    out = []
+    for i, ch in enumerate(num_str):
+        is_hit = (i < left) or (i >= n - right)
+        if opt_pos is not None and i == opt_pos and is_hit:
+            out.append(f"<b>({ch}±1)</b>")
+        elif is_hit:
+            out.append(f"<b>[{ch}]</b>")
+        else:
+            out.append(ch)
+    return " ".join(out)
 
 
 def get_rank(game: str, main_hits: int, bonus_hits: int, has_rank14: bool = False):
@@ -162,17 +306,22 @@ def evaluate_grid(game: str, grid: dict, draw: dict) -> dict:
     }
 
 
-def make_win_key(game: str, draw_date: str, grid: dict) -> str:
-    raw = json.dumps(
-        {
-            "game": game,
-            "date": draw_date,
-            "balls": sorted(int(x) for x in grid.get("balls", [])),
-            "bonus": sorted(int(x) for x in grid.get("bonus", [])),
-            "second_draw": bool(grid.get("second_draw")),
-        },
-        sort_keys=True,
-    )
+def make_win_key(game: str, draw_date: str, item: dict) -> str:
+    payload = {"game": game, "date": draw_date}
+    if game in ("joker_be", "joker_fr"):
+        payload.update({
+            "numero": str(item.get("numero", "")),
+            "signe": norm_text(item.get("signe", "")),
+            "mise": int(item.get("mise") or 1),
+            "plus_minus": bool(item.get("plus_minus")),
+        })
+    else:
+        payload.update({
+            "balls": sorted(int(x) for x in item.get("balls", [])),
+            "bonus": sorted(int(x) for x in item.get("bonus", [])),
+            "second_draw": bool(item.get("second_draw")),
+        })
+    raw = json.dumps(payload, sort_keys=True)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -185,6 +334,7 @@ def build_messages(stats: dict, grids_cfg: dict, notified_set: set[str]) -> tupl
     messages = []
     new_keys = []
 
+    # 1. Jeux classiques (Loto FR, EuroMillions, Lotto Belge)
     games_stats = stats.get("games") or {}
     for game, game_data in games_stats.items():
         user_grids = grids_cfg.get(game) or []
@@ -257,7 +407,110 @@ def build_messages(stats: dict, grids_cfg: dict, notified_set: set[str]) -> tupl
             messages.append("\n".join(lines))
             new_keys.extend(draw_keys)
 
+    # 2. Jokers (Joker+ Belge & Numéro 7 / ex-Joker+ FR)
+    jokers_stats = stats.get("jokers") or {}
+    for jkey, jdata in jokers_stats.items():
+        user_tickets = grids_cfg.get(jkey) or []
+        if not user_tickets:
+            continue
+
+        draws = sorted(jdata.get("recent_draws") or [], key=lambda d: d["date"])
+        for draw in draws:
+            draw_date = draw["date"]
+            winners = []
+            draw_keys = []
+
+            for idx, ticket in enumerate(user_tickets, start=1):
+                start_date = ticket.get("start_date")
+                end_date = ticket.get("end_date")
+                if start_date and draw_date < start_date:
+                    continue
+                if end_date and draw_date > end_date:
+                    continue
+
+                win_key = make_win_key(jkey, draw_date, ticket)
+                if win_key in notified_set:
+                    continue
+
+                ev = evaluate_joker_be(ticket, draw) if jkey == "joker_be" else evaluate_joker_fr(ticket, draw)
+                if ev["total_gain"] > 0:
+                    winners.append((ticket.get("name") or f"Ticket {idx}", ticket, ev))
+                    draw_keys.append(win_key)
+
+            if not winners:
+                continue
+
+            total_draw = round(sum(w[2]["total_gain"] for w in winners), 2)
+            any_est = any(w[2].get("estimated") for w in winners)
+            prefix = "~" if any_est else ""
+
+            d_num_fmt = " ".join(list(str(draw["numero"])))
+            d_extra = f" · {draw['signe']}" if draw.get("signe") else ""
+            lines = [
+                f"🃏 <b>GAIN {jdata['label'].upper()} — {draw_date}</b>",
+                f"Tirage : <code>{d_num_fmt}</code>{d_extra}",
+                "",
+            ]
+
+            for name, ticket, ev in winners:
+                expected_len = 6 if jkey == "joker_be" else 7
+                p_num = clean_digits(ticket.get("numero", ""), expected_len)
+                num_fmt = format_joker_digits_html(p_num, ev["left"], ev["right"], ev.get("opt_pos"))
+                extra_t = ""
+                if jkey == "joker_be" and ticket.get("signe"):
+                    s_txt = f"<b>[{ticket['signe']}]</b>" if ev.get("sign_hit") else ticket["signe"]
+                    extra_t = f" · {s_txt}"
+                elif jkey == "joker_fr":
+                    mise = 2 if int(ticket.get("mise") or 1) == 2 else 1
+                    extra_t = f" (mise {mise} €" + (" +ou-1" if ticket.get("plus_minus") else "") + ")"
+
+                lines.append(f"• <b>{name}</b> : {num_fmt}{extra_t}")
+                lines.append(f"  → {ev['label']} : <b>{fmt_euro(ev['total_gain'])}</b>")
+
+            lines.append("")
+            lines.append(f"💰 <b>Total remporté : {prefix}{fmt_euro(total_draw)}</b>")
+            lines.append(f"🔗 <a href=\"{DASHBOARD_URL}\">Ouvrir le tableau de bord</a>")
+
+            messages.append("\n".join(lines))
+            new_keys.extend(draw_keys)
+
     return messages, new_keys
+
+
+def purge_expired_grids(stats: dict, grids_cfg: dict) -> tuple[dict, int]:
+    """Supprime uniquement les grilles/jokers dont la date de fin (end_date) a déjà été tirée et vérifiée."""
+    all_sections = {}
+    all_sections.update(stats.get("games") or {})
+    all_sections.update(stats.get("jokers") or {})
+
+    purged = 0
+    cleaned = {}
+
+    for key, user_items in grids_cfg.items():
+        if not isinstance(user_items, list):
+            cleaned[key] = user_items
+            continue
+
+        sec_data = all_sections.get(key) or {}
+        draws = sec_data.get("recent_draws") or []
+        latest_date = max((d["date"] for d in draws), default="")
+        if not latest_date and sec_data.get("dernier_tirage"):
+            latest_date = sec_data["dernier_tirage"].get("date", "")
+
+        if not latest_date:
+            cleaned[key] = user_items
+            continue
+
+        kept = []
+        for item in user_items:
+            end_date = item.get("end_date")
+            if end_date and latest_date >= end_date:
+                purged += 1
+            else:
+                kept.append(item)
+        cleaned[key] = kept
+
+    return cleaned, purged
 
 
 def send_telegram(token: str, chat_id: str, html_text: str) -> None:
@@ -297,17 +550,20 @@ def main() -> None:
     notified_set = set(notified)
 
     messages, new_keys = build_messages(stats, grids_cfg, notified_set)
-    if not messages:
+    if messages:
+        for msg in messages:
+            send_telegram(token, chat_id, msg)
+        notified.extend(new_keys)
+        NOTIFIED_FILE.parent.mkdir(parents=True, exist_ok=True)
+        NOTIFIED_FILE.write_text(json.dumps(notified[-300:], indent=2), encoding="utf-8")
+        print(f"[telegram] {len(messages)} alerte(s) gagnante(s) envoyée(s).")
+    else:
         print("[telegram] Aucun gain détecté : silence radio.")
-        return
 
-    for msg in messages:
-        send_telegram(token, chat_id, msg)
-
-    notified.extend(new_keys)
-    NOTIFIED_FILE.parent.mkdir(parents=True, exist_ok=True)
-    NOTIFIED_FILE.write_text(json.dumps(notified[-300:], indent=2), encoding="utf-8")
-    print(f"[telegram] {len(messages)} alerte(s) gagnante(s) envoyée(s).")
+    cleaned_grids, purged_count = purge_expired_grids(stats, grids_cfg)
+    if purged_count > 0:
+        GRIDS_FILE.write_text(json.dumps(cleaned_grids, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[telegram] {purged_count} grille(s)/joker(s) expiré(s) purgé(s) de {GRIDS_FILE}.")
 
 
 if __name__ == "__main__":
