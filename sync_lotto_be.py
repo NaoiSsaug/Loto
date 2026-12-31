@@ -20,6 +20,7 @@ RECENT_PAGE = "https://www.tirage-euromillions.net/loteries/belgique/lotto/"
 PAYOUTS_PAGE = "https://megalotto.be/lotto/tous-tirages/"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
+# Barème officiel Loterie Nationale (rangs 7, 8, 9 fixes ; rangs 1 à 6 théoriques si non récupérés)
 FALLBACK_RAPPORTS_BE = {
     "1": 1000000.0,
     "2": 50000.0,
@@ -137,43 +138,52 @@ def fetch_official_xlsx() -> pd.DataFrame:
 
 
 def fetch_recent_draws() -> pd.DataFrame:
-    """Récupère les derniers tirages publiés pour la mise à jour incrémentale."""
+    """Récupère les derniers tirages publiés (Lotto classique + Lotto Extra) sur le tableau le plus récent."""
     resp = requests.get(RECENT_PAGE, headers=HEADERS, timeout=30)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
-    current_year = datetime.now().year
-    last_month = datetime.now().month
+    now = datetime.now()
     rows = []
 
-    for tr in soup.select("table tr"):
-        tds = tr.find_all("td")
-        if len(tds) < 2:
-            continue
-        date_txt = tds[0].get_text(" ", strip=True).lower()
-        m_date = re.search(r"(\d{1,2})\s+([a-zéû]+)(?:\s+(\d{4}))?", date_txt)
-        if not m_date:
-            continue
-        day = int(m_date.group(1))
-        month_name = m_date.group(2)
-        if month_name not in MONTHS_FR:
-            continue
-        month = MONTHS_FR[month_name]
-        if m_date.group(3):
-            year = int(m_date.group(3))
-        else:
-            if month > last_month + 1:
-                current_year -= 1
-            year = current_year
+    for table in soup.select("table"):
+        current_year = now.year
+        last_month = now.month
+        table_rows = []
+
+        for tr in table.select("tr"):
+            tds = tr.find_all("td")
+            if len(tds) < 2:
+                continue
+            date_txt = tds[0].get_text(" ", strip=True).lower()
+            m_date = re.search(r"(\d{1,2})\s+([a-zéû]+)(?:\s+(\d{4}))?", date_txt)
+            if not m_date:
+                continue
+            day = int(m_date.group(1))
+            month_name = m_date.group(2)
+            if month_name not in MONTHS_FR:
+                continue
+            month = MONTHS_FR[month_name]
+            if m_date.group(3):
+                year = int(m_date.group(3))
+                current_year = year
+            else:
+                if month > last_month:
+                    current_year -= 1
+                year = current_year
             last_month = month
 
-        tokens = [int(x) for x in re.findall(r"\b([1-9]|[1-3][0-9]|4[0-5])\b", tds[1].get_text(" ", strip=True))]
-        if len(tokens) >= 7:
-            balls = sorted(tokens[:6])
-            bonus = tokens[6]
-            date_iso = f"{year:04d}-{month:02d}-{day:02d}"
-            if date_iso >= MIN_DATE and len(set(balls)) == 6 and bonus not in balls:
-                rows.append([date_iso, *balls, bonus, pd.NA])
+            tokens = [int(x) for x in re.findall(r"\b([1-9]|[1-3][0-9]|4[0-5])\b", tds[1].get_text(" ", strip=True))]
+            if len(tokens) >= 7:
+                balls = sorted(tokens[:6])
+                bonus = tokens[6]
+                date_iso = f"{year:04d}-{month:02d}-{day:02d}"
+                if date_iso >= MIN_DATE and len(set(balls)) == 6 and bonus not in balls:
+                    table_rows.append([date_iso, *balls, bonus, pd.NA])
+
+        if table_rows:
+            rows.extend(table_rows)
+            break
 
     return pd.DataFrame(rows, columns=COLS)
 
