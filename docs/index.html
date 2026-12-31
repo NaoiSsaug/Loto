@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stats Loto, EuroMillions & Lotto Belge</title>
+  <title>Stats Loto, EuroMillions, Lotto Belge & Jokers</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -25,11 +25,7 @@
       --win-border: rgba(34, 197, 94, 0.45);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+    html { width: 100%; max-width: 100%; overflow-x: hidden; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -62,20 +58,39 @@
     .tab-btn {
       flex: 1 1 0;
       min-width: 0;
-      padding: 11px 8px;
+      padding: 11px 6px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .subtab-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 9px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .subtab-btn.active { background: var(--gold); color: #1e293b; border-color: var(--gold); }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
@@ -114,6 +129,7 @@
       background: #2563eb;
       color: #fff;
     }
+    .ball.digit { border-radius: 10px; width: 38px; height: 42px; font-size: 1.05rem; }
     .ball.hot { background: var(--hot); }
     .ball.cold { background: var(--cold); }
     .ball.gap { background: var(--gap); }
@@ -122,7 +138,24 @@
     .ball.bonus { background: var(--gold); color: #1e293b; }
     .ball.muted-ball { background: #334155; color: #cbd5e1; }
     .ball.hit { background: var(--green); color: #052e16; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35); }
+    .ball.opt-hit { background: var(--orange); color: #fff; box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35); }
     .ball.bonus-hit { background: var(--gold); color: #1e293b; box-shadow: 0 0 0 3px var(--green); }
+    .sign-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: rgba(234, 179, 8, 0.18);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #fde047;
+    }
+    .sign-pill.hit {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
     .sub { font-size: 0.72rem; color: var(--muted); }
     .badge {
       display: inline-block;
@@ -351,29 +384,24 @@
     }
     .sync-dot.ok { background: var(--green); }
     .sync-dot.err { background: var(--hot); }
-    .chart-box {
-      position: relative;
-      height: 300px;
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-    }
+    .chart-box { position: relative; height: 300px; width: 100%; max-width: 100%; overflow: hidden; }
     .chart-box canvas { max-width: 100% !important; }
     #status { text-align: center; padding: 40px; color: var(--muted); }
 
     @media (max-width: 640px) {
       body { padding: 10px; }
-      h1 { font-size: 1.18rem; }
+      h1 { font-size: 1.16rem; }
       .card { padding: 12px; border-radius: 12px; }
       .grid { grid-template-columns: 1fr; gap: 12px; }
-      .tabs { gap: 6px; }
-      .tab-btn { padding: 9px 4px; font-size: 0.83rem; }
+      .tabs { gap: 5px; }
+      .tab-btn { padding: 9px 3px; font-size: 0.78rem; }
       .ball { width: 35px; height: 35px; font-size: 0.9rem; }
-      .balls { gap: 6px; }
+      .ball.digit { width: 33px; height: 38px; font-size: 0.95rem; }
+      .balls { gap: 5px; }
       .field-input, .field-select { font-size: 0.82rem; padding: 6px 8px; }
       input[type="date"].field-input { flex: 1 1 125px; min-width: 0; }
-      #draw-check-select { width: 100%; flex: 1 1 100%; }
-      #gh-token, #manual-balls { min-width: 0 !important; flex: 1 1 100% !important; width: 100% !important; }
+      #draw-check-select, #joker-draw-select { width: 100%; flex: 1 1 100%; }
+      #gh-token, #manual-balls, #jk-numero { min-width: 0 !important; flex: 1 1 100% !important; width: 100% !important; }
       #validate-add-btn, #validate-replace-btn { flex: 1 1 140px; text-align: center; }
       .chart-box { height: 250px; }
     }
@@ -382,7 +410,7 @@
 <body>
   <header>
     <div>
-      <h1>Stats Loto, EuroMillions & Lotto Belge</h1>
+      <h1>Stats Loto, EuroMillions, Lotto Belge & Jokers</h1>
       <div class="meta" id="updated-at">Chargement...</div>
     </div>
     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -391,7 +419,6 @@
     </div>
   </header>
 
-  <!-- CONFIGURATION GITHUB (TOKEN STOCKÉ UNIQUEMENT SUR CE TÉLÉPHONE) -->
   <div id="gh-panel" class="panel-box" style="display:none;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
       <strong>Connexion directe à GitHub (Bot Telegram)</strong>
@@ -413,10 +440,12 @@
     <button class="tab-btn active" data-game="loto">Loto FR</button>
     <button class="tab-btn" data-game="euromillions">EuroMillions</button>
     <button class="tab-btn" data-game="lotto_be">Lotto Belge</button>
+    <button class="tab-btn" data-game="jokers">Jokers</button>
   </div>
 
   <div id="status">Chargement des données...</div>
 
+  <!-- ================= VUE JEUX CLASSIQUES ================= -->
   <main id="dashboard" style="display:none;">
     <div class="grid">
       <div class="card">
@@ -430,7 +459,6 @@
       </div>
     </div>
 
-    <!-- MES GRILLES VALIDÉES & GAINS (SYNCHRONISÉES AVEC data/mes_grilles.json) -->
     <div class="card" style="margin-bottom:16px;">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
         <h2 style="margin-bottom:0;">Mes grilles validées & Gains</h2>
@@ -467,7 +495,6 @@
       <div id="saved-wallet-content"></div>
     </div>
 
-    <!-- GÉNÉRATEUR MULTI-GRILLES + VALIDATION DIRECTE -->
     <div class="card" style="margin-bottom:16px;">
       <h2>Générateur multi-grilles</h2>
       <div class="controls">
@@ -496,7 +523,6 @@
         <button class="btn-soft" id="copy-btn">Copier</button>
       </div>
 
-      <!-- VALIDATION UNE FOIS LE TICKET PAYÉ -->
       <div class="pack-bar" style="padding-top:10px;">
         <span class="meta">Validité du ticket :</span>
         <input type="date" id="pack-start-date" class="field-input" title="Date du 1er tirage" />
@@ -552,14 +578,91 @@
     </div>
   </main>
 
+  <!-- ================= VUE JOKERS (BE & FR) ================= -->
+  <section id="jokers-view" style="display:none;">
+    <div class="subtabs">
+      <button class="subtab-btn active" data-joker="joker_be">Joker+ Belge (6 chiffres + Signe)</button>
+      <button class="subtab-btn" data-joker="joker_fr">Numéro 7 · ex-Joker+ FR (7 chiffres)</button>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2 id="jk-last-title">Dernier tirage</h2>
+      <div class="balls" id="jk-last-digits"></div>
+      <div class="meta" id="jk-last-meta" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+        <h2 style="margin-bottom:0;" id="jk-wallet-title">Mes tickets Joker & Gains</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="joker-draw-select" class="field-select"></select>
+          <button class="btn-green" id="jk-toggle-form-btn">+ Ajouter un Joker</button>
+        </div>
+      </div>
+
+      <div id="jk-form" class="panel-box" style="display:none;">
+        <div class="meta" id="jk-form-hint">Saisis le numéro figurant sur ton reçu</div>
+        <div class="form-row">
+          <input type="text" id="jk-name" class="field-input" placeholder="Nom (optionnel)" style="width:140px;" />
+          <input type="text" id="jk-numero" class="field-input" inputmode="numeric" placeholder="6 chiffres (ex: 476317)" style="min-width:175px;" />
+          <select id="jk-signe" class="field-select">
+            <option value="Bélier">Bélier</option>
+            <option value="Taureau">Taureau</option>
+            <option value="Gémeaux">Gémeaux</option>
+            <option value="Cancer">Cancer</option>
+            <option value="Lion">Lion</option>
+            <option value="Vierge">Vierge</option>
+            <option value="Balance">Balance</option>
+            <option value="Scorpion">Scorpion</option>
+            <option value="Sagittaire">Sagittaire</option>
+            <option value="Capricorne">Capricorne</option>
+            <option value="Verseau">Verseau</option>
+            <option value="Poissons">Poissons</option>
+          </select>
+          <select id="jk-mise" class="field-select" style="display:none;">
+            <option value="1">Mise 1 €</option>
+            <option value="2">Mise 2 €</option>
+          </select>
+          <label class="toggle-label" id="jk-pm-wrap" style="display:none;">
+            <input type="checkbox" id="jk-pm" />
+            Option +ou-1
+          </label>
+        </div>
+        <div class="form-row">
+          <span class="meta">Du</span>
+          <input type="date" id="jk-start-date" class="field-input" />
+          <span class="meta">Au</span>
+          <input type="date" id="jk-end-date" class="field-input" />
+          <button class="preset-btn" data-jk-preset="1">1 jour</button>
+          <button class="preset-btn" data-jk-preset="3">3 jours</button>
+          <button class="preset-btn" data-jk-preset="7">7 jours</button>
+          <button class="preset-btn" data-jk-preset="0">∞</button>
+          <button class="btn-green" id="jk-save-btn">Valider & Sync</button>
+        </div>
+        <div class="meta" id="jk-error" style="color:#fca5a5; margin-top:6px;"></div>
+      </div>
+
+      <div id="jk-wallet-content"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="jk-rules-title">Barème officiel des gains</h2>
+      <div class="meta" id="jk-rules-body" style="line-height:1.55;"></div>
+    </div>
+  </section>
+
   <script>
     const STORAGE_GRIDS_KEY = "loto_dashboard_grids_v3";
     const STORAGE_GH_KEY = "loto_dashboard_gh_cfg_v1";
     const GRIDS_PATH = "data/mes_grilles.json";
+    const ZODIAC_LIST = [
+      "Bélier", "Taureau", "Gémeaux", "Cancer", "Lion", "Vierge",
+      "Balance", "Scorpion", "Sagittaire", "Capricorne", "Verseau", "Poissons"
+    ];
     const DRAW_DAYS = {
-      loto: [1, 3, 6],         // Lundi, Mercredi, Samedi
-      euromillions: [2, 5],    // Mardi, Vendredi
-      lotto_be: [3, 6],        // Mercredi, Samedi
+      loto: [1, 3, 6],
+      euromillions: [2, 5],
+      lotto_be: [3, 6],
     };
     const FALLBACK_PAYOUTS = {
       loto: { "1": 2000000, "2": 100000, "3": 1000, "4": 400, "5": 50, "6": 20, "7": 10, "8": 4.4, "9": 2.2 },
@@ -570,15 +673,20 @@
       },
       lotto_be: { "1": 1000000, "2": 50000, "3": 1250, "4": 250, "5": 25, "6": 11.7, "7": 7.5, "8": 4.5, "9": 1.5 },
     };
+    const JOKER_BE_PAYOUTS = [0, 2, 5, 20, 200, 2000, 20000];
+    const JOKER_FR_EXACT = [0, 1, 5, 50, 500, 2500, 25000, 250000];
+    const JOKER_FR_OPT = [0, 1, 1.5, 6, 60, 600, 3000, 30000];
 
     let allData = null;
-    let gridsStore = { loto: [], euromillions: [], lotto_be: [] };
+    let gridsStore = { loto: [], euromillions: [], lotto_be: [], joker_be: [], joker_fr: [] };
     let currentGame = "loto";
+    let currentJoker = "joker_be";
     let currentMetric = "sorties_recentes";
     let currentMode = "optimal";
     let gridCount = 3;
     let packPresetDraws = 1;
     let editingIndex = null;
+    let editingJokerIndex = null;
     let lastGeneratedPack = [];
     let chartInstance = null;
     let ghFileSha = null;
@@ -592,6 +700,12 @@
       const d = new Date();
       return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
     }
+    function addDaysISO(startISO, daysDelta) {
+      const p = (startISO || todayISO()).split("-").map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2]);
+      d.setDate(d.getDate() + daysDelta);
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
     function computeEndDate(gameKey, startISO, nDraws) {
       if (!nDraws || nDraws <= 0) return "";
       const days = DRAW_DAYS[gameKey] || [1, 3, 6];
@@ -601,13 +715,14 @@
       for (let i = 0; i < 60; i++) {
         if (days.includes(d.getDay())) {
           left--;
-          if (left === 0) {
-            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-          }
+          if (left === 0) return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
         }
         d.setDate(d.getDate() + 1);
       }
       return startISO || todayISO();
+    }
+    function normText(s) {
+      return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
     }
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, c => ({
@@ -632,6 +747,10 @@
           ${subText ? `<span class="sub">${subText}</span>` : ""}
         </div>`;
     }
+    function totalSavedCount() {
+      return (gridsStore.loto.length + gridsStore.euromillions.length + gridsStore.lotto_be.length +
+              gridsStore.joker_be.length + gridsStore.joker_fr.length);
+    }
 
     // --- NORMALISATION & STOCKAGE LOCAL + SYNC GITHUB ---
     function normalizeGrid(g) {
@@ -650,11 +769,30 @@
       if (g.batch_id) out.batch_id = String(g.batch_id);
       return out;
     }
+    function normalizeJoker(j, jkey) {
+      const expected = jkey === "joker_be" ? 6 : 7;
+      const digits = String(j.numero || "").replace(/\D/g, "").padStart(expected, "0").slice(0, expected);
+      const out = { name: j.name || "Joker", numero: digits };
+      if (jkey === "joker_be") {
+        out.signe = j.signe || "Bélier";
+      } else {
+        out.mise = Number(j.mise) === 2 ? 2 : 1;
+        out.plus_minus = Boolean(j.plus_minus);
+      }
+      const sd = j.start_date || j.startDate || "";
+      const ed = j.end_date || j.endDate || "";
+      if (sd) out.start_date = sd;
+      if (ed) out.end_date = ed;
+      if (j.batch_id) out.batch_id = String(j.batch_id);
+      return out;
+    }
     function normalizeStore(raw) {
       return {
         loto: Array.isArray(raw && raw.loto) ? raw.loto.map(normalizeGrid) : [],
         euromillions: Array.isArray(raw && raw.euromillions) ? raw.euromillions.map(normalizeGrid) : [],
         lotto_be: Array.isArray(raw && raw.lotto_be) ? raw.lotto_be.map(normalizeGrid) : [],
+        joker_be: Array.isArray(raw && raw.joker_be) ? raw.joker_be.map(x => normalizeJoker(x, "joker_be")) : [],
+        joker_fr: Array.isArray(raw && raw.joker_fr) ? raw.joker_fr.map(x => normalizeJoker(x, "joker_fr")) : [],
       };
     }
 
@@ -671,9 +809,7 @@
         return { token: "", owner: "NaoiSsaug", repo: "Loto", branch: "main" };
       }
     }
-    function saveGhCfg(cfg) {
-      localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(cfg));
-    }
+    function saveGhCfg(cfg) { localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(cfg)); }
     function setSyncBadge(state, text) {
       const dot = document.getElementById("gh-dot");
       const label = document.getElementById("gh-btn-label");
@@ -682,25 +818,19 @@
       label.textContent = text;
       st.textContent = text;
     }
-
     function loadLocalGrids() {
       try {
         const v3 = localStorage.getItem(STORAGE_GRIDS_KEY);
         if (v3) return normalizeStore(JSON.parse(v3));
-        const v2 = localStorage.getItem("loto_dashboard_saved_grids_v2");
-        if (v2) return normalizeStore(JSON.parse(v2));
       } catch {}
-      return { loto: [], euromillions: [], lotto_be: [] };
+      return { loto: [], euromillions: [], lotto_be: [], joker_be: [], joker_fr: [] };
     }
-    function saveLocalGrids() {
-      localStorage.setItem(STORAGE_GRIDS_KEY, JSON.stringify(gridsStore));
-    }
+    function saveLocalGrids() { localStorage.setItem(STORAGE_GRIDS_KEY, JSON.stringify(gridsStore)); }
 
     async function pullGridsFromGitHub(silent = false) {
       const cfg = loadGhCfg();
       const headers = { Accept: "application/vnd.github+json" };
       if (cfg.token) headers.Authorization = `Bearer ${cfg.token}`;
-
       const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${GRIDS_PATH}?ref=${encodeURIComponent(cfg.branch)}`;
       try {
         const resp = await fetch(url, { headers, cache: "no-store" });
@@ -712,11 +842,11 @@
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
         ghFileSha = data.sha;
-        const decoded = JSON.parse(base64ToUtf8(data.content));
-        gridsStore = normalizeStore(decoded);
+        gridsStore = normalizeStore(JSON.parse(base64ToUtf8(data.content)));
         saveLocalGrids();
         setSyncBadge(cfg.token ? "ok" : "warn", cfg.token ? "GitHub synchro ✓" : "Lecture seule (token requis)");
-        if (allData && allData.games[currentGame]) renderSavedWallet(allData.games[currentGame]);
+        if (currentGame === "jokers") renderJokersView();
+        else if (allData && allData.games[currentGame]) renderSavedWallet(allData.games[currentGame]);
       } catch (err) {
         if (!silent) setSyncBadge("err", `Erreur GitHub (${err.message})`);
       }
@@ -729,7 +859,6 @@
         setSyncBadge("warn", "Enregistré en local (token requis pour Telegram)");
         return;
       }
-
       setSyncBadge("warn", "Envoi vers GitHub...");
       const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${GRIDS_PATH}`;
       const headers = {
@@ -737,28 +866,24 @@
         Authorization: `Bearer ${cfg.token}`,
         "Content-Type": "application/json",
       };
-
       const doPut = async () => {
         const body = {
-          message: commitMsg || "Mise à jour mes_grilles.json depuis le tableau de bord",
+          message: commitMsg || "Mise à jour mes_grilles.json",
           content: utf8ToBase64(JSON.stringify(gridsStore, null, 2) + "\n"),
           branch: cfg.branch,
         };
         if (ghFileSha) body.sha = ghFileSha;
         return fetch(url, { method: "PUT", headers, body: JSON.stringify(body) });
       };
-
       try {
         let resp = await doPut();
         if (resp.status === 409 || resp.status === 422) {
-          // Récupère le dernier SHA (ex: si GitHub Actions vient de purger) puis réessaie 1 fois
           const getResp = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, {
             headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${cfg.token}` },
             cache: "no-store",
           });
           if (getResp.ok) {
-            const meta = await getResp.json();
-            ghFileSha = meta.sha;
+            ghFileSha = (await getResp.json()).sha;
             resp = await doPut();
           }
         }
@@ -774,7 +899,7 @@
       }
     }
 
-    // --- CALCUL DES RANGS & GAINS ---
+    // --- MOTEUR GAINS JEUX CLASSIQUES ---
     function getRank(gameKey, mainHits, bonusHits, hasRank14 = false) {
       if (gameKey === "loto") {
         if (mainHits === 5 && bonusHits === 1) return { rank: 1, label: "5 + Chance (Jackpot !)" };
@@ -835,7 +960,6 @@
       let mainGain = 0;
       let isEstimated = Boolean(draw.estime);
       let mainLabel = "Aucun gain";
-
       if (rankInfo) {
         const key = String(rankInfo.rank);
         const exactVal = rapports[key];
@@ -863,7 +987,6 @@
           secondLabel = `2nd tirage : ${secondHits.length} bons n° (+${fmtEuro(secondGain)})`;
         }
       }
-
       return {
         matchedBalls: new Set(matchedBalls),
         matchedBonus: new Set(matchedBonus),
@@ -874,6 +997,443 @@
       };
     }
 
+    // --- MOTEUR GAINS JOKERS (BE & FR) ---
+    function prefixSuffixMatches(p, d) {
+      let left = 0;
+      while (left < d.length && p[left] === d[left]) left++;
+      let right = 0;
+      while (right < d.length && p[d.length - 1 - right] === d[d.length - 1 - right]) right++;
+      return { left, right };
+    }
+
+    function evaluateJokerBe(ticket, draw) {
+      const pNum = String(ticket.numero || "").replace(/\D/g, "").padStart(6, "0").slice(0, 6);
+      const dNum = String(draw.numero || "").replace(/\D/g, "").padStart(6, "0").slice(0, 6);
+      const { left, right } = prefixSuffixMatches(pNum, dNum);
+      const pS = normText(ticket.signe);
+      const dS = normText(draw.signe);
+      const signHit = Boolean(pS && dS && (pS === dS || pS.replace(/s$/, "") === dS.replace(/s$/, "")));
+
+      if (left === 6) {
+        if (signHit) {
+          const jp = Number(draw.jackpot) || 200000;
+          return { totalGain: jp, label: "6 chiffres + Signe (JACKPOT !)", left: 6, right: 0, signHit: true, optPos: null, isEstimated: !draw.jackpot };
+        }
+        return { totalGain: 20000, label: "6 chiffres exacts", left: 6, right: 0, signHit: false, optPos: null, isEstimated: false };
+      }
+
+      const parts = [];
+      let gain = 0;
+      if (left > 0) {
+        gain += JOKER_BE_PAYOUTS[left];
+        parts.push(`${left} premier${left > 1 ? "s" : ""} (${fmtEuro(JOKER_BE_PAYOUTS[left])})`);
+      }
+      if (right > 0) {
+        gain += JOKER_BE_PAYOUTS[right];
+        parts.push(`${right} dernier${right > 1 ? "s" : ""} (${fmtEuro(JOKER_BE_PAYOUTS[right])})`);
+      }
+      if (signHit) {
+        gain += 1.5;
+        parts.push(`Signe ${draw.signe} (+1,50 €)`);
+      }
+      return {
+        totalGain: round2(gain),
+        label: parts.length ? parts.join(" + ") : "Aucun gain",
+        left,
+        right,
+        signHit,
+        optPos: null,
+        isEstimated: false,
+      };
+    }
+
+    function evaluateJokerFr(ticket, draw) {
+      const pNum = String(ticket.numero || "").replace(/\D/g, "").padStart(7, "0").slice(0, 7);
+      const dNum = String(draw.numero || "").replace(/\D/g, "").padStart(7, "0").slice(0, 7);
+      const mise = Number(ticket.mise) === 2 ? 2 : 1;
+      const plusMinus = Boolean(ticket.plus_minus);
+
+      function scoreCand(cand, optPos) {
+        const { left, right } = prefixSuffixMatches(cand, dNum);
+        if (left === 7) {
+          const usedOpt = optPos !== null;
+          const base = usedOpt ? JOKER_FR_OPT[7] : JOKER_FR_EXACT[7];
+          return {
+            totalGain: round2(base * mise),
+            label: usedOpt ? "7 chiffres avec +ou-1" : "7 chiffres exacts (JACKPOT !)",
+            left: 7,
+            right: 0,
+            optPos,
+            signHit: false,
+            isEstimated: false,
+          };
+        }
+        const lOpt = optPos !== null && optPos < left;
+        const rOpt = optPos !== null && optPos >= 7 - right;
+        const gL = (lOpt ? JOKER_FR_OPT[left] : JOKER_FR_EXACT[left]) * mise;
+        const gR = (rOpt ? JOKER_FR_OPT[right] : JOKER_FR_EXACT[right]) * mise;
+        const parts = [];
+        if (left > 0) parts.push(`${left} premier${left > 1 ? "s" : ""}${lOpt ? " (±1)" : ""}`);
+        if (right > 0) parts.push(`${right} dernier${right > 1 ? "s" : ""}${rOpt ? " (±1)" : ""}`);
+        return {
+          totalGain: round2(gL + gR),
+          label: parts.length ? parts.join(" + ") : "Aucun gain",
+          left,
+          right,
+          optPos: (lOpt || rOpt) ? optPos : null,
+          signHit: false,
+          isEstimated: false,
+        };
+      }
+
+      let best = scoreCand(pNum, null);
+      if (plusMinus) {
+        for (let pos = 0; pos < 7; pos++) {
+          const orig = parseInt(pNum[pos], 10);
+          for (const delta of [-1, 1]) {
+            const nxt = (orig + delta + 10) % 10;
+            const cand = pNum.slice(0, pos) + String(nxt) + pNum.slice(pos + 1);
+            const res = scoreCand(cand, pos);
+            if (res.totalGain > best.totalGain) best = res;
+          }
+        }
+      }
+      return best;
+    }
+
+    function renderJokerDigits(numStr, left, right, optPos = null) {
+      const n = numStr.length;
+      return [...numStr].map((ch, i) => {
+        const isHit = (i < left) || (i >= n - right);
+        if (optPos !== null && i === optPos && isHit) {
+          return ballEl(ch, "digit opt-hit", "±1");
+        }
+        return ballEl(ch, "digit " + (isHit ? "hit" : "muted-ball"));
+      }).join("");
+    }
+
+    // --- RENDU VUE JOKERS ---
+    function getLastBatchInfo(list) {
+      if (!list.length) return { count: 0, batchId: null };
+      const last = list[list.length - 1];
+      if (!last.batch_id) return { count: 1, batchId: null };
+      return { count: list.filter(gr => gr.batch_id === last.batch_id).length, batchId: last.batch_id };
+    }
+
+    function renderJokersView() {
+      editingJokerIndex = null;
+      document.getElementById("dashboard").style.display = "none";
+      document.getElementById("status").style.display = "none";
+      document.getElementById("jokers-view").style.display = "block";
+
+      const isBe = currentJoker === "joker_be";
+      const jData = allData && allData.jokers ? allData.jokers[currentJoker] : null;
+      const draws = jData && jData.recent_draws ? jData.recent_draws : [];
+
+      // Formulaire selon BE ou FR
+      document.getElementById("jk-signe").style.display = isBe ? "inline-block" : "none";
+      document.getElementById("jk-mise").style.display = isBe ? "none" : "inline-block";
+      document.getElementById("jk-pm-wrap").style.display = isBe ? "none" : "flex";
+      document.getElementById("jk-numero").placeholder = isBe ? "6 chiffres (ex: 476317)" : "7 chiffres (ex: 5461209)";
+      document.getElementById("jk-form-hint").textContent = isBe
+        ? "Saisis les 6 chiffres + le signe astrologique imprimés sur ton reçu Joker+ belge."
+        : "Saisis les 7 chiffres, la mise de base (1 € ou 2 €) et l'option +ou-1 de ton reçu Numéro 7.";
+      if (!document.getElementById("jk-start-date").value) {
+        const t = todayISO();
+        document.getElementById("jk-start-date").value = t;
+        document.getElementById("jk-end-date").value = t;
+      }
+
+      // Dernier tirage
+      if (draws.length) {
+        const d0 = draws[0];
+        document.getElementById("jk-last-title").textContent = `Dernier tirage ${jData.label} (${d0.date})`;
+        let htmlDigits = [...String(d0.numero)].map(ch => ballEl(ch, "digit")).join("");
+        if (isBe && d0.signe) htmlDigits += `<span class="sign-pill">${escapeHtml(d0.signe)}</span>`;
+        document.getElementById("jk-last-digits").innerHTML = htmlDigits;
+        document.getElementById("jk-last-meta").textContent = isBe
+          ? (d0.jackpot ? `Jackpot annoncé : ${fmtEuro(d0.jackpot)} · Tirage tous les jours` : "Tirage tous les jours")
+          : "Tirage quotidien à 20 h 20 (associé au Loto / Keno)";
+      } else {
+        document.getElementById("jk-last-title").textContent = isBe ? "Joker+ Belge" : "Numéro 7 (ex-Joker+ FR)";
+        document.getElementById("jk-last-digits").innerHTML = `<span class="meta">En attente du prochain passage du robot GitHub Actions (lance Run workflow pour synchroniser les Jokers).</span>`;
+        document.getElementById("jk-last-meta").textContent = "";
+      }
+
+      // Sélecteur de tirage
+      const sel = document.getElementById("joker-draw-select");
+      const prevSel = sel.value;
+      if (draws.length) {
+        sel.innerHTML =
+          `<option value="latest">Dernier tirage (${draws[0].date})</option>` +
+          `<option value="since_date">Cumul sur validité du ticket</option>` +
+          draws.map((d, i) => `<option value="idx_${i}">Tirage du ${d.date}</option>`).join("");
+        sel.value = [...sel.options].some(o => o.value === prevSel) ? prevSel : "latest";
+      } else {
+        sel.innerHTML = `<option value="latest">Aucun tirage synchronisé</option>`;
+      }
+
+      // Barème de rappel
+      document.getElementById("jk-rules-title").textContent = isBe
+        ? "Barème fixe Joker+ Belgique (mise 1,50 €)"
+        : "Barème fixe Numéro 7 · ex-Joker+ France (mise 1 € — ×2 pour 2 €)";
+      document.getElementById("jk-rules-body").innerHTML = isBe
+        ? `Lecture <strong>à gauche ET à droite</strong> + cumul du signe astrologique :<br>` +
+          `• <strong>6 chiffres + Signe</strong> : Jackpot (≥ 200 000 €) · <strong>6 chiffres</strong> : 20 000 €<br>` +
+          `• <strong>5 chiffres</strong> : 2 000 € · <strong>4 chiffres</strong> : 200 € · <strong>3 chiffres</strong> : 20 € · <strong>2 chiffres</strong> : 5 € · <strong>1 chiffre</strong> : 2 €<br>` +
+          `• <strong>Bon signe astro</strong> : +1,50 € (cumulable avec les gains de 1 à 5 chiffres).`
+        : `Lecture <strong>à gauche ET à droite</strong> avec cumul des deux extrémités :<br>` +
+          `• <strong>Sans option (1 €)</strong> : 7 → 250 000 € · 6 → 25 000 € · 5 → 2 500 € · 4 → 500 € · 3 → 50 € · 2 → 5 € · 1 → 1 €<br>` +
+          `• <strong>Avec option +ou-1 (coût doublé)</strong> : 1 chiffre peut varier de ±1 (0 ↔ 9) → 7 → 30 000 € · 6 → 3 000 € · 5 → 600 € · 4 → 60 € · 3 → 6 € · 2 → 1,50 € · 1 → 1 €.`;
+
+      renderJokerWallet(draws);
+    }
+
+    function renderJokerEditForm(tk, idx) {
+      const isBe = currentJoker === "joker_be";
+      const signOpts = ZODIAC_LIST.map(s => `<option value="${s}" ${normText(tk.signe) === normText(s) ? "selected" : ""}>${s}</option>`).join("");
+      return `
+        <div class="gen-row" style="border-color: var(--accent);">
+          <div class="gen-row-head"><strong>Modifier le ticket #${idx + 1}</strong></div>
+          <div class="form-row">
+            <input type="text" id="jk-edit-name-${idx}" class="field-input" value="${escapeHtml(tk.name || "")}" placeholder="Nom" style="width:130px;" />
+            <input type="text" id="jk-edit-num-${idx}" class="field-input" inputmode="numeric" value="${escapeHtml(tk.numero || "")}" style="width:130px;" />
+            ${isBe ? `<select id="jk-edit-sign-${idx}" class="field-select">${signOpts}</select>` : `
+              <select id="jk-edit-mise-${idx}" class="field-select">
+                <option value="1" ${Number(tk.mise) !== 2 ? "selected" : ""}>1 €</option>
+                <option value="2" ${Number(tk.mise) === 2 ? "selected" : ""}>2 €</option>
+              </select>
+              <label class="toggle-label"><input type="checkbox" id="jk-edit-pm-${idx}" ${tk.plus_minus ? "checked" : ""} /> +ou-1</label>
+            `}
+          </div>
+          <div class="form-row">
+            <span class="meta">Du</span>
+            <input type="date" id="jk-edit-start-${idx}" class="field-input" value="${tk.start_date || ""}" />
+            <span class="meta">Au</span>
+            <input type="date" id="jk-edit-end-${idx}" class="field-input" value="${tk.end_date || ""}" />
+            <button class="btn-green btn-sm" data-jk-save-edit="${idx}">Enregistrer</button>
+            <button class="btn-soft btn-sm" data-jk-cancel-edit="${idx}">Annuler</button>
+          </div>
+          <div class="meta" id="jk-edit-err-${idx}" style="color:#fca5a5;"></div>
+        </div>`;
+    }
+
+    function renderJokerWallet(draws) {
+      const container = document.getElementById("jk-wallet-content");
+      const saved = gridsStore[currentJoker] || [];
+      const isBe = currentJoker === "joker_be";
+      const label = isBe ? "Joker+ Belge" : "Numéro 7 FR";
+      const totalAll = totalSavedCount();
+
+      if (!saved.length) {
+        container.innerHTML = `
+          <div class="meta" style="padding:8px 0;">
+            Aucun ticket enregistré pour <strong>${label}</strong>. Clique sur <strong>+ Ajouter un Joker</strong> pour le suivre automatiquement (avec alerte Telegram si gagnant).
+          </div>
+          ${totalAll > 0 ? `<div class="wallet-actions" style="margin-top:8px;"><button class="btn-danger-solid" id="jk-purge-all-btn">Purge totale (${totalAll} grilles/jokers)</button></div>` : ""}
+        `;
+        const pBtn = document.getElementById("jk-purge-all-btn");
+        if (pBtn) pBtn.addEventListener("click", () => handlePurgeAll(null));
+        return;
+      }
+
+      const mode = document.getElementById("joker-draw-select").value || "latest";
+      let grandTotal = 0;
+
+      const rowsHtml = saved.map((tk, idx) => {
+        if (editingJokerIndex === idx) return renderJokerEditForm(tk, idx);
+
+        const dateBadge = tk.start_date
+          ? (tk.end_date
+              ? (tk.start_date === tk.end_date ? `tirage ${tk.start_date}` : `${tk.start_date} → ${tk.end_date}`)
+              : `dès ${tk.start_date} (∞)`)
+          : "permanent";
+        const metaExtra = isBe
+          ? ""
+          : ` · mise ${Number(tk.mise) === 2 ? "2 €" : "1 €"}${tk.plus_minus ? " +ou-1" : ""}`;
+
+        if (!draws.length) {
+          const digitsHtml = [...String(tk.numero)].map(ch => ballEl(ch, "digit muted-ball")).join("") +
+            (isBe && tk.signe ? `<span class="sign-pill">${escapeHtml(tk.signe)}</span>` : "");
+          return `
+            <div class="gen-row">
+              <div class="gen-row-head">
+                <span><strong>${escapeHtml(tk.name)}</strong> (${dateBadge})${metaExtra}</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="gain-pill zero">En attente</span>
+                  <button class="btn-soft btn-sm" data-jk-edit="${idx}">Modifier</button>
+                  <button class="btn-danger btn-sm" data-jk-del="${idx}">Suppr.</button>
+                </div>
+              </div>
+              <div class="balls">${digitsHtml}</div>
+            </div>`;
+        }
+
+        const evalFn = isBe ? evaluateJokerBe : evaluateJokerFr;
+
+        if (mode === "since_date") {
+          const matchingDraws = draws.filter(d =>
+            (!tk.start_date || d.date >= tk.start_date) &&
+            (!tk.end_date || d.date <= tk.end_date)
+          );
+          if (!matchingDraws.length) {
+            const digitsHtml = [...String(tk.numero)].map(ch => ballEl(ch, "digit muted-ball")).join("") +
+              (isBe && tk.signe ? `<span class="sign-pill">${escapeHtml(tk.signe)}</span>` : "");
+            return `
+              <div class="gen-row">
+                <div class="gen-row-head">
+                  <span><strong>${escapeHtml(tk.name)}</strong> (${dateBadge})${metaExtra}</span>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <span class="gain-pill zero">En attente</span>
+                    <button class="btn-soft btn-sm" data-jk-edit="${idx}">Modifier</button>
+                    <button class="btn-danger btn-sm" data-jk-del="${idx}">Suppr.</button>
+                  </div>
+                </div>
+                <div class="balls">${digitsHtml}</div>
+              </div>`;
+          }
+
+          let cumul = 0;
+          const details = matchingDraws.map(d => {
+            const ev = evalFn(tk, d);
+            cumul = round2(cumul + ev.totalGain);
+            const st = ev.totalGain > 0
+              ? `<strong style="color:#86efac;">+${fmtEuro(ev.totalGain)}</strong> (${ev.label})`
+              : "0,00 €";
+            return `<div>• ${d.date} : ${st}</div>`;
+          }).join("");
+          grandTotal = round2(grandTotal + cumul);
+          const ev0 = evalFn(tk, matchingDraws[0]);
+          const digitsHtml = renderJokerDigits(tk.numero, ev0.left, ev0.right, ev0.optPos) +
+            (isBe && tk.signe ? `<span class="sign-pill ${ev0.signHit ? "hit" : ""}">${escapeHtml(tk.signe)}</span>` : "");
+
+          return `
+            <div class="gen-row ${cumul > 0 ? "is-winner" : ""}">
+              <div class="gen-row-head">
+                <span><strong>${escapeHtml(tk.name)}</strong> (${dateBadge})${metaExtra}</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="gain-pill ${cumul > 0 ? "" : "zero"}">${fmtEuro(cumul)}</span>
+                  <button class="btn-soft btn-sm" data-jk-edit="${idx}">Modifier</button>
+                  <button class="btn-danger btn-sm" data-jk-del="${idx}">Suppr.</button>
+                </div>
+              </div>
+              <div class="balls">${digitsHtml}</div>
+              <div class="draw-line">${details}</div>
+            </div>`;
+        }
+
+        const targetDraw = mode.startsWith("idx_") ? draws[parseInt(mode.slice(4), 10)] || draws[0] : draws[0];
+        const ev = evalFn(tk, targetDraw);
+        grandTotal = round2(grandTotal + ev.totalGain);
+        const digitsHtml = renderJokerDigits(tk.numero, ev.left, ev.right, ev.optPos) +
+          (isBe && tk.signe ? `<span class="sign-pill ${ev.signHit ? "hit" : ""}">${escapeHtml(tk.signe)}${ev.signHit ? " ✓" : ""}</span>` : "");
+
+        return `
+          <div class="gen-row ${ev.totalGain > 0 ? "is-winner" : ""}">
+            <div class="gen-row-head">
+              <span><strong>${escapeHtml(tk.name)}</strong> (${dateBadge})${metaExtra} · ${ev.label}</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="gain-pill ${ev.totalGain > 0 ? "" : "zero"}">${fmtEuro(ev.totalGain)}</span>
+                <button class="btn-soft btn-sm" data-jk-edit="${idx}">Modifier</button>
+                <button class="btn-danger btn-sm" data-jk-del="${idx}">Suppr.</button>
+              </div>
+            </div>
+            <div class="balls">${digitsHtml}</div>
+          </div>`;
+      }).join("");
+
+      const lastBatch = getLastBatchInfo(saved);
+      const drawRef = draws.length ? (mode.startsWith("idx_") ? draws[parseInt(mode.slice(4), 10)] || draws[0] : draws[0]).date : "";
+      const bannerTitle = mode === "since_date"
+        ? `Cumul sur ${saved.length} ticket(s) · ${label}`
+        : `Résultat sur ${saved.length} ticket(s) · ${drawRef ? "Tirage du " + drawRef : label}`;
+
+      container.innerHTML = `
+        <div class="wallet-banner ${grandTotal > 0 ? "has-gain" : ""}">
+          <div>
+            <div><strong>${bannerTitle}</strong></div>
+            <div class="meta">Barème officiel fixe (cumul gauche + droite${isBe ? " + signe" : " + option ±1"}).</div>
+          </div>
+          <div class="wallet-total" style="color:${grandTotal > 0 ? "var(--green)" : "var(--muted)"};">${fmtEuro(grandTotal)}</div>
+        </div>
+        <div class="wallet-actions">
+          <button class="btn-orange btn-sm" id="jk-undo-btn">↶ Suppr. ajout précédent (${lastBatch.count})</button>
+          <button class="btn-danger" id="jk-clear-btn">Vider ${label}</button>
+          <button class="btn-danger-solid" id="jk-purge-all-btn">Purge totale (${totalAll})</button>
+        </div>
+        <div class="gen-list">${rowsHtml}</div>
+      `;
+
+      container.querySelectorAll("[data-jk-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          editingJokerIndex = parseInt(btn.dataset.jkEdit, 10);
+          renderJokerWallet(draws);
+        });
+      });
+      container.querySelectorAll("[data-jk-cancel-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          editingJokerIndex = null;
+          renderJokerWallet(draws);
+        });
+      });
+      container.querySelectorAll("[data-jk-save-edit]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = parseInt(btn.dataset.jkSaveEdit, 10);
+          const errEl = document.getElementById(`jk-edit-err-${idx}`);
+          errEl.textContent = "";
+          const expected = isBe ? 6 : 7;
+          const clean = document.getElementById(`jk-edit-num-${idx}`).value.replace(/\D/g, "");
+          if (clean.length !== expected) {
+            errEl.textContent = `Il faut exactement ${expected} chiffres.`;
+            return;
+          }
+          const oldTk = gridsStore[currentJoker][idx];
+          gridsStore[currentJoker][idx] = normalizeJoker({
+            name: document.getElementById(`jk-edit-name-${idx}`).value.trim() || oldTk.name,
+            numero: clean,
+            signe: isBe ? document.getElementById(`jk-edit-sign-${idx}`).value : undefined,
+            mise: !isBe ? Number(document.getElementById(`jk-edit-mise-${idx}`).value) : undefined,
+            plus_minus: !isBe ? Boolean(document.getElementById(`jk-edit-pm-${idx}`).checked) : undefined,
+            start_date: document.getElementById(`jk-edit-start-${idx}`).value || "",
+            end_date: document.getElementById(`jk-edit-end-${idx}`).value || "",
+            batch_id: oldTk.batch_id,
+          }, currentJoker);
+          editingJokerIndex = null;
+          renderJokerWallet(draws);
+          await persistGrids(`Modifier ticket ${label}`);
+        });
+      });
+      container.querySelectorAll("[data-jk-del]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = parseInt(btn.dataset.jkDel, 10);
+          gridsStore[currentJoker].splice(idx, 1);
+          editingJokerIndex = null;
+          renderJokerWallet(draws);
+          await persistGrids(`Supprimer ticket ${label}`);
+        });
+      });
+
+      document.getElementById("jk-undo-btn").addEventListener("click", async () => {
+        const list = gridsStore[currentJoker];
+        const info = getLastBatchInfo(list);
+        if (!info.count) return;
+        if (info.batchId) gridsStore[currentJoker] = list.filter(x => x.batch_id !== info.batchId);
+        else gridsStore[currentJoker].pop();
+        editingJokerIndex = null;
+        renderJokerWallet(draws);
+        await persistGrids(`Annuler dernier ajout ${label}`);
+      });
+      document.getElementById("jk-clear-btn").addEventListener("click", async () => {
+        if (!confirm(`Vider tous les tickets ${label} (${saved.length}) ?`)) return;
+        gridsStore[currentJoker] = [];
+        editingJokerIndex = null;
+        renderJokerWallet(draws);
+        await persistGrids(`Vider tickets ${label}`);
+      });
+      document.getElementById("jk-purge-all-btn").addEventListener("click", () => handlePurgeAll(null));
+    }
+
+    // --- RENDU VUE JEUX CLASSIQUES ---
     function populateDrawSelect(g) {
       const sel = document.getElementById("draw-check-select");
       const draws = g.recent_draws && g.recent_draws.length
@@ -910,18 +1470,10 @@
         </div>`;
     }
 
-    function getLastBatchInfo(list) {
-      if (!list.length) return { count: 0, batchId: null };
-      const last = list[list.length - 1];
-      if (!last.batch_id) return { count: 1, batchId: null };
-      const count = list.filter(gr => gr.batch_id === last.batch_id).length;
-      return { count, batchId: last.batch_id };
-    }
-
     function renderSavedWallet(g) {
       const container = document.getElementById("saved-wallet-content");
       const saved = gridsStore[currentGame] || [];
-      const totalAllGames = (gridsStore.loto.length + gridsStore.euromillions.length + gridsStore.lotto_be.length);
+      const totalAllGames = totalSavedCount();
       const draws = g.recent_draws && g.recent_draws.length
         ? g.recent_draws
         : [{ date: g.dernier_tirage.date, boules: g.dernier_tirage.boules, bonus: g.dernier_tirage.bonus, rapports: {}, estime: true }];
@@ -932,10 +1484,7 @@
             Aucune grille validée pour <strong>${g.label}</strong>.
             Utilise <strong>Valider & Ajouter</strong> dans le générateur ou <strong>+ Saisir un ticket</strong>.
           </div>
-          ${totalAllGames > 0 ? `
-            <div class="wallet-actions" style="margin-top:8px;">
-              <button class="btn-danger-solid" id="purge-all-btn">Purge totale (${totalAllGames} grilles sur tous les jeux)</button>
-            </div>` : ""}
+          ${totalAllGames > 0 ? `<div class="wallet-actions" style="margin-top:8px;"><button class="btn-danger-solid" id="purge-all-btn">Purge totale (${totalAllGames} grilles/jokers)</button></div>` : ""}
         `;
         const pBtn = document.getElementById("purge-all-btn");
         if (pBtn) pBtn.addEventListener("click", () => handlePurgeAll(g));
@@ -1063,32 +1612,23 @@
         <div class="gen-list">${rowsHtml}</div>
       `;
 
-      // Boutons Modifier / Enregistrer / Annuler / Supprimer par grille
       container.querySelectorAll("[data-edit-idx]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          editingIndex = parseInt(btn.dataset.editIdx, 10);
-          renderSavedWallet(g);
-        });
+        btn.addEventListener("click", () => { editingIndex = parseInt(btn.dataset.editIdx, 10); renderSavedWallet(g); });
       });
       container.querySelectorAll("[data-cancel-edit]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          editingIndex = null;
-          renderSavedWallet(g);
-        });
+        btn.addEventListener("click", () => { editingIndex = null; renderSavedWallet(g); });
       });
       container.querySelectorAll("[data-save-edit]").forEach(btn => {
         btn.addEventListener("click", async () => {
           const idx = parseInt(btn.dataset.saveEdit, 10);
           const errEl = document.getElementById(`edit-err-${idx}`);
           errEl.textContent = "";
-
           const rawBalls = (document.getElementById(`edit-balls-${idx}`).value.match(/\d+/g) || []).map(Number);
           const uniqueBalls = [...new Set(rawBalls)].filter(n => n >= 1 && n <= g.max_ball).sort((a, b) => a - b);
           if (uniqueBalls.length !== g.nb_balls) {
             errEl.textContent = `Il faut exactement ${g.nb_balls} numéros distincts entre 1 et ${g.max_ball}.`;
             return;
           }
-
           let uniqueBonus = [];
           if (!g.same_drum_bonus) {
             const rawBonus = (document.getElementById(`edit-bonus-${idx}`).value.match(/\d+/g) || []).map(Number);
@@ -1098,9 +1638,8 @@
               return;
             }
           }
-
           const oldGrid = gridsStore[currentGame][idx];
-          const updated = normalizeGrid({
+          gridsStore[currentGame][idx] = normalizeGrid({
             name: document.getElementById(`edit-name-${idx}`).value.trim() || oldGrid.name,
             balls: uniqueBalls,
             bonus: uniqueBonus,
@@ -1109,37 +1648,29 @@
             end_date: document.getElementById(`edit-end-${idx}`).value || "",
             batch_id: oldGrid.batch_id,
           });
-          gridsStore[currentGame][idx] = updated;
           editingIndex = null;
           renderSavedWallet(g);
           await persistGrids(`Modifier grille ${g.label}`);
         });
       });
-
       container.querySelectorAll("[data-del-idx]").forEach(btn => {
         btn.addEventListener("click", async () => {
-          const idx = parseInt(btn.dataset.delIdx, 10);
-          gridsStore[currentGame].splice(idx, 1);
+          gridsStore[currentGame].splice(parseInt(btn.dataset.delIdx, 10), 1);
           editingIndex = null;
           renderSavedWallet(g);
           await persistGrids(`Supprimer une grille ${g.label}`);
         });
       });
-
       document.getElementById("undo-batch-btn").addEventListener("click", async () => {
         const list = gridsStore[currentGame];
         const info = getLastBatchInfo(list);
         if (!info.count) return;
-        if (info.batchId) {
-          gridsStore[currentGame] = list.filter(gr => gr.batch_id !== info.batchId);
-        } else {
-          gridsStore[currentGame].pop();
-        }
+        if (info.batchId) gridsStore[currentGame] = list.filter(gr => gr.batch_id !== info.batchId);
+        else gridsStore[currentGame].pop();
         editingIndex = null;
         renderSavedWallet(g);
         await persistGrids(`Annuler dernier ajout ${g.label} (-${info.count})`);
       });
-
       document.getElementById("clear-game-btn").addEventListener("click", async () => {
         if (!confirm(`Vider toutes les grilles ${g.label} (${saved.length}) ?`)) return;
         gridsStore[currentGame] = [];
@@ -1147,17 +1678,18 @@
         renderSavedWallet(g);
         await persistGrids(`Vider les grilles ${g.label}`);
       });
-
       document.getElementById("purge-all-btn").addEventListener("click", () => handlePurgeAll(g));
     }
 
     async function handlePurgeAll(g) {
-      const total = gridsStore.loto.length + gridsStore.euromillions.length + gridsStore.lotto_be.length;
+      const total = totalSavedCount();
       if (!total) return;
-      if (!confirm(`Purge totale : supprimer les ${total} grilles (Loto FR + EuroMillions + Lotto Belge) du fichier mes_grilles.json ?`)) return;
-      gridsStore = { loto: [], euromillions: [], lotto_be: [] };
+      if (!confirm(`Purge totale : supprimer les ${total} grilles & Jokers (tous jeux confondus) de mes_grilles.json ?`)) return;
+      gridsStore = { loto: [], euromillions: [], lotto_be: [], joker_be: [], joker_fr: [] };
       editingIndex = null;
-      renderSavedWallet(g);
+      editingJokerIndex = null;
+      if (currentGame === "jokers") renderJokersView();
+      else if (g) renderSavedWallet(g);
       await persistGrids("Purge totale de mes_grilles.json");
     }
 
@@ -1177,7 +1709,6 @@
       }
       return picked;
     }
-
     function payoutBoost(b, lastSet, avgPay) {
       let mult = b.numero > 31 ? 2.2 : 1.0;
       if (b.numero === 7 || b.numero === 13) mult *= 0.6;
@@ -1185,7 +1716,6 @@
       if (b.rapport_moyen !== null && avgPay > 0) mult *= Math.max(0.6, b.rapport_moyen / avgPay);
       return mult;
     }
-
     function pickOneGrid(g, usedBalls, usedBonuses, noDupes) {
       const nbBalls = g.nb_balls || g.dernier_tirage.boules.length;
       const nbBonus = g.nb_bonus || g.dernier_tirage.bonus.length;
@@ -1196,7 +1726,6 @@
 
       let avail = noDupes ? g.boules.filter(b => !usedBalls.has(b.numero)) : [...g.boules];
       if (avail.length < nbBalls) avail = [...g.boules];
-
       const tags = {};
       let picked = [];
 
@@ -1205,7 +1734,6 @@
       } else {
         const useOptimal = currentMode === "optimal";
         const chosen = new Set();
-
         const hotPool = [...avail]
           .sort((a, b) => b.sorties_recentes - a.sorties_recentes || a.ecart_actuel - b.ecart_actuel)
           .slice(0, Math.min(12, avail.length));
@@ -1254,7 +1782,6 @@
         pickedBonus.sort((a, b) => a - b);
         if (noDupes) pickedBonus.forEach(n => usedBonuses.add(n));
       }
-
       return { balls: picked, bonus: pickedBonus, tags, above31: picked.filter(n => n > 31).length };
     }
 
@@ -1263,9 +1790,7 @@
       const usedBalls = new Set();
       const usedBonuses = new Set();
       lastGeneratedPack = [];
-      for (let i = 0; i < gridCount; i++) {
-        lastGeneratedPack.push(pickOneGrid(g, usedBalls, usedBonuses, noDupes));
-      }
+      for (let i = 0; i < gridCount; i++) lastGeneratedPack.push(pickOneGrid(g, usedBalls, usedBonuses, noDupes));
 
       document.getElementById("gen-list").innerHTML = lastGeneratedPack.map((gr, idx) => {
         const ballsHtml = gr.balls.map(n => {
@@ -1339,7 +1864,13 @@
     }
 
     function renderGame(gameKey) {
+      if (gameKey === "jokers") {
+        renderJokersView();
+        return;
+      }
+      document.getElementById("jokers-view").style.display = "none";
       editingIndex = null;
+
       if (!allData || !allData.games[gameKey]) {
         document.getElementById("dashboard").style.display = "none";
         document.getElementById("status").style.display = "block";
@@ -1425,13 +1956,12 @@
     });
     document.getElementById("gh-refresh-btn").addEventListener("click", () => pullGridsFromGitHub(false));
     document.getElementById("gh-save-btn").addEventListener("click", async () => {
-      const cfg = {
+      saveGhCfg({
         token: document.getElementById("gh-token").value.trim(),
         owner: document.getElementById("gh-owner").value.trim() || "NaoiSsaug",
         repo: document.getElementById("gh-repo").value.trim() || "Loto",
         branch: "main",
-      };
-      saveGhCfg(cfg);
+      });
       await pullGridsFromGitHub(false);
       document.getElementById("gh-panel").style.display = "none";
     });
@@ -1443,7 +1973,7 @@
       setSyncBadge("warn", "Mode local");
     });
 
-    // --- ÉVÉNEMENTS UI ---
+    // --- ÉVÉNEMENTS ONGLETS & JOKERS ---
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1453,16 +1983,76 @@
       });
     });
 
+    document.querySelectorAll(".subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentJoker = btn.dataset.joker;
+        renderJokersView();
+      });
+    });
+
+    document.getElementById("joker-draw-select").addEventListener("change", () => {
+      const draws = allData && allData.jokers && allData.jokers[currentJoker] ? allData.jokers[currentJoker].recent_draws : [];
+      renderJokerWallet(draws);
+    });
+
+    document.getElementById("jk-toggle-form-btn").addEventListener("click", () => {
+      const box = document.getElementById("jk-form");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+      document.getElementById("jk-error").textContent = "";
+    });
+
+    document.querySelectorAll("[data-jk-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const n = parseInt(btn.dataset.jkPreset, 10);
+        const sd = document.getElementById("jk-start-date").value || todayISO();
+        document.getElementById("jk-start-date").value = sd;
+        document.getElementById("jk-end-date").value = n === 0 ? "" : addDaysISO(sd, n - 1);
+      });
+    });
+
+    document.getElementById("jk-save-btn").addEventListener("click", async () => {
+      const isBe = currentJoker === "joker_be";
+      const expected = isBe ? 6 : 7;
+      const errEl = document.getElementById("jk-error");
+      errEl.textContent = "";
+
+      const clean = document.getElementById("jk-numero").value.replace(/\D/g, "");
+      if (clean.length !== expected) {
+        errEl.textContent = `Il faut exactement ${expected} chiffres (ex: ${isBe ? "476317" : "5461209"}).`;
+        return;
+      }
+
+      const list = gridsStore[currentJoker];
+      list.push(normalizeJoker({
+        name: document.getElementById("jk-name").value.trim() || `${isBe ? "Joker+" : "Numéro 7"} #${list.length + 1}`,
+        numero: clean,
+        signe: isBe ? document.getElementById("jk-signe").value : undefined,
+        mise: !isBe ? Number(document.getElementById("jk-mise").value) : undefined,
+        plus_minus: !isBe ? Boolean(document.getElementById("jk-pm").checked) : undefined,
+        start_date: document.getElementById("jk-start-date").value || todayISO(),
+        end_date: document.getElementById("jk-end-date").value || "",
+        batch_id: String(Date.now()),
+      }, currentJoker));
+
+      document.getElementById("jk-name").value = "";
+      document.getElementById("jk-numero").value = "";
+      document.getElementById("jk-form").style.display = "none";
+      const draws = allData && allData.jokers && allData.jokers[currentJoker] ? allData.jokers[currentJoker].recent_draws : [];
+      renderJokerWallet(draws);
+      await persistGrids(`Ajouter ${isBe ? "Joker+ Belge" : "Numéro 7 FR"}`);
+    });
+
+    // --- ÉVÉNEMENTS JEUX CLASSIQUES ---
     document.getElementById("draw-check-select").addEventListener("change", () => {
       if (allData && allData.games[currentGame]) renderSavedWallet(allData.games[currentGame]);
     });
-
     document.getElementById("toggle-manual-btn").addEventListener("click", () => {
       const box = document.getElementById("manual-form");
       box.style.display = box.style.display === "none" ? "block" : "none";
       document.getElementById("manual-error").textContent = "";
     });
-
     document.querySelectorAll("[data-manual-preset]").forEach(btn => {
       btn.addEventListener("click", () => {
         const n = parseInt(btn.dataset.manualPreset, 10);
@@ -1471,7 +2061,6 @@
         document.getElementById("manual-end-date").value = computeEndDate(currentGame, sd, n);
       });
     });
-
     document.getElementById("manual-save-btn").addEventListener("click", async () => {
       if (!allData || !allData.games[currentGame]) return;
       const g = allData.games[currentGame];
@@ -1495,7 +2084,6 @@
       }
 
       const list = gridsStore[currentGame];
-      const batchId = String(Date.now());
       list.push(normalizeGrid({
         name: document.getElementById("manual-name").value.trim() || `Ticket ${list.length + 1}`,
         balls: uniqueBalls,
@@ -1503,9 +2091,8 @@
         second_draw: currentGame === "loto" && document.getElementById("manual-second").checked,
         start_date: document.getElementById("manual-start-date").value || todayISO(),
         end_date: document.getElementById("manual-end-date").value || "",
-        batch_id: batchId,
+        batch_id: String(Date.now()),
       }));
-
       document.getElementById("manual-name").value = "";
       document.getElementById("manual-balls").value = "";
       document.getElementById("manual-bonus").value = "";
@@ -1530,12 +2117,10 @@
       if (replaceMode && gridsStore[currentGame].length > 0) {
         if (!confirm(`Remplacer les ${gridsStore[currentGame].length} grille(s) existante(s) de ${g.label} par ce nouveau pack ?`)) return;
       }
-
       const startDate = document.getElementById("pack-start-date").value || todayISO();
       const endDate = document.getElementById("pack-end-date").value || "";
       const secondDraw = currentGame === "loto" && document.getElementById("pack-second").checked;
       const batchId = String(Date.now());
-
       const newItems = lastGeneratedPack.map((gr, i) => normalizeGrid({
         name: `Pack · G${i + 1}`,
         balls: gr.balls,
@@ -1545,7 +2130,6 @@
         end_date: endDate,
         batch_id: batchId,
       }));
-
       gridsStore[currentGame] = replaceMode ? newItems : [...gridsStore[currentGame], ...newItems];
       editingIndex = null;
       renderSavedWallet(g);
