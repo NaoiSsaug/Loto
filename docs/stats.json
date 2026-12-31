@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 20:44 UTC",
+  "updated_at": "2026-12-31 20:50 UTC",
   "games": {
     "loto": {
       "label": "Loto",
@@ -3323,5 +3323,6 @@
         }
       ]
     }
-  }
+  },
+  "jokers": {}
 }
