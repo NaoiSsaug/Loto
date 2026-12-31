@@ -1,4 +1,4 @@
-name: Mise à jour Loto, EuroMillions & Lotto Belge
+name: Mise à jour Loto, EuroMillions, Lotto Belge & Jokers
 
 on:
   schedule:
@@ -27,6 +27,10 @@ jobs:
       - name: Synchroniser les tirages Lotto Belge
         continue-on-error: true
         run: python sync_lotto_be.py
+
+      - name: Synchroniser les Jokers (BE & FR)
+        continue-on-error: true
+        run: python sync_jokers.py
 
       - name: Calculer les statistiques
         run: python build_stats.py
