@@ -1,0 +1,280 @@
+import json
+import re
+import unicodedata
+from datetime import datetime
+from pathlib import Path
+
+import pandas as pd
+import requests
+from bs4 import BeautifulSoup
+
+DATA_DIR = Path("data")
+RECENT_FILE = DATA_DIR / "recent_draws.json"
+CSV_BE = DATA_DIR / "historique_joker_be.csv"
+CSV_FR = DATA_DIR / "historique_joker_fr.csv"
+RECENT_LIMIT = 15
+
+URL_BE_PRIMARY = "https://www.tirage-euromillions.net/loteries/belgique/joker-plus/"
+URL_BE_FALLBACK = "https://tirage-gagnant.com/be/joker/resultats-joker/"
+URL_FR_YEAR_TPL = "https://www.tirage-euromillions.net/numero7/resultats/{year}/"
+URL_FR_HOME = "https://www.tirage-euromillions.net/numero7/"
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+
+MONTHS_FR = {
+    "janvier": 1, "janv": 1, "février": 2, "fevrier": 2, "févr": 2, "fevr": 2,
+    "mars": 3, "avril": 4, "avr": 4, "mai": 5, "juin": 6, "juillet": 7, "juil": 7,
+    "août": 8, "aout": 8, "septembre": 9, "sept": 9, "octobre": 10, "oct": 10,
+    "novembre": 11, "nov": 11, "décembre": 12, "decembre": 12, "déc": 12, "dec": 12,
+}
+
+ZODIAC_CANON = {
+    "belier": "Bélier",
+    "taureau": "Taureau",
+    "gemeaux": "Gémeaux",
+    "cancer": "Cancer",
+    "lion": "Lion",
+    "vierge": "Vierge",
+    "balance": "Balance",
+    "scorpion": "Scorpion",
+    "sagittaire": "Sagittaire",
+    "capricorne": "Capricorne",
+    "verseau": "Verseau",
+    "poissons": "Poissons",
+    "poisson": "Poissons",
+}
+
+
+def strip_accents(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def find_zodiac(text: str) -> str | None:
+    norm = strip_accents(text).lower()
+    for key, canon in ZODIAC_CANON.items():
+        if re.search(rf"\b{key}\b", norm):
+            return canon
+    return None
+
+
+def parse_jackpot(text: str) -> float | None:
+    m = re.search(r"([\d\s\.\xa0\u202f]+)\s*€", text)
+    if not m:
+        return None
+    raw = re.sub(r"[^\d]", "", m.group(1))
+    if not raw:
+        return None
+    val = float(raw)
+    return val if val >= 10000 else None
+
+
+def parse_date_fr(date_txt: str, default_year: int, last_month: int) -> tuple[str | None, int, int]:
+    low = date_txt.lower().replace("1er", "1")
+    m = re.search(r"(\d{1,2})\s+([a-zéû\.]+)(?:\s+(\d{4}))?", low)
+    if not m:
+        return None, default_year, last_month
+    day = int(m.group(1))
+    m_key = m.group(2).rstrip(".")
+    if m_key not in MONTHS_FR:
+        return None, default_year, last_month
+    month = MONTHS_FR[m_key]
+    if m.group(3):
+        year = int(m.group(3))
+    else:
+        if month > last_month:
+            default_year -= 1
+        year = default_year
+    return f"{year:04d}-{month:02d}-{day:02d}", year, month
+
+
+def extract_digits_exact(text: str, length: int) -> str | None:
+    # 1. Suite compacte de N chiffres (ex: 270613 ou 7691607)
+    m_compact = re.search(rf"(?<!\d)(\d{{{length}}})(?!\d)", text)
+    if m_compact:
+        return m_compact.group(1)
+    # 2. N chiffres séparés par des espaces (ex: 2 7 0 6 1 3)
+    m_spaced = re.search(rf"(?<!\d)((?:\d\s+){{{length - 1}}}\d)(?!\d)", text)
+    if m_spaced:
+        return re.sub(r"\s+", "", m_spaced.group(1))
+    return None
+
+
+def fetch_joker_be() -> pd.DataFrame:
+    """Récupère les derniers tirages Joker+ Belgique (6 chiffres + signe astrologique)."""
+    cols = ["date_iso", "numero", "signe", "jackpot"]
+    rows = []
+
+    try:
+        resp = requests.get(URL_BE_PRIMARY, headers=HEADERS, timeout=30)
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
+        now = datetime.now()
+
+        for table in soup.select("table"):
+            cur_year = now.year
+            last_month = now.month
+            table_rows = []
+
+            for tr in table.select("tr"):
+                tds = tr.find_all("td")
+                if len(tds) < 2:
+                    continue
+                date_iso, cur_year, last_month = parse_date_fr(
+                    tds[0].get_text(" ", strip=True), cur_year, last_month
+                )
+                if not date_iso:
+                    continue
+                res_txt = tds[1].get_text(" ", strip=True)
+                num = extract_digits_exact(res_txt, 6)
+                signe = find_zodiac(res_txt)
+                if not num or not signe:
+                    continue
+                jackpot = parse_jackpot(tds[2].get_text(" ", strip=True)) if len(tds) >= 3 else None
+                table_rows.append([date_iso, num, signe, jackpot])
+
+            if table_rows:
+                rows.extend(table_rows)
+                break
+    except Exception as e:
+        print(f"[joker_be] Source principale indisponible : {e}")
+
+    # Secours : dernier tirage sur tirage-gagnant.com si la source principale est en retard
+    try:
+        resp = requests.get(URL_BE_FALLBACK, headers=HEADERS, timeout=25)
+        if resp.ok:
+            txt = BeautifulSoup(resp.text, "html.parser").get_text(" ", strip=True)
+            m = re.search(
+                r"(\d{1,2}\s+[a-zéûA-ZÉÛ]+\s+20\d{2}).{0,160}?((?:\d\s+){5}\d|\d{6}).{0,80}?"
+                r"(Bélier|Taureau|Gémeaux|Cancer|Lion|Vierge|Balance|Scorpion|Sagittaire|Capricorne|Verseau|Poissons)",
+                txt,
+                re.I,
+            )
+            if m:
+                d_iso, _, _ = parse_date_fr(m.group(1), datetime.now().year, datetime.now().month)
+                num = re.sub(r"\s+", "", m.group(2))
+                signe = find_zodiac(m.group(3))
+                if d_iso and len(num) == 6 and signe:
+                    rows.append([d_iso, num, signe, None])
+    except Exception as e:
+        print(f"[joker_be] Source secours ignorée : {e}")
+
+    return pd.DataFrame(rows, columns=cols)
+
+
+def fetch_joker_fr() -> pd.DataFrame:
+    """Récupère les derniers tirages Numéro 7 (ex-Joker+ FDJ, 7 chiffres)."""
+    cols = ["date_iso", "numero"]
+    rows = []
+    now = datetime.now()
+    years = [now.year]
+    if now.month == 1 and now.day <= 20:
+        years.append(now.year - 1)
+
+    for year in years:
+        try:
+            url = URL_FR_YEAR_TPL.format(year=year)
+            resp = requests.get(url, headers=HEADERS, timeout=30)
+            if not resp.ok:
+                continue
+            soup = BeautifulSoup(resp.text, "html.parser")
+            for table in soup.select("table"):
+                cur_year = year
+                last_month = 12
+                for tr in table.select("tr"):
+                    tds = tr.find_all("td")
+                    if len(tds) < 2:
+                        continue
+                    d_txt = tds[0].get_text(" ", strip=True)
+                    date_iso, cur_year, last_month = parse_date_fr(d_txt, year, last_month)
+                    if not date_iso:
+                        continue
+                    num = extract_digits_exact(tds[1].get_text(" ", strip=True), 7)
+                    if num:
+                        rows.append([date_iso, num])
+        except Exception as e:
+            print(f"[joker_fr] Erreur année {year} : {e}")
+
+    # Vérification complémentaire sur la page d'accueil Numéro 7 (tirage du jour)
+    try:
+        resp = requests.get(URL_FR_HOME, headers=HEADERS, timeout=25)
+        if resp.ok:
+            txt = BeautifulSoup(resp.text, "html.parser").get_text(" ", strip=True)
+            m = re.search(
+                r"Résultat\s+Numéro\s*7.{0,40}?(\d{1,2}\s+[a-zéûA-ZÉÛ]+\s+20\d{2}).{0,40}?((?:\d\s+){6}\d|\d{7})",
+                txt,
+                re.I,
+            )
+            if m:
+                d_iso, _, _ = parse_date_fr(m.group(1), now.year, now.month)
+                num = re.sub(r"\s+", "", m.group(2))
+                if d_iso and len(num) == 7:
+                    rows.append([d_iso, num])
+    except Exception as e:
+        print(f"[joker_fr] Page accueil ignorée : {e}")
+
+    return pd.DataFrame(rows, columns=cols)
+
+
+def merge_and_save_csv(csv_path: Path, new_df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
+    frames = []
+    if csv_path.exists():
+        frames.append(pd.read_csv(csv_path, dtype={"numero": str}))
+    if not new_df.empty:
+        frames.append(new_df)
+    if not frames:
+        return pd.DataFrame(columns=cols)
+
+    df_all = pd.concat(frames, ignore_index=True)
+    df_all["numero"] = df_all["numero"].astype(str).str.strip()
+    df_all = df_all.drop_duplicates(subset=["date_iso"], keep="last").sort_values("date_iso").reset_index(drop=True)
+    old_len = len(pd.read_csv(csv_path)) if csv_path.exists() else 0
+    df_all.to_csv(csv_path, index=False)
+    print(f"[{csv_path.stem}] {len(df_all)} tirages enregistrés (+{max(0, len(df_all) - old_len)} nouveau(x)).")
+    return df_all
+
+
+def update_recent_store(df_be: pd.DataFrame, df_fr: pd.DataFrame) -> None:
+    store = {}
+    if RECENT_FILE.exists():
+        try:
+            store = json.loads(RECENT_FILE.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            store = {}
+
+    if not df_be.empty:
+        be_draws = []
+        for _, r in df_be.tail(RECENT_LIMIT).iterrows():
+            entry = {
+                "date": str(r["date_iso"]),
+                "numero": str(r["numero"]).zfill(6),
+                "signe": str(r["signe"]),
+            }
+            if pd.notna(r.get("jackpot")):
+                entry["jackpot"] = float(r["jackpot"])
+            be_draws.append(entry)
+        store["joker_be"] = be_draws
+
+    if not df_fr.empty:
+        fr_draws = []
+        for _, r in df_fr.tail(RECENT_LIMIT).iterrows():
+            fr_draws.append({
+                "date": str(r["date_iso"]),
+                "numero": str(r["numero"]).zfill(7),
+            })
+        store["joker_fr"] = fr_draws
+
+    RECENT_FILE.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def main() -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    df_be_new = fetch_joker_be()
+    df_fr_new = fetch_joker_fr()
+
+    df_be = merge_and_save_csv(CSV_BE, df_be_new, ["date_iso", "numero", "signe", "jackpot"])
+    df_fr = merge_and_save_csv(CSV_FR, df_fr_new, ["date_iso", "numero"])
+    update_recent_store(df_be, df_fr)
+
+
+if __name__ == "__main__":
+    main()
