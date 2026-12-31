@@ -47,6 +47,23 @@ GAMES_CFG = {
     },
 }
 
+JOKERS_CFG = {
+    "joker_be": {
+        "label": "Joker+ Belge",
+        "digits": 6,
+        "has_sign": True,
+        "has_plus_minus": False,
+        "ticket_price": 1.50,
+    },
+    "joker_fr": {
+        "label": "Numéro 7 (ex-Joker+ FR)",
+        "digits": 7,
+        "has_sign": False,
+        "has_plus_minus": True,
+        "ticket_price": 1.00,
+    },
+}
+
 
 def fallback_recent_draws(df: pd.DataFrame, cfg: dict) -> list[dict]:
     draws = []
@@ -154,6 +171,41 @@ def compute_game_stats(df: pd.DataFrame, cfg: dict, recent_draws: list[dict] | N
     }
 
 
+def build_joker_section(joker_key: str, cfg: dict, recent_store: dict) -> dict | None:
+    draws = recent_store.get(joker_key) or []
+    csv_path = DATA_DIR / f"historique_{joker_key}.csv"
+    n_draws = len(draws)
+    if csv_path.exists():
+        try:
+            df = pd.read_csv(csv_path, dtype={"numero": str})
+            n_draws = len(df)
+            if not draws and not df.empty:
+                for _, r in df.tail(RECENT_LIMIT).iterrows():
+                    entry = {"date": str(r["date_iso"]), "numero": str(r["numero"]).zfill(cfg["digits"])}
+                    if cfg["has_sign"] and "signe" in df.columns and pd.notna(r["signe"]):
+                        entry["signe"] = str(r["signe"])
+                    if "jackpot" in df.columns and pd.notna(r["jackpot"]):
+                        entry["jackpot"] = float(r["jackpot"])
+                    draws.append(entry)
+        except Exception:
+            pass
+
+    if not draws:
+        return None
+
+    draws_sorted = sorted(draws, key=lambda d: d["date"], reverse=True)[:RECENT_LIMIT]
+    return {
+        "label": cfg["label"],
+        "digits": cfg["digits"],
+        "has_sign": cfg["has_sign"],
+        "has_plus_minus": cfg["has_plus_minus"],
+        "ticket_price": cfg["ticket_price"],
+        "nb_tirages": n_draws,
+        "dernier_tirage": draws_sorted[0],
+        "recent_draws": draws_sorted,
+    }
+
+
 def main() -> None:
     recent_store = {}
     if RECENT_FILE.exists():
@@ -165,6 +217,7 @@ def main() -> None:
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "games": {},
+        "jokers": {},
     }
 
     for game, cfg in GAMES_CFG.items():
@@ -177,6 +230,12 @@ def main() -> None:
             continue
         payload["games"][game] = compute_game_stats(df, cfg, recent_store.get(game))
         print(f"[{game}] Stats générées ({len(df)} tirages).")
+
+    for jkey, jcfg in JOKERS_CFG.items():
+        sec = build_joker_section(jkey, jcfg, recent_store)
+        if sec:
+            payload["jokers"][jkey] = sec
+            print(f"[{jkey}] Tirages exportés ({len(sec['recent_draws'])} récents).")
 
     OUTPUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
